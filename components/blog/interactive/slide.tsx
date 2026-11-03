@@ -45,14 +45,15 @@ export function d(delay: number, dur?: number, extra?: CSSProperties): CSSProper
 const Ctx = createContext({ on: false, k: 0, dark: false });
 export const useCard = () => useContext(Ctx);
 
+// 頁碼分母的預設值（UI/UX 那篇有 7 張），其他文章用 total 指定
 const TOTAL = 7;
 
 /**
  * 一張圖卡。內容一開始就掛著（高度照樣佔著），但 CSS 動畫暫停在第一格（paper.module.css 的 data-play），第一次捲進畫面才開始播。
  * 「重播」會換 key 讓整張重新掛載。
- * n 是這篇文章的第幾張圖卡，tag 是左上角的小標。
+ * n 是這篇文章的第幾張圖卡，total 是這篇總共幾張，tag 是左上角的小標。
  */
-export function Card({ tone = 'paper', tag, n, children }: { tone?: 'paper' | 'desk'; tag: string; n: number; children: ReactNode }) {
+export function Card({ tone = 'paper', tag, n, total = TOTAL, children }: { tone?: 'paper' | 'desk'; tag: string; n: number; total?: number; children: ReactNode }) {
     const ref = useRef<HTMLDivElement>(null);
     // 只在第一次捲到時播放；之後停在最終畫面，要再看一次就按「重播」
     const inView = useInView(ref, { amount: 0.35, once: true });
@@ -74,7 +75,7 @@ export function Card({ tone = 'paper', tag, n, children }: { tone?: 'paper' | 'd
                         {tag}
                     </span>
                     <span>
-                        {String(n).padStart(2, '0')} / {String(TOTAL).padStart(2, '0')}
+                        {String(n).padStart(2, '0')} / {String(total).padStart(2, '0')}
                     </span>
                 </div>
                 <div key={k} className="relative flex flex-col gap-6 px-5 pb-9 pt-5 sm:min-h-[400px] sm:px-9 sm:pb-10 sm:pt-6">

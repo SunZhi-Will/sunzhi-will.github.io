@@ -195,4 +195,14 @@ export const interactiveMdxComponents = {
     SlideRulesGrid: lazyWidget(() => import('./SlideRulesGrid').then((mod) => mod.SlideRulesGrid), { mobile: 530, tablet: 503, desktop: 503 }),
     SlideThenNow: lazyWidget(() => import('./SlideThenNow').then((mod) => mod.SlideThenNow), { mobile: 413, tablet: 442, desktop: 442 }),
     SlideClosing: lazyWidget(() => import('./SlideClosing').then((mod) => mod.SlideClosing), { mobile: 331, tablet: 442, desktop: 442 }),
+    // 自己測試 API 要花多少錢（2026-11-04）
+    SlideMuleChat: lazyWidget(() => import('./SlideMuleChat').then((mod) => mod.SlideMuleChat), { mobile: 834, tablet: 596, desktop: 596 }),
+    SlideVibeLoop: lazyWidget(() => import('./SlideVibeLoop').then((mod) => mod.SlideVibeLoop), { mobile: 516, tablet: 442, desktop: 442 }),
+    SlideThreeStages: lazyWidget(() => import('./SlideThreeStages').then((mod) => mod.SlideThreeStages), { mobile: 762, tablet: 442, desktop: 442 }),
+    SlideThreeBills: lazyWidget(() => import('./SlideThreeBills').then((mod) => mod.SlideThreeBills), { mobile: 697, tablet: 442, desktop: 442 }),
+    SlideFeatureCreep: lazyWidget(() => import('./SlideFeatureCreep').then((mod) => mod.SlideFeatureCreep), { mobile: 401, tablet: 442, desktop: 442 }),
+    SlideClosingIdeas: lazyWidget(() => import('./SlideClosingIdeas').then((mod) => mod.SlideClosingIdeas), { mobile: 300, tablet: 442, desktop: 442 }),
+    TestBudget: lazyWidget(() => import('./TestBudget').then((mod) => mod.TestBudget), { mobile: 696, tablet: 506, desktop: 506 }),
+    TestCountDial: lazyWidget(() => import('./TestCountDial').then((mod) => mod.TestCountDial), { mobile: 543, tablet: 526, desktop: 526 }),
+    TesterBudgetCap: lazyWidget(() => import('./TesterBudgetCap').then((mod) => mod.TesterBudgetCap), { mobile: 455, tablet: 434, desktop: 434 }),
 };
