@@ -18,7 +18,7 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 <em>最後更新日期：2026 年 12 月 20 日</em></p>
 <p><a href="#english">English</a> | <a href="#%E4%B8%AD%E6%96%87">中文</a></p>
 <h1 id="english">English</h1>
-<p>Readloop (formerly LexiTechly) translates web pages and the text inside manga images. We run no servers and receive none of your data. There are no ads, analytics or trackers. To translate, your browser sends text directly to the translation source you choose, as described below.</p>
+<p>Readloop (formerly LexiTechly) translates web pages and the text inside manga images. What you read and translate never passes through our servers: your browser sends text directly to the translation source you choose, as described below. There are no ads, analytics or trackers. You can use Readloop without an account. Only if you sign in on our website, for example to buy Pro, do we keep the account data listed below.</p>
 <h2>When it runs</h2>
 <p>Translation starts only when you ask for it: with a button in the popup, a right-click menu item, or a shortcut. Once started on a tab, it keeps translating as you scroll or turn pages until you stop it. If you do not start it on a page, nothing from that page is sent.</p>
 <h2>What is sent, and where</h2>
@@ -100,12 +100,23 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 <li>The source language you chose for each website</li>
 <li>A problem log of up to 300 images: recognized text, translation and image address without its host name. It is never sent. You can export it yourself</li>
 <li>Downloaded recognition models</li>
-<li>The date you installed the extension</li>
+<li>The date you installed the extension, how many whole books you started today, and, if you connected an account, its email address and sign-in token</li>
 </ul>
 <p>Page translations are not saved. If you used LexiTechly before version 1.5.0, vocabulary and conversations you saved may still be in your browser. Readloop no longer uses them.</p>
+<h2>Accounts and purchases (optional)</h2>
+<p>If you sign in at <code>readloop.synvize.com</code> with Google, our server, hosted on Cloudflare, keeps:</p>
+<ul>
+<li>Your email address, name and profile picture address from Google. We do not receive your Google password or access to your Google data</li>
+<li>When your Pro ends, and your orders: plan, amount, status, time and the payment reference number</li>
+<li>The browsers you are signed in on and the computers you connected: browser and operating system name, and when each was last used</li>
+<li>A record of changes we make to your account, such as extending Pro, with the reason</li>
+</ul>
+<p>Payments are handled by SHOPLINE Payments on its own page. It receives your payment details, and we never see or store your card number. The website uses one sign-in cookie and no tracking cookies. The sign-in button is loaded from Google.</p>
+<p>After you connect the extension to your account, it contacts <code>readloop.synvize.com</code> to check your plan. It sends only its sign-in token, never what you read or translate. If you do not connect an account, it does not contact our server.</p>
 <h2>Your control</h2>
 <ul>
 <li>In Settings, you can clear saved image translations (with the name lists and problem log), clear the recognition models, and remove your API key.</li>
+<li>On your account page, you can remove connected computers and delete your account. Deleting it removes your email, name, picture and sign-ins. Order records stay for bookkeeping, without your email or name.</li>
 <li>Uninstalling the extension removes the data it stored. Chats already sent to an AI website are managed on that website.</li>
 </ul>
 <h2>Permissions</h2>
@@ -127,7 +138,7 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 </ul>
 <hr>
 <h1 id="中文" lang="zh-Hant">中文</h1>
-<p>Readloop 讀迴（原名 LexiTechly）可以翻譯網頁，以及漫畫圖片裡的文字。我們沒有伺服器，不會收到你的任何資料，也沒有廣告、分析或追蹤程式。翻譯時，你的瀏覽器會把文字直接送到你選的翻譯來源，細節如下。</p>
+<p>Readloop 讀迴（原名 LexiTechly）可以翻譯網頁，以及漫畫圖片裡的文字。你讀的內容與譯文不會經過我們的伺服器：翻譯時，你的瀏覽器會把文字直接送到你選的翻譯來源，細節如下。沒有廣告、分析或追蹤程式。不用帳號就能使用。只有在你登入我們的網站時（例如購買 Pro），我們才會保存下面列出的帳號資料。</p>
 <h2>什麼時候會執行</h2>
 <p>只有在你按下 popup 的按鈕、右鍵選單或快捷鍵時，才會開始翻譯。在某個分頁開始後，捲動或換頁時會接著翻，直到你停止。沒有啟動翻譯的網頁，內容不會送出。</p>
 <h2>會送出什麼、送到哪裡</h2>
@@ -209,12 +220,23 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 <li>你為各網站選的原文語言</li>
 <li>最多 300 張圖的問題紀錄：辨識出的原文、譯文、去掉主機名稱的圖片網址。不會送出，你可以自己匯出</li>
 <li>下載的辨識模型</li>
-<li>安裝擴充功能的日期</li>
+<li>安裝擴充功能的日期、今天開始了幾本整本翻譯，以及連接帳號後的 Email 與登入憑證</li>
 </ul>
 <p>網頁翻譯的譯文不會儲存。如果你用過 1.5.0 之前的 LexiTechly，當時存下的單字與對話可能還在你的瀏覽器裡，Readloop 已經不再使用它們。</p>
+<h2>帳號與購買（選用）</h2>
+<p>如果你在 <code>readloop.synvize.com</code> 用 Google 登入，我們放在 Cloudflare 上的伺服器會保存：</p>
+<ul>
+<li>Google 提供的 Email、姓名與大頭貼網址。我們不會取得你的 Google 密碼，也不能存取你的 Google 資料</li>
+<li>Pro 的到期時間，以及你的訂單：方案、金額、狀態、時間與付款編號</li>
+<li>你登入的瀏覽器與連接的電腦：瀏覽器與作業系統名稱、最後使用時間</li>
+<li>我們對你的帳號所做的變更，例如延長 Pro，以及原因</li>
+</ul>
+<p>付款在 SHOPLINE Payments 自己的頁面進行，付款資料由它處理，我們不會看到或保存你的卡號。網站只使用一個登入用的 Cookie，沒有追蹤用的 Cookie。登入按鈕由 Google 載入。</p>
+<p>把擴充功能連接到帳號後，它會向 <code>readloop.synvize.com</code> 確認你的方案，只送出登入憑證，不會送出你讀的內容或譯文。沒有連接帳號時，不會連到我們的伺服器。</p>
 <h2>你可以控制的部分</h2>
 <ul>
 <li>在設定頁可以清除圖片譯文（連同譯名表與問題紀錄）、清除辨識模型，以及移除 API Key。</li>
+<li>在帳號頁可以移除連接的電腦，或刪除帳號。刪除後，Email、姓名、大頭貼與登入狀態都會移除；訂單會為了對帳保留，但不含你的 Email 與姓名。</li>
 <li>移除擴充功能時，它存下的資料會一併刪除。已經送到 AI 網站的對話，要在該網站管理。</li>
 </ul>
 <h2>權限說明</h2>
