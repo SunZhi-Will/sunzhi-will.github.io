@@ -1,0 +1,7 @@
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.label { font-size: 16px; font-weight: 500; }
+.big { margin-top: 4px; font-size: clamp(32px, 11cqi, 56px); font-weight: 600; line-height: 1.1; }
+.dots { display: block; width: 100%; max-width: 240px; height: auto; margin-top: 12px; }
+.on { fill: rgb(var(--color-brand)); transition: fill 0.25s; }
+.off { fill: rgb(var(--color-fg) / 0.14); transition: fill 0.25s; }
+@media (prefers-reduced-motion: reduce) { .on, .off { transition: none; } }

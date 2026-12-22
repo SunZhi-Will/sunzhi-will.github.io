@@ -1,0 +1,9 @@
+.big { font-size: 64px; font-weight: 600; line-height: 1; }
+.unit { margin-top: 8px; font-size: 16px; font-weight: 500; }
+.dots { display: block; width: 100%; height: auto; }
+.on { fill: rgb(var(--color-fg) / 0.62); transition: fill 0.25s; }
+.off { fill: rgb(var(--color-fg) / 0.09); transition: fill 0.25s; }
+.mine { fill: rgb(var(--color-brand)); }
+.key { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 50%; background: rgb(var(--color-brand)); }
+@container (min-width: 560px) { .big { font-size: 80px; } }
+@media (prefers-reduced-motion: reduce) { .on, .off { transition: none; } }

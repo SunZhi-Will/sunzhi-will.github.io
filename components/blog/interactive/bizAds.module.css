@@ -1,0 +1,8 @@
+.result { display: grid; gap: 4px; }
+.plate { border-radius: 12px; padding: 20px; }
+.unit { font-size: 15px; font-weight: 600; }
+.big { margin-top: 8px; font-size: min(64px, 17cqi); font-weight: 600; line-height: 1.05; white-space: nowrap; }
+.views { margin: 0; padding: 14px 0 0; }
+.views dt { font-size: 15px; font-weight: 500; }
+.views dd { margin: 4px 0 0; font-size: 28px; font-weight: 600; line-height: 1.2; }
+@container (min-width: 560px) { .result { grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; } .plate { padding: 24px; } .big { font-size: 72px; } .views { padding: 0; } }

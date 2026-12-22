@@ -210,4 +210,13 @@ export const interactiveMdxComponents = {
     AppTesters: lazyWidget(() => import('./AppTesters').then((mod) => mod.AppTesters), { mobile: 622, tablet: 453, desktop: 453 }),
     AppSplit: lazyWidget(() => import('./AppSplit').then((mod) => mod.AppSplit), { mobile: 430, tablet: 424, desktop: 424 }),
     AppReview: lazyWidget(() => import('./AppReview').then((mod) => mod.AppReview), { mobile: 472, tablet: 503, desktop: 503 }),
+    // 做出有人願意付錢的 App（2026-12-23）
+    BizSupply: lazyWidget(() => import('./BizSupply').then((mod) => mod.BizSupply), { mobile: 555, tablet: 641, desktop: 653 }),
+    BizTwoUI: lazyWidget(() => import('./BizTwoUI').then((mod) => mod.BizTwoUI), { mobile: 639, tablet: 645, desktop: 645 }),
+    BizFunnel: lazyWidget(() => import('./BizFunnel').then((mod) => mod.BizFunnel), { mobile: 581, tablet: 566, desktop: 566 }),
+    BizCalc: lazyWidget(() => import('./BizCalc').then((mod) => mod.BizCalc), { mobile: 938, tablet: 577, desktop: 577 }),
+    BizAds: lazyWidget(() => import('./BizAds').then((mod) => mod.BizAds), { mobile: 590, tablet: 467, desktop: 467 }),
+    BizFree: lazyWidget(() => import('./BizFree').then((mod) => mod.BizFree), { mobile: 655, tablet: 585, desktop: 585 }),
+    BizStay: lazyWidget(() => import('./BizStay').then((mod) => mod.BizStay), { mobile: 550, tablet: 659, desktop: 659 }),
+    BizPlan: lazyWidget(() => import('./BizPlan').then((mod) => mod.BizPlan), { mobile: 476, tablet: 480, desktop: 480 }),
 };

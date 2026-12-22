@@ -8,10 +8,27 @@
     <link>https://sunzhi-will.github.io</link>
     <description>Exploring software engineering, AI development, and the art of building great products.</description>
     <language>zh-TW</language>
-    <lastBuildDate>Tue, 22 Dec 2026 14:56:56 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 16:25:23 GMT</lastBuildDate>
     <atom:link href="https://sunzhi-will.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://sunzhi-will.github.io/blog" rel="alternate" type="text/html"/>
     
+    <item>
+      <title><![CDATA[AI 時代，做出 App 已經不難，難的是做出有人願意付錢的 App]]></title>
+      <link>https://sunzhi-will.github.io/blog/2026-12-23-indie-app-business-guide</link>
+      <guid isPermaLink="true">https://sunzhi-will.github.io/blog/2026-12-23-indie-app-business-guide</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[開發軟體變簡單了，經營軟體沒有。用 8 個可以動手調的互動圖表，從需求驗證、上架、定價、AI 成本、行銷到護城河，整理一個人做 App 要怎麼活下來。]]></description>
+      <content:encoded><![CDATA[最近在我的 AI 社群裡，有位工程師提出了一個很有意思的問題：
+
+&gt; 如果一個人透過 AI 開發 App，有沒有機會每個月穩定賺到兩萬元？
+
+大家從這裡聊到 App 上架、廣告收益、訂閱制、KOL（網紅）合作、使用者回饋，甚至是 AI 時代的產品護城河（別人很難搶走的優勢）。我覺得這些討論，比單純分享 AI 開發工具更有價值。
+
+因為我們正在進入一個很奇怪的時代：開發軟體的難度正在下降，但經營軟體的難度，不一定跟著下降。
+
+上一篇(/blog/2026-12-22-app-income-how-many-paying-users)只算了一個數字：月收兩萬要幾個人付費。這一篇把範圍拉大，從想做什]]></content:encoded>
+      
+    </item>
     <item>
       <title><![CDATA[一個人做 App，月收兩萬要幾個人付費？]]></title>
       <link>https://sunzhi-will.github.io/blog/2026-12-22-app-income-how-many-paying-users</link>

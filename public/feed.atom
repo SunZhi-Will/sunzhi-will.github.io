@@ -4,12 +4,25 @@
   <link rel="alternate" type="text/html" href="https://sunzhi-will.github.io"/>
   <link rel="self" type="application/atom+xml" href="https://sunzhi-will.github.io/feed.atom"/>
   <id>https://sunzhi-will.github.io/</id>
-  <updated>2026-12-22T14:56:56.281Z</updated>
+  <updated>2026-12-22T16:25:23.844Z</updated>
   <author>
     <name>Sun (謝上智)</name>
     <uri>https://sunzhi-will.github.io</uri>
   </author>
   
+  <entry>
+    <title type="html"><![CDATA[AI 時代，做出 App 已經不難，難的是做出有人願意付錢的 App]]></title>
+    <link rel="alternate" type="text/html" href="https://sunzhi-will.github.io/blog/2026-12-23-indie-app-business-guide"/>
+    <id>https://sunzhi-will.github.io/blog/2026-12-23-indie-app-business-guide</id>
+    <published>2026-12-23T00:00:00.000Z</published>
+    <updated>2026-12-23T00:00:00.000Z</updated>
+    <summary type="html"><![CDATA[開發軟體變簡單了，經營軟體沒有。用 8 個可以動手調的互動圖表，從需求驗證、上架、定價、AI 成本、行銷到護城河，整理一個人做 App 要怎麼活下來。]]></summary>
+    
+    <author>
+      <name>Sun (謝上智)</name>
+      <uri>https://sunzhi-will.github.io</uri>
+    </author>
+  </entry>
   <entry>
     <title type="html"><![CDATA[一個人做 App，月收兩萬要幾個人付費？]]></title>
     <link rel="alternate" type="text/html" href="https://sunzhi-will.github.io/blog/2026-12-22-app-income-how-many-paying-users"/>

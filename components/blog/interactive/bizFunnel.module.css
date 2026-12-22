@@ -1,0 +1,8 @@
+.rows { display: grid; gap: 16px; }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 500; }
+.head > span:last-child { font-size: 20px; font-weight: 600; white-space: nowrap; }
+.track { margin-top: 8px; height: 16px; border-radius: 6px; background: rgb(var(--color-surface-sunken)); overflow: hidden; }
+.bar { height: 100%; border-radius: 6px; background: rgb(var(--color-fg) / 0.62); }
+.pay { background: rgb(var(--color-brand)); }
+.plate { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 18px 20px; border-radius: 12px; font-size: 16px; font-weight: 600; }
+.big { font-size: 40px; line-height: 1.1; white-space: nowrap; }
