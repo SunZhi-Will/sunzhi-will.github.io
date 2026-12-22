@@ -1,0 +1,33 @@
+/* SunUI「質感」在部落格的版本：安靜的表面、hairline 加極淡陰影、一處品牌色金屬箔。顏色全部讀 app/tokens.css。 */
+.panel { container-type: inline-size; border-radius: 16px; background: rgb(var(--color-surface)); color: rgb(var(--color-fg)); box-shadow: 0 0 0 1px var(--color-line), 0 1px 2px rgb(0 0 0 / 0.05); line-height: 1.6; }
+:global(.dark) .panel { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px var(--color-line); }
+.inner { display: grid; gap: 24px; padding: 20px; }
+.title { font-size: 18px; font-weight: 600; line-height: 1.45; }
+.num { font-variant-numeric: tabular-nums; letter-spacing: -0.025em; }
+.note { font-size: 15px; line-height: 1.7; color: rgb(var(--color-fg-body)); }
+.note strong { font-weight: 600; color: rgb(var(--color-fg)); }
+.small { font-size: 13px; line-height: 1.6; color: rgb(var(--color-fg-muted)); }
+
+/* 金屬箔：光從正上方、一道斜反光、拉絲。一個元件只用一處 */
+.foil { color: rgb(var(--color-on-brand)); background-color: #e5a017; background-image: linear-gradient(180deg, rgb(255 255 255 / 0.3), transparent 45%, rgb(0 0 0 / 0.14)), linear-gradient(115deg, transparent 34%, rgb(255 255 255 / 0.3) 47%, transparent 60%), repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 3px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.05); }
+
+/* 分段控制：凹面底，選中的一格凸起 */
+.segment { display: flex; padding: 4px; border-radius: 12px; background: rgb(var(--color-surface-sunken)); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.06); }
+.segBtn { position: relative; flex: 1; min-width: 0; min-height: 44px; padding: 6px 8px; border: 0; border-radius: 8px; background: none; color: rgb(var(--color-fg-body)); font-size: 15px; font-weight: 500; line-height: 1.35; cursor: pointer; transition: scale 0.15s; }
+.segBtn[aria-checked="true"] { color: rgb(var(--color-fg)); font-weight: 600; }
+.segBtn > span:last-child { position: relative; }
+.segThumb { position: absolute; inset: 0; border-radius: 8px; background: rgb(var(--color-surface)); box-shadow: 0 0 0 1px var(--color-line), 0 1px 2px rgb(0 0 0 / 0.08); }
+:global(.dark) .segThumb { background: rgb(var(--color-surface-raised)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0 0 1px var(--color-line-strong); }
+.segBtn:focus-visible, .range:focus-visible { outline: 2px solid rgb(var(--color-brand)); outline-offset: 2px; }
+
+/* 滑桿 */
+.rangeHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 500; }
+.rangeHead > span:last-child { font-weight: 600; white-space: nowrap; }
+.range { display: block; width: 100%; height: 44px; margin: 0; background: none; border-radius: 8px; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.range::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(rgb(var(--color-brand)), rgb(var(--color-brand))) 0 / var(--p) 100% no-repeat rgb(var(--color-fg) / 0.12); }
+.range::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(rgb(var(--color-brand)), rgb(var(--color-brand))) 0 / var(--p) 100% no-repeat rgb(var(--color-fg) / 0.12); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.14); background: linear-gradient(#fff, #ececec); box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgb(0 0 0 / 0.2); transition: scale 0.15s; }
+.range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.14); background: linear-gradient(#fff, #ececec); box-shadow: 0 1px 3px rgb(0 0 0 / 0.2); }
+@media (prefers-reduced-motion: no-preference) { .segBtn:active { scale: 0.97; } .range:active::-webkit-slider-thumb { scale: 1.12; } }
+@container (min-width: 560px) { .inner { gap: 28px; padding: 28px; } .title { font-size: 20px; } .cols { grid-template-columns: 1fr 1fr; } }
+.cols { display: grid; gap: 12px 28px; }

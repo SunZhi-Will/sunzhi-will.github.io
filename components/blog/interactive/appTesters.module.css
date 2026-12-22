@@ -1,0 +1,7 @@
+.count { display: block; font-variant-numeric: tabular-nums; }
+.field { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px 6px; }
+.field svg { display: block; width: 100%; max-width: 24px; height: auto; justify-self: center; }
+.on { fill: rgb(var(--color-brand)); }
+.off { fill: rgb(var(--color-fg) / 0.16); }
+@media (prefers-reduced-motion: no-preference) { .field svg { transition: fill 0.2s; } }
+@container (min-width: 560px) { .field { grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 12px 6px; } }

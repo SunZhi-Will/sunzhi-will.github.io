@@ -4,12 +4,51 @@
   <link rel="alternate" type="text/html" href="https://sunzhi-will.github.io"/>
   <link rel="self" type="application/atom+xml" href="https://sunzhi-will.github.io/feed.atom"/>
   <id>https://sunzhi-will.github.io/</id>
-  <updated>2026-10-07T14:49:30.096Z</updated>
+  <updated>2026-12-22T14:56:56.281Z</updated>
   <author>
     <name>Sun (謝上智)</name>
     <uri>https://sunzhi-will.github.io</uri>
   </author>
   
+  <entry>
+    <title type="html"><![CDATA[一個人做 App，月收兩萬要幾個人付費？]]></title>
+    <link rel="alternate" type="text/html" href="https://sunzhi-will.github.io/blog/2026-12-22-app-income-how-many-paying-users"/>
+    <id>https://sunzhi-will.github.io/blog/2026-12-22-app-income-how-many-paying-users</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated>
+    <summary type="html"><![CDATA[月繳 150 元，大約要 169 個人持續付費。從這個數字往回推，用 4 個可以動手調的互動圖表，看定價、測試者、找人推薦和上架時間，各自會怎麼影響一個人做 App 的收入。]]></summary>
+    
+    <author>
+      <name>Sun (謝上智)</name>
+      <uri>https://sunzhi-will.github.io</uri>
+    </author>
+  </entry>
+  <entry>
+    <title type="html"><![CDATA[開發一個 AI 產品，自己測試 API 到底要花多少錢？]]></title>
+    <link rel="alternate" type="text/html" href="https://sunzhi-will.github.io/blog/2026-11-04-ai-product-api-testing-cost"/>
+    <id>https://sunzhi-will.github.io/blog/2026-11-04-ai-product-api-testing-cost</id>
+    <published>2026-11-04T00:00:00.000Z</published>
+    <updated>2026-11-04T00:00:00.000Z</updated>
+    <summary type="html"><![CDATA[使用者用了可以扣點數，那開發者自己測試的 API 費用呢？從一段很短的聊天出發，用 3 個可以動手玩的互動圖解與 6 張動畫圖卡，整理哪些測試真的需要花錢、Mock 怎麼省、測試分三階段與預算上限，以及 AI 時代的 MVP 為什麼可以更小。]]></summary>
+    
+    <author>
+      <name>Sun (謝上智)</name>
+      <uri>https://sunzhi-will.github.io</uri>
+    </author>
+  </entry>
+  <entry>
+    <title type="html"><![CDATA[AI 幫我做的網站怎麼那麼醜？給新手的 UI/UX 設計與改版指南]]></title>
+    <link rel="alternate" type="text/html" href="https://sunzhi-will.github.io/blog/2026-10-12-ai-website-ui-ux-for-beginners"/>
+    <id>https://sunzhi-will.github.io/blog/2026-10-12-ai-website-ui-ux-for-beginners</id>
+    <published>2026-10-12T00:00:00.000Z</published>
+    <updated>2026-10-12T00:00:00.000Z</updated>
+    <summary type="html"><![CDATA[網站做出來了，卻跟想像中差很多，只會一直說「再好看一點」？用 19 個可以動手玩的互動圖解與 7 張動畫圖卡，整理 UI、UX、設計參考、設計規則、元件庫與局部修改的做法，讓不懂設計的人也能和 AI 一步一步把網站改好。]]></summary>
+    
+    <author>
+      <name>Sun (謝上智)</name>
+      <uri>https://sunzhi-will.github.io</uri>
+    </author>
+  </entry>
   <entry>
     <title type="html"><![CDATA[AI 都會寫程式了，我還需要學程式語言嗎？給剛開始學 Coding 的新手]]></title>
     <link rel="alternate" type="text/html" href="https://sunzhi-will.github.io/blog/2026-10-07-ai-coding-do-i-still-need-to-learn-programming"/>

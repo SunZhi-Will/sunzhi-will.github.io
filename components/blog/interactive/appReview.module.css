@@ -1,0 +1,13 @@
+.chart { position: relative; display: grid; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--color-line-strong); }
+.holiday { position: absolute; top: 0; bottom: 0; left: 0; background: rgb(var(--color-fg) / 0.06); }
+.holidayLabel { position: relative; padding: 8px 8px 0; font-size: 13px; line-height: 1.5; color: rgb(var(--color-fg-muted)); }
+.lane { position: relative; }
+.laneName { padding: 0 8px; margin-bottom: 6px; font-size: 15px; font-weight: 500; }
+.track { position: relative; height: 32px; overflow: hidden; }
+.fix { position: absolute; inset: 0; border-radius: 6px; background: rgb(var(--color-fg) / 0.18); }
+.wait { position: absolute; top: 0; bottom: 0; right: 0; border-radius: 6px; }
+.axis { position: relative; height: 1.6em; margin-top: 6px; font-size: 13px; line-height: 1.6; color: rgb(var(--color-fg-muted)); }
+.axis > span { position: absolute; top: 0; white-space: nowrap; }
+.first { left: 0; }
+.mid { transform: translateX(-50%); }
+.last { right: 0; }

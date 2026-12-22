@@ -221,9 +221,9 @@ export function ArticleHero({ post, lang, readingTime }: ArticleHeroProps) {
                 </span>
             </div>
 
-            {/* 1024px 以上的標題比內文欄多出兩側各 32 到 40px。左邊目錄固定在文章左緣外 72px，仍留有 32px 以上的間距 */}
+            {/* 標題與日期、內文、封面共用同一條左右邊線，不往外推；差一點放不下時由 FitLine 縮小字級 */}
             <h1
-                className={`mt-5 font-bold tracking-normal text-fg lg:-mx-8 xl:-mx-10 ${title.className}`}
+                className={`mt-5 font-bold tracking-normal text-fg ${title.className}`}
                 style={title.style}
             >
                 <FitLine deps={segmenter} className="block text-[1.9rem] leading-[1.28] sm:text-4xl sm:leading-[1.25] md:text-[2.75rem] md:leading-[1.22]">

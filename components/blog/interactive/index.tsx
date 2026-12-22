@@ -205,4 +205,9 @@ export const interactiveMdxComponents = {
     TestBudget: lazyWidget(() => import('./TestBudget').then((mod) => mod.TestBudget), { mobile: 696, tablet: 506, desktop: 506 }),
     TestCountDial: lazyWidget(() => import('./TestCountDial').then((mod) => mod.TestCountDial), { mobile: 543, tablet: 526, desktop: 526 }),
     TesterBudgetCap: lazyWidget(() => import('./TesterBudgetCap').then((mod) => mod.TesterBudgetCap), { mobile: 455, tablet: 434, desktop: 434 }),
+    // 月收兩萬要幾個人付費（2026-12-22）
+    AppIncome: lazyWidget(() => import('./AppIncome').then((mod) => mod.AppIncome), { mobile: 852, tablet: 748, desktop: 757 }),
+    AppTesters: lazyWidget(() => import('./AppTesters').then((mod) => mod.AppTesters), { mobile: 622, tablet: 453, desktop: 453 }),
+    AppSplit: lazyWidget(() => import('./AppSplit').then((mod) => mod.AppSplit), { mobile: 430, tablet: 424, desktop: 424 }),
+    AppReview: lazyWidget(() => import('./AppReview').then((mod) => mod.AppReview), { mobile: 472, tablet: 503, desktop: 503 }),
 };

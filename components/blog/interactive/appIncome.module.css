@@ -1,0 +1,13 @@
+.result { display: grid; gap: 16px; }
+.plate { border-radius: 12px; padding: 20px 24px; }
+.big { font-size: 80px; font-weight: 600; line-height: 1; }
+.unit { margin-top: 8px; font-size: 17px; font-weight: 600; }
+.chain { display: grid; margin: 0; }
+.chain > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 0; }
+.chain > div + div { border-top: 1px solid var(--color-line); }
+.chain dt { font-size: 15px; font-weight: 500; }
+.chain dd { margin: 0; font-size: 26px; font-weight: 600; line-height: 1.2; }
+.dots { display: block; width: 100%; height: auto; }
+.on { fill: rgb(var(--color-brand)); }
+.off { fill: rgb(var(--color-fg) / 0.2); }
+@container (min-width: 560px) { .result { grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; } .big { font-size: 96px; } }
