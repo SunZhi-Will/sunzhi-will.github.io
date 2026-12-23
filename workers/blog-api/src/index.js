@@ -89,7 +89,7 @@ function sourceOf(data) {
 const totalFor = (env, path) =>
   env.DB.prepare('SELECT readers FROM totals WHERE path = ?').bind(path).first('readers');
 
-async function recordView(request, env) {
+async function recordView(request, env, ctx) {
   const data = await readJson(request);
   const path = data.path;
   if (typeof path !== 'string' || !PATH_PATTERN.test(path)) throw new HttpError(400, 'bad_path');
@@ -113,6 +113,8 @@ async function recordView(request, env) {
       );
     }
     await env.DB.batch(statements);
+    // 每位訪客當天第一次來時，順手清掉前天以前的去重紀錄，不必另外佔用排程額度
+    if (site.meta.changes) ctx.waitUntil(env.DB.prepare('DELETE FROM seen WHERE day < ?').bind(dayOf(Date.now() - DAY_MS)).run());
   }
   return { readers: (await totalFor(env, path)) ?? 0 };
 }
@@ -214,7 +216,7 @@ async function route(request, env, ctx, url, allowed) {
     if (key === 'POST /admin/api') return adminAction(request, env);
   }
   if (request.method === 'POST' && !allowed) throw new HttpError(403, 'bad_origin');
-  if (key === 'POST /v1/view') return recordView(request, env);
+  if (key === 'POST /v1/view') return recordView(request, env, ctx);
   if (key === 'GET /v1/readers') return listReaders(env);
   if (key === 'GET /v1/comments') return listComments(url, env);
   if (key === 'POST /v1/comments') return addComment(request, env, ctx);
@@ -251,9 +253,5 @@ export default {
       console.error(JSON.stringify({ event: 'unhandled', path: url.pathname, message: String(error) }));
       return new Response(JSON.stringify({ error: 'server_error' }), { status: 500, headers });
     }
-  },
-
-  async scheduled(_controller, env) {
-    await env.DB.prepare('DELETE FROM seen WHERE day < ?').bind(dayOf(Date.now() - DAY_MS)).run();
   },
 };

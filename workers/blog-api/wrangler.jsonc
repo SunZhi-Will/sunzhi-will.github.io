@@ -8,9 +8,6 @@
   "observability": { "enabled": true, "traces": { "enabled": true } },
   "vars": { "ALLOWED_ORIGINS": "https://sunzhi-will.github.io" },
   "d1_databases": [
-    // database_id 在 `wrangler d1 create sun-blog` 之後填入
-    { "binding": "DB", "database_name": "sun-blog", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
-  ],
-  // 每天清掉兩天前的去重紀錄
-  "triggers": { "crons": ["17 19 * * *"] }
+    { "binding": "DB", "database_name": "sun-blog", "database_id": "655a1633-0e11-4927-a98a-d62ddd645294", "migrations_dir": "migrations" }
+  ]
 }
