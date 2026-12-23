@@ -1,5 +1,5 @@
 // 部落格後端：人數統計與留言。資料在 D1，不存 IP、不用 cookie。
-import { adminHtml } from './admin.js';
+import adminPage from './admin.html';
 import { clearSession, createSession, hasSession, isOwnerToken } from './auth.js';
 
 const DAY_MS = 86_400_000;
@@ -172,14 +172,28 @@ async function notify(webhook, slug, origin) {
 async function adminSummary(env, url) {
   const days = Math.min(Math.max(Number.parseInt(url.searchParams.get('days') ?? '30', 10) || 30, 1), 365);
   const since = dayOf(Date.now() - (days - 1) * DAY_MS);
-  const [daily, pages, sources, pending, approved] = await env.DB.batch([
+  const previousSince = dayOf(Date.now() - (days * 2 - 1) * DAY_MS);
+  const [daily, previous, pages, sources, pending, approved, commentCounts] = await env.DB.batch([
     env.DB.prepare("SELECT day, views, visitors FROM daily WHERE path = '*' AND day >= ? ORDER BY day").bind(since),
-    env.DB.prepare("SELECT path, SUM(views) AS views, SUM(visitors) AS visitors FROM daily WHERE path <> '*' AND day >= ? GROUP BY path ORDER BY visitors DESC LIMIT 50").bind(since),
+    env.DB.prepare("SELECT COALESCE(SUM(visitors), 0) AS n FROM daily WHERE path = '*' AND day >= ? AND day < ?").bind(previousSince, since),
+    env.DB.prepare("SELECT path, SUM(views) AS views, SUM(visitors) AS visitors FROM daily WHERE path <> '*' AND day >= ? GROUP BY path ORDER BY visitors DESC LIMIT 500").bind(since),
     env.DB.prepare('SELECT source, SUM(visits) AS visits FROM sources WHERE day >= ? GROUP BY source ORDER BY visits DESC LIMIT 30').bind(since),
     env.DB.prepare("SELECT id, slug, name, body, created_at FROM comments WHERE status = 'pending' ORDER BY created_at LIMIT 300"),
     env.DB.prepare("SELECT id, slug, name, body, is_author, created_at FROM comments WHERE status = 'approved' ORDER BY created_at DESC LIMIT 50"),
+    env.DB.prepare("SELECT slug, COUNT(*) AS n FROM comments WHERE status = 'approved' GROUP BY slug"),
   ]);
-  return { since, daily: daily.results, pages: pages.results, sources: sources.results, pending: pending.results, approved: approved.results };
+  const { readers } = await listReaders(env);
+  return {
+    since,
+    daily: daily.results,
+    previous: previous.results[0].n,
+    totals: readers,
+    comments: Object.fromEntries(commentCounts.results.map((row) => [row.slug, row.n])),
+    pages: pages.results,
+    sources: sources.results,
+    pending: pending.results,
+    approved: approved.results,
+  };
 }
 
 async function adminAction(request, env) {
@@ -231,13 +245,13 @@ export default {
     if (request.method === 'GET' && url.pathname === '/' && url.origin === env.ADMIN_ORIGIN) return Response.redirect(`${env.ADMIN_ORIGIN}/admin`, 302);
     if (request.method === 'GET' && url.pathname === '/admin') {
       if (url.origin !== env.ADMIN_ORIGIN) return Response.redirect(`${env.ADMIN_ORIGIN}/admin`, 302);
-      return new Response(adminHtml(env.GOOGLE_CLIENT_ID), {
+      return new Response(adminPage.replace('%GOOGLE_CLIENT_ID%', env.GOOGLE_CLIENT_ID).replace('%SITE_URL%', env.SITE_URL), {
         headers: {
           'content-type': 'text/html; charset=utf-8',
           'cache-control': 'no-store',
           'x-robots-tag': 'noindex',
           'referrer-policy': 'strict-origin-when-cross-origin',
-          'content-security-policy': "default-src 'none'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+          'content-security-policy': `default-src 'none'; img-src data: ${env.SITE_URL}; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; connect-src 'self' ${env.SITE_URL} https://accounts.google.com/gsi/; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`,
         },
       });
     }

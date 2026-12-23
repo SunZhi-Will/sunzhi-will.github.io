@@ -29,11 +29,12 @@ export function recordView(path: string, details: { referrer?: string; ref?: str
   return pending;
 }
 
-let allReaders: Promise<Record<string, number>> | undefined;
+let allReaders: Promise<Record<string, number> | null> | undefined;
 
-export function fetchAllReaders(): Promise<Record<string, number>> {
-  if (!blogApiEnabled) return Promise.resolve({});
-  allReaders ??= request<{ readers: Record<string, number> }>('/v1/readers').then((data) => data.readers, () => ({}));
+// 讀不到時回 null，和「有資料但還沒人看過」分開
+export function fetchAllReaders(): Promise<Record<string, number> | null> {
+  if (!blogApiEnabled) return Promise.resolve(null);
+  allReaders ??= request<{ readers: Record<string, number> }>('/v1/readers').then((data) => data.readers, () => null);
   return allReaders;
 }
 

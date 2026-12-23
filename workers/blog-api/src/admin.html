@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>部落格後台</title>
+<style>
+/* 配色、圓角與版型照 SunUI 後台（sunui-design 的 admin.css）：固定深色，表面分層，狀態色一定搭配文字 */
+html { scrollbar-gutter: stable; }
+:root {
+  color-scheme: dark;
+  --rail: #0a0a0b; --bg: #0e0e10; --card: #151517; --raised: #1c1c1f; --overlay: #222225;
+  --line: rgb(255 255 255 / .07); --line-strong: rgb(255 255 255 / .12);
+  --fg: #ececee; --subtle: #9b9ba1; --faint: #7d7d84;
+  --ok: #5cc99d; --ok-soft: rgb(92 201 157 / .12);
+  --warn: #f2914e; --warn-soft: rgb(242 145 78 / .13);
+  --bad: #f47c7c; --bad-soft: rgb(244 124 124 / .12);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { min-height: 100dvh; background: var(--bg); color: var(--fg); font: 14px/1.6 Geist, ui-sans-serif, system-ui, "PingFang TC", "Noto Sans TC", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:is(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+h1 { font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }
+h2 { font-size: 15px; font-weight: 600; }
+.sub { margin-top: 6px; font-size: 13px; color: var(--subtle); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+
+#login { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
+#login .card { width: 100%; max-width: 360px; padding: 32px; }
+#google { color-scheme: light; margin-top: 24px; min-height: 40px; }
+
+#app { display: flex; min-height: 100dvh; }
+.rail { position: sticky; top: 0; height: 100dvh; width: 232px; flex: none; display: flex; flex-direction: column; gap: 2px; padding: 16px 12px; background: var(--rail); border-right: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 18px; font-weight: 600; }
+.brand span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--fg); color: var(--rail); }
+.nav { display: flex; align-items: center; gap: 10px; width: 100%; height: 34px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--subtle); text-align: left; transition: color .15s, background .15s; }
+.nav:hover { color: var(--fg); background: var(--card); }
+.nav[aria-current] { color: var(--fg); font-weight: 500; background: var(--card); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.badge { margin-left: auto; min-width: 20px; padding: 0 5px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); font-size: 11px; font-weight: 600; line-height: 20px; text-align: center; }
+.rail .end { margin-top: auto; }
+main { flex: 1; min-width: 0; max-width: 1264px; margin: 0 auto; padding: 36px 32px 64px; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--subtle); font-size: 13px; white-space: nowrap; transition: color .15s, border-color .15s, background .15s; }
+.chip:hover { color: var(--fg); border-color: var(--line-strong); }
+.chip[aria-pressed="true"] { color: var(--fg); background: var(--raised); border-color: var(--line-strong); }
+.btn { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: none; font-size: 13px; transition: background .15s; }
+.btn:hover { background: var(--raised); }
+.btn.primary { background: var(--fg); border-color: var(--fg); color: var(--rail); font-weight: 600; }
+.btn.primary:hover { background: #fff; }
+.btn.danger { background: var(--bad-soft); border-color: transparent; color: var(--bad); }
+.btn:disabled { opacity: .5; cursor: default; }
+.field { height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-size: 13px; }
+.field::placeholder { color: var(--faint); }
+textarea.field { display: block; width: 100%; height: auto; min-height: 88px; margin-top: 12px; padding: 10px 12px; resize: vertical; }
+
+.notice { margin-bottom: 20px; padding: 12px 16px; border-radius: 12px; font-size: 13px; background: var(--bad-soft); color: var(--bad); }
+.queue { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding: 14px 16px; border-radius: 14px; background: var(--warn-soft); }
+.queue svg, .queue b.num { color: var(--warn); }
+.queue div { flex: 1; min-width: 0; }
+.queue small { display: block; font-size: 12px; color: var(--subtle); }
+.queue b.num { font-size: 22px; }
+.queue.clear { background: var(--ok-soft); color: var(--ok); font-size: 13px; }
+.queue.clear svg { color: var(--ok); }
+
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.kpi { padding: 16px 18px; }
+.kpi > span { font-size: 12.5px; color: var(--subtle); }
+.kpi strong { display: block; margin: 6px 0 8px; font-size: 26px; line-height: 1; font-weight: 600; letter-spacing: -.02em; }
+.kpi small { font-size: 12px; color: var(--faint); }
+.up { color: var(--ok); } .down { color: var(--bad); }
+
+.panel { padding: 18px; min-width: 0; }
+.panel > .head { margin-bottom: 14px; align-items: center; }
+.cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 16px; }
+.chart { display: flex; align-items: flex-end; gap: 2px; height: 168px; border-bottom: 1px solid var(--line); }
+.chart i { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.chart i::before { content: ""; width: 100%; height: var(--v); min-height: 2px; border-radius: 3px 3px 0 0; background: var(--subtle); transition: background .15s; }
+.chart i:hover::before { background: var(--fg); }
+.axis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--faint); }
+
+.rows > * { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.rows > :first-child { border-top: 0; }
+.rows .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a:hover .grow, a.post:hover h3, td a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.thumb { position: relative; flex: none; width: 72px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: var(--raised); display: grid; place-items: center; color: var(--faint); }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tools input { flex: 1; min-width: 180px; max-width: 320px; }
+.seg { display: flex; margin-left: auto; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); }
+.seg button { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: var(--subtle); font-size: 13px; }
+.seg button[aria-pressed="true"] { background: var(--overlay); color: var(--fg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.post { display: flex; flex-direction: column; overflow: hidden; transition: border-color .15s; }
+.post:hover { border-color: rgb(255 255 255 / .22); }
+.post .thumb { width: 100%; border-radius: 0; }
+.post .body { display: flex; flex: 1; flex-direction: column; padding: 14px 16px; }
+.post h3 { font-size: 14px; line-height: 1.5; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.post time { margin: 4px 0 14px; font-size: 12px; color: var(--faint); }
+.stats { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; }
+.stats span { display: inline-flex; align-items: center; gap: 6px; }
+.stats svg { color: var(--subtle); width: 15px; height: 15px; }
+.stats b { font-size: 15px; font-weight: 600; }
+.stats .recent { margin-left: auto; font-size: 12px; color: var(--faint); }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { padding: 10px 14px; color: var(--faint); font-size: 12px; font-weight: 500; text-align: left; white-space: nowrap; }
+td { padding: 9px 14px; border-top: 1px solid var(--line); }
+tbody tr:hover td { background: rgb(255 255 255 / .025); }
+th.num, td.num { text-align: right; }
+td a { display: flex; align-items: center; gap: 12px; }
+
+.comment { padding: 16px 18px; margin-bottom: 12px; }
+.comment .about { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--subtle); }
+.comment .about .thumb { width: 48px; border-radius: 5px; }
+.comment .who { margin-top: 12px; font-size: 13px; } .comment .who span { color: var(--faint); font-size: 12px; margin-left: 8px; }
+.comment p { margin: 4px 0 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tag { padding: 1px 7px; border-radius: 999px; background: var(--raised); color: var(--subtle); font-size: 11px; margin-left: 8px; }
+.section { margin: 28px 0 12px; } .section:first-child { margin-top: 0; }
+.empty { padding: 40px 20px; text-align: center; font-size: 13px; color: var(--subtle); }
+
+@media (max-width: 1000px) { .kpis { grid-template-columns: repeat(2, 1fr); } .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  main { padding: 24px 16px 96px; }
+  .rail { position: fixed; z-index: 5; inset: auto 0 0; width: auto; height: auto; flex-direction: row; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line); }
+  .brand { display: none; }
+  .nav { position: relative; flex: 1; flex-direction: column; justify-content: center; gap: 2px; height: 48px; font-size: 11px; line-height: 1.3; }
+  .nav .badge { position: absolute; top: 2px; left: 54%; min-width: 16px; line-height: 16px; background: var(--warn); color: var(--rail); }
+  .rail .end { margin: 0; }
+  .tools input { max-width: none; flex-basis: 100%; }
+  .wide { display: none; }
+  th, td { padding-inline: 10px; }
+  td .thumb { width: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="login" hidden>
+  <div class="card"><h1>部落格後台</h1><p class="sub">只有站長的 Google 帳號可以進入。</p><div id="google"></div><p id="loginError" class="sub" role="alert"></p></div>
+</div>
+<div id="app" hidden>
+  <nav class="rail" id="rail" aria-label="後台"></nav>
+  <main id="main"></main>
+</div>
+<script>
+const CLIENT_ID = '%GOOGLE_CLIENT_ID%';
+const SITE = '%SITE_URL%';
+const $ = (id) => document.getElementById(id);
+
+const ICONS = {
+  home: '<path d="M4 20V10m5 10V4m6 16v-8m5 8V7"/>',
+  posts: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  comments: '<path d="M20 15a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2Z"/>',
+  site: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  out: '<path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M15 8l4 4-4 4M19 12H9"/>',
+  eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.75"/>',
+  grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+};
+const icon = (name) => {
+  const box = document.createElement('template');
+  box.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+  return box.content.firstChild;
+};
+// 使用者輸入的內容一律當文字節點放進去，不組 HTML 字串
+function h(tag, props, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props ?? {})) {
+    if (value === undefined || value === null || value === false) continue;
+    if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value === true ? '' : value);
+  }
+  node.append(...children.flat(Infinity).filter((child) => child !== null && child !== undefined && child !== false));
+  return node;
+}
+const fmt = (value) => Number(value).toLocaleString('zh-TW');
+const dateOf = (ms) => new Date(ms).toLocaleString('zh-TW', { dateStyle: 'medium', timeStyle: 'short' });
+const remember = (key, value) => { try { localStorage.setItem(key, value); } catch { /* 無痕模式存不了就算了 */ } };
+const recall = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+
+const state = { days: 30, data: null, posts: [], postsFailed: false, view: recall('view') === 'list' ? 'list' : 'grid', sort: 'new', query: '', error: '' };
+
+async function api(query, body) {
+  const response = await fetch('/admin/api' + query, body && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  if (response.status === 401) { showLogin(); throw new Error(''); }
+  if (!response.ok) throw new Error('操作失敗，請再試一次。');
+  return response.json();
+}
+async function loadPosts() {
+  try {
+    const response = await fetch(SITE + '/posts.json');
+    if (!response.ok) throw new Error(String(response.status));
+    state.posts = await response.json();
+    state.postsFailed = false;
+  } catch { state.postsFailed = true; }
+}
+async function refresh() {
+  try {
+    const [data] = await Promise.all([api('?days=' + state.days), state.posts.length ? null : loadPosts()]);
+    Object.assign(state, { data, error: '' });
+  } catch (error) { state.error = error.message; }
+  if (state.data) render();
+  else if (state.error) showLogin(state.error);
+}
+async function act(...bodies) {
+  try { for (const body of bodies) await api('', body); } catch (error) { state.error = error.message; render(); return; }
+  await refresh();
+}
+
+/* ---------- 資料 ---------- */
+// 網站清單加上後端的數字；網站上已經沒有、但後端有紀錄的文章也列出來
+function articles() {
+  const { totals, comments, pages } = state.data;
+  const recent = new Map(pages.map((page) => [page.path, page]));
+  const known = new Map(state.posts.map((post) => [post.slug, post]));
+  for (const slug of Object.keys(totals)) if (!known.has(slug)) known.set(slug, { slug, title: slug, date: '', cover: null });
+  return [...known.values()].map((post) => ({
+    ...post,
+    url: `${SITE}/blog/${encodeURIComponent(post.slug)}`,
+    total: totals[post.slug] ?? 0,
+    recent: recent.get('/blog/' + post.slug)?.visitors ?? 0,
+    comments: comments[post.slug] ?? 0,
+  }));
+}
+const SORTS = { new: ['最新發布', (a, b) => b.date.localeCompare(a.date)], views: ['觀看最多', (a, b) => b.total - a.total], comments: ['留言最多', (a, b) => b.comments - a.comments] };
+const PAGE_NAMES = { '/': '首頁', '/en': '首頁（英文）', '/blog': '部落格列表', '/projects': '作品集', '/en/projects': '作品集（英文）', '/pricing': '服務費用', '/links': '連結頁' };
+const SOURCE_NAMES = { direct: '直接開啟或無法判斷', newsletter: '電子報' };
+
+/* ---------- 零件 ---------- */
+function thumb(cover) {
+  const box = h('span', { class: 'thumb' }, icon('posts'));
+  if (cover) {
+    const image = h('img', { src: cover.startsWith('/') ? SITE + cover : cover, alt: '', loading: 'lazy' });
+    image.addEventListener('error', () => image.remove());
+    box.append(image);
+  }
+  return box;
+}
+const head = (title, sub, ...actions) => h('header', { class: 'head' }, h('div', null, h('h1', null, title), h('p', { class: 'sub' }, sub)), h('div', { class: 'row' }, actions));
+const ranges = () => [[7, '7 天'], [30, '30 天'], [90, '90 天'], [365, '一年']].map(([days, label]) =>
+  h('button', { class: 'chip', type: 'button', 'aria-pressed': String(days === state.days), onclick: () => { state.days = days; refresh(); } }, label));
+const empty = (text) => h('p', { class: 'empty' }, text);
+const panel = (title, ...children) => h('section', { class: 'card panel' }, h('div', { class: 'head' }, h('h2', null, title)), children);
+
+function kpi(label, value, hint) {
+  return h('div', { class: 'card kpi' }, h('span', null, label), h('strong', { class: 'num' }, value), h('small', null, hint));
+}
+function change(current, previous) {
+  if (!previous) return '前期沒有資料可比';
+  const percent = Math.round(((current - previous) / previous) * 100);
+  if (!percent) return '與前期持平';
+  return h('span', { class: percent > 0 ? 'up' : 'down' }, `${percent > 0 ? '▲' : '▼'} ${Math.abs(percent)}% 與前 ${state.days} 天相比`);
+}
+function chart() {
+  const byDay = new Map(state.data.daily.map((row) => [row.day, row.visitors]));
+  const start = Date.parse(state.data.since);
+  const days = Array.from({ length: state.days }, (_, index) => new Date(start + index * 86_400_000).toISOString().slice(0, 10));
+  const max = Math.max(1, ...byDay.values());
+  const readout = h('span', { class: 'num sub', style: 'margin:0' }, `最高一天 ${fmt(byDay.size ? max : 0)} 次`);
+  const bars = h('div', { class: 'chart', role: 'img', 'aria-label': `近 ${state.days} 天每日觀看` }, days.map((day) => {
+    const value = byDay.get(day) ?? 0;
+    const text = `${day}：${fmt(value)} 次`;
+    const bar = h('i', { title: text, onpointerenter: () => { readout.textContent = text; } });
+    bar.style.setProperty('--v', (value / max) * 100 + '%');
+    return bar;
+  }));
+  return h('section', { class: 'card panel' }, h('div', { class: 'head' }, h('h2', null, '每日觀看'), readout), bars, h('div', { class: 'axis num' }, h('span', null, days[0]), h('span', null, days.at(-1))));
+}
+
+/* ---------- 頁面 ---------- */
+function overview() {
+  const { daily, previous, pending, pages, sources } = state.data;
+  const list = articles();
+  const sum = daily.reduce((total, row) => total + row.visitors, 0);
+  const today = new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 10);
+  const top = list.filter((post) => post.recent).sort((a, b) => b.recent - a.recent).slice(0, 5);
+  const others = pages.filter((page) => !page.path.startsWith('/blog/')).slice(0, 8);
+  return [
+    head('總覽', '同一人同一天只算一次，隔天再來會再算一次。日期為台北時間。', ranges()),
+    pending.length
+      ? h('a', { class: 'queue', href: '#comments' }, icon('comments'), h('div', null, '留言待確認', h('small', null, '公開之後讀者才看得到')), h('b', { class: 'num' }, fmt(pending.length)))
+      : h('p', { class: 'queue clear' }, icon('check'), '目前沒有需要你處理的留言。'),
+    h('section', { class: 'kpis', 'aria-label': '重點數字' },
+      kpi(`近 ${state.days} 天全站觀看`, fmt(sum), change(sum, previous)),
+      kpi('今天全站觀看', fmt(daily.find((row) => row.day === today)?.visitors ?? 0), '台北時間 0 點起算'),
+      kpi('文章累計觀看', fmt(list.reduce((total, post) => total + post.total, 0)), `共 ${fmt(list.length)} 篇文章`),
+      kpi('公開留言', fmt(list.reduce((total, post) => total + post.comments, 0)), '含你的回覆')),
+    chart(),
+    h('div', { class: 'cols' },
+      panel(`近 ${state.days} 天熱門文章`, top.length
+        ? h('div', { class: 'rows' }, top.map((post) => h('a', { href: post.url, target: '_blank', rel: 'noopener' }, thumb(post.cover), h('span', { class: 'grow' }, post.title), h('b', { class: 'num' }, fmt(post.recent)))))
+        : empty('這段期間還沒有人看文章。')),
+      h('div', { style: 'display:grid;gap:16px;min-width:0' },
+        panel('從哪裡來', sources.length
+          ? h('div', { class: 'rows' }, sources.slice(0, 8).map((row) => h('div', null, h('span', { class: 'grow' }, SOURCE_NAMES[row.source] ?? row.source), h('b', { class: 'num' }, fmt(row.visits)))))
+          : empty('還沒有資料。')),
+        panel('其他頁面', others.length
+          ? h('div', { class: 'rows' }, others.map((row) => h('div', null, h('span', { class: 'grow' }, PAGE_NAMES[row.path] ?? row.path), h('b', { class: 'num' }, fmt(row.visitors)))))
+          : empty('還沒有資料。')))),
+  ];
+}
+
+const stat = (name, label, value) => h('span', { 'aria-label': `${label} ${value}` }, icon(name), h('b', { class: 'num' }, fmt(value)));
+function postGrid(list) {
+  return h('div', { class: 'grid' }, list.map((post) => h('a', { class: 'card post', href: post.url, target: '_blank', rel: 'noopener' },
+    thumb(post.cover),
+    h('div', { class: 'body' }, h('h3', null, post.title), h('time', null, post.date),
+      h('div', { class: 'stats' }, stat('eye', '累計觀看', post.total), stat('comments', '留言', post.comments), h('span', { class: 'recent num' }, `近 ${state.days} 天 ${fmt(post.recent)}`))))));
+}
+function postTable(list) {
+  return h('div', { class: 'card', style: 'overflow:hidden' }, h('table', null,
+    h('thead', null, h('tr', null, h('th', null, '文章'), h('th', { class: 'wide' }, '發布日期'), h('th', { class: 'num wide' }, `近 ${state.days} 天`), h('th', { class: 'num' }, '觀看'), h('th', { class: 'num' }, '留言'))),
+    h('tbody', null, list.map((post) => h('tr', null,
+      h('td', null, h('a', { href: post.url, target: '_blank', rel: 'noopener' }, thumb(post.cover), h('span', null, post.title))),
+      h('td', { class: 'num wide', style: 'text-align:left' }, post.date),
+      h('td', { class: 'num wide' }, fmt(post.recent)),
+      h('td', { class: 'num' }, h('b', null, fmt(post.total))),
+      h('td', { class: 'num' }, fmt(post.comments)))))));
+}
+function posts() {
+  const results = h('div');
+  const show = () => {
+    const query = state.query.trim().toLowerCase();
+    const list = articles().filter((post) => (post.title + post.slug).toLowerCase().includes(query)).sort(SORTS[state.sort][1]);
+    results.replaceChildren(list.length ? (state.view === 'grid' ? postGrid(list) : postTable(list)) : h('div', { class: 'card' }, empty(query ? '找不到符合的文章。' : '還沒有文章。')));
+  };
+  const views = [['grid', '網格'], ['list', '列表']].map(([view, label]) => h('button', {
+    type: 'button', 'aria-pressed': String(state.view === view),
+    onclick: () => { state.view = view; remember('view', view); views.forEach((button, index) => button.setAttribute('aria-pressed', String(index === (view === 'grid' ? 0 : 1)))); show(); },
+  }, icon(view), label));
+  const search = h('input', { class: 'field', type: 'search', placeholder: '搜尋文章', 'aria-label': '搜尋文章', oninput: (event) => { state.query = event.target.value; show(); } });
+  search.value = state.query;
+  const sort = h('select', { class: 'field', 'aria-label': '排序', onchange: (event) => { state.sort = event.target.value; show(); } }, Object.entries(SORTS).map(([key, [label]]) => h('option', { value: key }, label)));
+  sort.value = state.sort;
+  show();
+  return [head('文章', '每篇的累計觀看與留言，點文章會開啟網站上的頁面。', ranges()), h('div', { class: 'tools' }, search, sort, h('div', { class: 'seg', role: 'group', 'aria-label': '顯示方式' }, views)), results];
+}
+
+function removeButton(id) {
+  let timer;
+  // 刪除無法復原，要按第二下才會執行
+  const button = h('button', { class: 'btn', type: 'button', onclick: () => {
+    if (button.classList.contains('danger')) { button.disabled = true; act({ action: 'delete', id }); return; }
+    button.classList.add('danger');
+    button.textContent = '再按一次刪除';
+    timer = setTimeout(() => { button.classList.remove('danger'); button.textContent = '刪除'; }, 4000);
+  } }, '刪除');
+  return button;
+}
+function commentCard(comment, isPending, bySlug) {
+  const post = bySlug.get(comment.slug);
+  const card = h('article', { class: 'card comment' },
+    h('a', { class: 'about', href: `${SITE}/blog/${encodeURIComponent(comment.slug)}`, target: '_blank', rel: 'noopener' }, thumb(post?.cover), h('span', null, post?.title ?? comment.slug)),
+    h('div', { class: 'who' }, h('b', null, comment.name), comment.is_author ? h('i', { class: 'tag', style: 'font-style:normal' }, '你的回覆') : null, h('span', null, dateOf(comment.created_at))),
+    h('p', null, comment.body));
+  const approve = { action: 'approve', id: comment.id };
+  const openReply = () => {
+    if (card.querySelector('textarea')) return;
+    const text = h('textarea', { class: 'field', 'aria-label': '回覆內容', maxlength: 2000 });
+    const send = h('button', { class: 'btn primary', type: 'button', style: 'margin-top:8px', onclick: () => {
+      if (!text.value.trim()) return;
+      send.disabled = true;
+      act(...(isPending ? [approve] : []), { action: 'reply', slug: comment.slug, body: text.value });
+    } }, isPending ? '公開並送出' : '送出回覆');
+    card.append(text, send);
+    text.focus();
+  };
+  card.append(h('div', { class: 'row' },
+    isPending && h('button', { class: 'btn primary', type: 'button', onclick: () => act(approve) }, '公開'),
+    !comment.is_author && h('button', { class: 'btn', type: 'button', onclick: openReply }, '回覆'),
+    removeButton(comment.id)));
+  return card;
+}
+function comments() {
+  const { pending, approved } = state.data;
+  const bySlug = new Map(state.posts.map((post) => [post.slug, post]));
+  const group = (list, isPending, text) => (list.length ? list.map((comment) => commentCard(comment, isPending, bySlug)) : [h('div', { class: 'card' }, empty(text))]);
+  return [
+    head('留言', '新留言要先公開，讀者才看得到。'),
+    h('h2', { class: 'section' }, `待確認（${pending.length}）`), group(pending, true, '沒有待確認的留言。'),
+    h('h2', { class: 'section' }, '已公開'), group(approved, false, '還沒有公開的留言。'),
+  ].flat();
+}
+
+/* ---------- 外框 ---------- */
+const PAGES = { overview: ['總覽', 'home', overview], posts: ['文章', 'posts', posts], comments: ['留言', 'comments', comments] };
+const current = () => (Object.hasOwn(PAGES, location.hash.slice(1)) ? location.hash.slice(1) : 'overview');
+function render() {
+  $('login').hidden = true;
+  $('app').hidden = false;
+  const page = current();
+  const waiting = state.data.pending.length;
+  document.title = `${PAGES[page][0]} | 部落格後台`;
+  $('rail').replaceChildren(
+    h('div', { class: 'brand' }, h('span', null, icon('posts')), '部落格後台'),
+    ...Object.entries(PAGES).map(([key, [label, name]]) => h('a', { class: 'nav', href: '#' + key, 'aria-current': key === page ? 'page' : null }, icon(name), label, key === 'comments' && waiting ? h('span', { class: 'badge num', 'aria-label': `${waiting} 則待確認` }, waiting) : null)),
+    h('a', { class: 'nav end', href: SITE + '/blog', target: '_blank', rel: 'noopener' }, icon('site'), '看網站'),
+    h('button', { class: 'nav', type: 'button', onclick: async () => { await fetch('/admin/logout', { method: 'POST' }); location.reload(); } }, icon('out'), '登出'));
+  const problem = state.error || (state.postsFailed ? '讀不到網站的文章清單，暫時沒有標題與封面。' : '');
+  $('main').replaceChildren(...(problem ? [h('p', { class: 'notice', role: 'alert' }, problem)] : []), ...PAGES[page][2]());
+}
+addEventListener('hashchange', () => { if (state.data) { render(); scrollTo(0, 0); } });
+
+function showLogin(message = '') {
+  state.data = null;
+  $('app').hidden = true;
+  $('login').hidden = false;
+  $('loginError').textContent = message;
+}
+async function signIn({ credential }) {
+  const response = await fetch('/admin/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ credential }) });
+  if (response.ok) refresh();
+  else showLogin(response.status === 403 ? '這個 Google 帳號不是站長，不能進入。' : '登入失敗，請再試一次。');
+}
+function googleReady() {
+  google.accounts.id.initialize({ client_id: CLIENT_ID, callback: signIn });
+  google.accounts.id.renderButton($('google'), { theme: 'filled_black', size: 'large', text: 'signin_with', locale: 'zh-TW' });
+}
+refresh();
+</script>
+<script src="https://accounts.google.com/gsi/client" async onload="googleReady()"></script>
+</body>
+</html>

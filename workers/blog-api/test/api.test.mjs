@@ -71,6 +71,7 @@ test('留言要先審核，公開後才看得到，站長可以回覆與刪除',
   const { comments } = (await call(`/v1/comments?slug=${slug}`)).data;
   assert.deepEqual(comments.map((item) => [item.body, item.isAuthor]), [[text, false], ['謝謝', true]]);
   assert.ok(!('visitor' in comments[0]));
+  assert.equal((await admin()).data.comments[slug], 2);
   await admin({ action: 'delete', id: mine[0].id });
   assert.equal((await call(`/v1/comments?slug=${slug}`)).data.comments.length, 1);
 });

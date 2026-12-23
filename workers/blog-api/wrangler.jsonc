@@ -10,6 +10,8 @@
   "routes": [{ "pattern": "blog-admin.synvize.com", "custom_domain": true }],
   "vars": {
     "ALLOWED_ORIGINS": "https://sunzhi-will.github.io",
+    // 後台從這裡讀文章清單（/posts.json）與封面圖
+    "SITE_URL": "https://sunzhi-will.github.io",
     "ADMIN_ORIGIN": "https://blog-admin.synvize.com",
     // OAuth 用戶端 ID 是公開資訊。站長信箱放在 secret：ADMIN_EMAIL
     "GOOGLE_CLIENT_ID": "385022749974-en5dmmshdneoh8co8qjdesbkvslas1n1.apps.googleusercontent.com"

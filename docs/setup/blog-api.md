@@ -23,11 +23,12 @@
 打開 <https://blog-admin.synvize.com>，用站長的 Google 帳號登入，一次有效 7 天：
 
 - 審核、回覆、刪除留言。新留言一律先待確認，按「公開」才會出現在文章下方。
-- 看每日人次、熱門頁面、訪客從哪裡來（電子報點進來的會單獨列出）。
+- 「總覽」看每日觀看、熱門文章、訪客從哪裡來（電子報點進來的會單獨列出）。
+- 「文章」看每篇的累計觀看與留言，可切換網格（有封面）與列表。標題與封面來自網站的 `/posts.json`，網站部署後自動更新。
 
 ## 人數怎麼算
 
-- 同一人同一天看同一頁只算一次，隔天再來會再算一次，所以顯示「人次」。
+- 同一人同一天看同一頁只算一次，隔天再來會再算一次，網站與後台顯示的「觀看」都是這個數字。
 - 不用 cookie，不存 IP。去重用的是每天更換的雜湊值，前天以前的會在有新訪客時自動刪除。留言會保留當天的雜湊值，用來限制洗版。
 - 搜尋引擎與常見機器人不計入。
 - 從部署那天開始累計，之前的造訪補不回來。
@@ -37,7 +38,7 @@
 ```bash
 cd workers/blog-api
 npx wrangler d1 migrations apply sun-blog --local
-npx wrangler dev --ip 127.0.0.1 --port 8811 --host 127.0.0.1:8811 --var HASH_SECRET:local ADMIN_EMAIL:owner@example.com GOOGLE_CLIENT_ID:test-client GOOGLE_JWKS_URL:http://127.0.0.1:8812 ADMIN_ORIGIN:http://127.0.0.1:8811
+npx wrangler dev --ip 127.0.0.1 --port 8811 --host 127.0.0.1:8811 --var HASH_SECRET:local ADMIN_EMAIL:owner@example.com GOOGLE_CLIENT_ID:test-client GOOGLE_JWKS_URL:http://127.0.0.1:8812 ADMIN_ORIGIN:http://127.0.0.1:8811 SITE_URL:http://127.0.0.1:4387
 ```
 
 另開一個終端機執行 `node --test test/api.test.mjs`。

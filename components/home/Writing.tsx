@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { ReaderCount } from '@/components/blog/ReaderCount';
 import { NewsletterSubscribe } from '@/components/blog/NewsletterSubscribe';
 import { Reveal } from '@/components/motion/Reveal';
 import { homeCopy } from '@/data/translations/home';
@@ -44,9 +45,12 @@ export function Writing({ lang, posts }: { lang: Lang; posts: HomePost[] }) {
                     </div>
                   )}
                   <div className="min-w-0">
-                    <p className="font-geist-mono text-xs text-zinc-200">
-                      {formatDate(post.date, lang === 'zh-TW' ? 'zh-TW' : 'en-US')}
-                      {post.minutes ? ` · ${copy.minutes(post.minutes)}` : ''}
+                    <p className="flex flex-wrap items-center gap-x-2 font-geist-mono text-xs text-zinc-200">
+                      <span>
+                        {formatDate(post.date, lang === 'zh-TW' ? 'zh-TW' : 'en-US')}
+                        {post.minutes ? ` · ${copy.minutes(post.minutes)}` : ''}
+                      </span>
+                      <ReaderCount slug={post.slug} lang={lang} prefix={<span aria-hidden="true">·</span>} />
                     </p>
                     <h3 className="mt-3 text-xl font-semibold leading-snug tracking-tight text-white transition-colors duration-200 [text-wrap:balance] group-hover:text-yellow-400 md:text-2xl">
                       {post.title}
