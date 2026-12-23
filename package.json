@@ -7,6 +7,9 @@
     "clean-dev": "rm -rf .next tsconfig.tsbuildinfo && npm run dev",
     "prebuild": "node scripts/copy-blog-images.js && node scripts/generate-rss.js",
     "build": "next build",
+    "postbuild": "node scripts/fix-html-lang.js",
+    "optimize:projects": "node scripts/optimize-project-images.js",
+    "check:links": "node scripts/check-links.js",
     "start": "next start",
     "lint": "next lint",
     "deploy": "next build && next export && gh-pages -d out"

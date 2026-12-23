@@ -3,27 +3,34 @@ import { taipeiDesignFestivalHackathon } from './taipei-design-festival-hackatho
 import { doubleCityHackathon } from './double-city-hackathon';
 import { tedAiLecture } from './ted-ai-lecture';
 import { unityCvCourse } from './unity-cv-course';
+import { withWebp } from '@/lib/project-images';
+
+// 活動照片改載入 WebP
+const withMedia = <T extends { media: Array<{ type: 'image' | 'youtube' | 'video'; src: string; alt: string }> }>(item: T) => ({
+    ...item,
+    media: item.media.map(withWebp)
+});
 
 export const activities = {
     'zh-TW': {
         hackathons: {
             title: '黑客松',
             items: [
-                digitimesHackathon['zh-TW'],
-                doubleCityHackathon['zh-TW'],
-                taipeiDesignFestivalHackathon['zh-TW']
+                withMedia(digitimesHackathon['zh-TW']),
+                withMedia(doubleCityHackathon['zh-TW']),
+                withMedia(taipeiDesignFestivalHackathon['zh-TW'])
             ]
         },
         speaking: {
             title: '演講分享',
             items: [
-                tedAiLecture['zh-TW']
+                withMedia(tedAiLecture['zh-TW'])
             ]
         },
         teaching: {
             title: '教學活動',
             items: [
-                unityCvCourse['zh-TW']
+                withMedia(unityCvCourse['zh-TW'])
             ]
         }
     },
@@ -31,21 +38,21 @@ export const activities = {
         hackathons: {
             title: 'Hackathons',
             items: [
-                digitimesHackathon['en'],
-                doubleCityHackathon['en'],
-                taipeiDesignFestivalHackathon['en']
+                withMedia(digitimesHackathon['en']),
+                withMedia(doubleCityHackathon['en']),
+                withMedia(taipeiDesignFestivalHackathon['en'])
             ]
         },
         speaking: {
             title: 'Speaking',
             items: [
-                tedAiLecture['en']
+                withMedia(tedAiLecture['en'])
             ]
         },
         teaching: {
             title: 'Teaching',
             items: [
-                unityCvCourse['en']
+                withMedia(unityCvCourse['en'])
             ]
         }
     }

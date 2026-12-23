@@ -1,7 +1,8 @@
 'use client'
 
-import { forwardRef, useEffect, useMemo, useRef, useState } from 'react';
+import { forwardRef, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   AnimatePresence,
   motion,
@@ -125,9 +126,16 @@ function FeaturedCard({ item, index, total, progress, pinned, detailsLabel, achi
 }
 
 // AnimatePresence 的 popLayout 需要拿到實際的 DOM 節點，所以這裡要轉發 ref
-const WorkCard = forwardRef<HTMLLIElement, { item: ShowcaseItem; onOpen: () => void; delay: number }>(({ item, onOpen, delay }, ref) => {
+const WorkCard = forwardRef<HTMLLIElement, { item: ShowcaseItem; href: string; onOpen: () => void; delay: number }>(({ item, href, onOpen, delay }, ref) => {
   const { name, tagline } = splitShowcaseTitle(item);
   const cover = coverOf(item);
+
+  // 是真正的連結，可以另開分頁、也讓搜尋引擎找得到；一般點擊則開快速瀏覽彈窗
+  const handleClick = (e: MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onOpen();
+  };
 
   return (
     <motion.li
@@ -138,7 +146,7 @@ const WorkCard = forwardRef<HTMLLIElement, { item: ShowcaseItem; onOpen: () => v
       exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
       transition={{ duration: 0.5, ease: EASE_OUT, delay, layout: { duration: 0.5, ease: EASE_OUT } }}
     >
-      <button type="button" onClick={onOpen} className="group block w-full text-left">
+      <Link href={href} onClick={handleClick} className="group block w-full text-left">
         <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-zinc-950">
           {cover && (
             <CoverImage
@@ -161,7 +169,7 @@ const WorkCard = forwardRef<HTMLLIElement, { item: ShowcaseItem; onOpen: () => v
           {item.startYear && <span className="font-geist-mono text-xs text-zinc-200">{item.startYear}</span>}
         </div>
         <p className="mt-0.5 truncate text-sm text-zinc-200">{tagline}</p>
-      </button>
+      </Link>
     </motion.li>
   );
 });
@@ -171,6 +179,7 @@ export function Work({ lang }: { lang: Lang }) {
   const t = translations[lang];
   const copy = homeCopy[lang].work;
   const projects = t.projects.items as ShowcaseItem[];
+  const prefix = lang === 'en' ? '/en' : '';
   const featured = projects.slice(0, FEATURED_COUNT);
 
   const [filter, setFilter] = useState<string | null>(null);
@@ -229,7 +238,9 @@ export function Work({ lang }: { lang: Lang }) {
         <div className="mt-20 md:mt-10">
           <Reveal className="flex flex-wrap items-baseline justify-between gap-4">
             <h3 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">{copy.all}</h3>
-            <span className="eyebrow">{String(projects.length).padStart(2, '0')}</span>
+            <Link href={`${prefix}/projects`} className="link-draw text-sm font-medium text-zinc-200 hover:text-yellow-400">
+              {copy.browse} ({projects.length}) <span aria-hidden="true">→</span>
+            </Link>
           </Reveal>
 
           <Reveal className="-mx-5 mt-6 overflow-x-auto px-5 scrollbar-hide md:mx-0 md:px-0">
@@ -271,7 +282,7 @@ export function Work({ lang }: { lang: Lang }) {
           <ul className="relative mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             <AnimatePresence mode="popLayout" initial={false}>
               {visible.map((item, i) => (
-                <WorkCard key={item.title} item={item} onOpen={() => open(item)} delay={(i % INITIAL_VISIBLE) * 0.04} />
+                <WorkCard key={item.title} item={item} href={`${prefix}/projects/${item.slug}`} onOpen={() => open(item)} delay={(i % INITIAL_VISIBLE) * 0.04} />
               ))}
             </AnimatePresence>
           </ul>

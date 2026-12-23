@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MediaCarousel } from './MediaCarousel';
 import { type ShowcaseItem, splitShowcaseTitle } from './showcase';
@@ -160,7 +161,7 @@ export function ProjectDetail({ items, index, lang, onChange, onClose }: Project
 
                     <p className="mt-5 text-[15px] leading-relaxed text-zinc-200">{item.description}</p>
 
-                    {links.length > 0 && (
+                    {(links.length > 0 || item.slug) && (
                       <div className="mt-6 flex flex-wrap gap-2.5">
                         {links.map((link, i) => (
                           <a
@@ -177,7 +178,20 @@ export function ProjectDetail({ items, index, lang, onChange, onClose }: Project
                             {link.label} <span aria-hidden="true">↗</span>
                           </a>
                         ))}
+                        {item.slug && (
+                          <Link
+                            href={`${lang === 'en' ? '/en' : ''}/projects/${item.slug}`}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-zinc-200 transition-colors duration-200 hover:border-white/40 hover:text-white"
+                          >
+                            {copy.openPage} <span aria-hidden="true">→</span>
+                          </Link>
+                        )}
                       </div>
+                    )}
+                    {(item.sourcePrivate || item.siteOffline) && (
+                      <p className="mt-4 text-sm text-zinc-200">
+                        {[item.sourcePrivate && copy.sourcePrivate, item.siteOffline && copy.siteOffline].filter(Boolean).join(' · ')}
+                      </p>
                     )}
 
                     {item.achievements && item.achievements.length > 0 && (

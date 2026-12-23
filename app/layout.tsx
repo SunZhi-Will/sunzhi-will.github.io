@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     default: "謝上智 - 軟體工程師 | AI 開發者",
     template: "%s | Sun"
   },
+  metadataBase: new URL(baseUrl),
   description: "Full-stack engineer specializing in AI application development and Unity game development",
   icons: {
     icon: [
@@ -33,10 +34,6 @@ export const metadata: Metadata = {
     apple: '/apple-icon.png',
   },
   alternates: {
-    languages: {
-      'en': 'Sun Zhi - Software Engineer | AI Developer',
-      'zh-TW': '謝上智 - 軟體工程師 | AI 開發者'
-    },
     types: {
       'application/rss+xml': `${baseUrl}/feed.xml`,
       'application/atom+xml': `${baseUrl}/feed.atom`,
@@ -100,8 +97,10 @@ const jsonLd = {
             jobTitle: 'Software Engineer',
             sameAs: [
                 'https://github.com/SunZhi-Will',
-                'https://www.linkedin.com/in/sunzhiwill',
-                'https://sunzhi-will.github.io',
+                'https://www.linkedin.com/in/sunzhi-will',
+                'https://www.threads.net/@bing_sunzhi',
+                'https://www.youtube.com/@suncodestudio',
+                'https://medium.com/@sun055676',
             ],
             knowsAbout: ['Artificial Intelligence', 'Full-Stack Development', 'Unity', 'React', 'Next.js', 'TypeScript'],
         },

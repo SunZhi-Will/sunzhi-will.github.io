@@ -27,15 +27,15 @@ export const ithomeHelper = {
         link: "https://chromewebstore.google.com/detail/it%E9%82%A6%E5%B9%AB%E5%BF%99%E8%BC%94%E5%8A%A9%E5%B7%A5%E5%85%B7/paedeejpideeiefggglnckdepolohefa?utm_source=item-share-cb"
     },
     'en': {
-        title: "iT邦幫忙輔助工具",
+        title: "iThome Helper - Writing Tools for the iThome Forum",
         buttonText: "Chrome Extension",
-        description: "A Chrome extension designed specifically for iT邦幫忙 (https://ithelp.ithome.com.tw/), providing better editing experience and writing assistance features.",
+        description: "A Chrome extension designed specifically for iThome (https://ithelp.ithome.com.tw/), providing better editing experience and writing assistance features.",
         category: "Frontend Development",
         achievements: [
             "Vertical toolbar: Convert horizontal editor toolbar to vertical display",
             "Floating positioning: Toolbar fixed on the left side without affecting editing area",
             "Drag and drop: Support drag to adjust toolbar position",
-            "Quick Notion import: One-click import Notion content to iT邦幫忙",
+            "Quick Notion import: One-click import Notion content to iThome",
             "Drag and drop image upload: Support dragging images directly to editor"
         ],
         technologies: [
@@ -46,10 +46,10 @@ export const ithomeHelper = {
             "CSS3"
         ],
         media: [
-            { type: 'image' as const, src: "/projects/ithome_helper/logo.png", alt: "iT邦幫忙輔助工具 Logo" },
-            { type: 'image' as const, src: "/projects/ithome_helper/screenshot1.png", alt: "iT邦幫忙輔助工具 - 垂直工具列展示" },
-            { type: 'image' as const, src: "/projects/ithome_helper/screenshot2.png", alt: "iT邦幫忙輔助工具 - 懸浮定位效果" },
-            { type: 'image' as const, src: "/projects/ithome_helper/screenshot3.png", alt: "iT邦幫忙輔助工具 - 深色模式適應" }
+            { type: 'image' as const, src: "/projects/ithome_helper/logo.png", alt: "iThome Helper Logo" },
+            { type: 'image' as const, src: "/projects/ithome_helper/screenshot1.png", alt: "iThome Helper vertical toolbar" },
+            { type: 'image' as const, src: "/projects/ithome_helper/screenshot2.png", alt: "iThome Helper floating position" },
+            { type: 'image' as const, src: "/projects/ithome_helper/screenshot3.png", alt: "iThome Helper in dark mode" }
         ],
         link: "https://chromewebstore.google.com/detail/it%E9%82%A6%E5%B9%AB%E5%BF%99%E8%BC%94%E5%8A%A9%E5%B7%A5%E5%85%B7/paedeejpideeiefggglnckdepolohefa?utm_source=item-share-cb"
     }

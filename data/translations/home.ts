@@ -22,12 +22,17 @@ export const homeCopy: Record<Lang, {
         all: string;
         details: string;
         showAll: string;
+        browse: string;
+        openPage: string;
+        sourcePrivate: string;
+        siteOffline: string;
         showLess: string;
         prev: string;
         next: string;
         close: string;
         playVideo: string;
     };
+    writing: { title: string; all: string; minutes: (n: number) => string };
     skills: { hint: string };
     dock: { social: string; top: string };
     contact: {
@@ -61,12 +66,17 @@ export const homeCopy: Record<Lang, {
             all: '全部專案',
             details: '查看詳情',
             showAll: '顯示全部',
+            browse: '搜尋全部專案',
+            openPage: '開啟專案頁',
+            sourcePrivate: '原始碼未公開',
+            siteOffline: '網站暫停服務',
             showLess: '收合',
             prev: '上一個',
             next: '下一個',
             close: '關閉',
             playVideo: '播放影片'
         },
+        writing: { title: '最新文章', all: '所有文章', minutes: (n) => `${n} 分鐘` },
         skills: { hint: '滑鼠停留可暫停' },
         dock: { social: '社群連結', top: '回到頂端' },
         contact: {
@@ -100,12 +110,17 @@ export const homeCopy: Record<Lang, {
             all: 'All projects',
             details: 'View details',
             showAll: 'Show all',
+            browse: 'Search all projects',
+            openPage: 'Open project page',
+            sourcePrivate: 'Source not public',
+            siteOffline: 'Site currently offline',
             showLess: 'Show less',
             prev: 'Previous',
             next: 'Next',
             close: 'Close',
             playVideo: 'Play video'
         },
+        writing: { title: 'Writing', all: 'All posts', minutes: (n) => `${n} min read` },
         skills: { hint: 'Hover to pause' },
         dock: { social: 'Social links', top: 'Back to top' },
         contact: {

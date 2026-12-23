@@ -7,7 +7,7 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sunzhi-will.github.
 
 export const metadata: Metadata = {
   title: {
-    default: "Blog | Sun",
+    absolute: "Blog | Sun",
     template: "%s | Sun's Blog"
   },
   description: "Exploring software engineering, AI development, and the art of building great products.",

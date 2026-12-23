@@ -8,7 +8,8 @@ import { useHideOnScroll } from '@/lib/use-hide-on-scroll';
 import { scrollToSection } from '@/lib/use-site-lang';
 import type { Lang } from '@/types';
 
-export type TabId = 'home' | 'blog' | 'pricing' | 'links';
+// projects 沒有自己的分頁鈕，在專案頁時五個圖示都不亮
+export type TabId = 'home' | 'projects' | 'blog' | 'pricing' | 'links';
 
 const ICONS: Record<string, string> = {
   home: 'M3 11l9-8 9 8M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5',
@@ -86,7 +87,7 @@ export function TabBar({ current, lang, hideOnScroll = false }: TabBarProps) {
     return (
       <Link
         key={tab.id}
-        href={tab.href}
+        href={tab.id === 'home' && !zh ? '/en' : tab.href}
         aria-current={isActive ? 'page' : undefined}
         // 已經在首頁時，點「首頁」是回到最上面，而不是什麼都不發生
         onClick={(e) => {

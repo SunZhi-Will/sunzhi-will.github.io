@@ -2,6 +2,10 @@ import type { MediaContent } from '@/types';
 
 // 專案與活動共用的展示資料形狀，讓兩者能共用卡片與詳情彈窗
 export type ShowcaseItem = {
+  // 有專案頁的項目才有 slug，活動沒有
+  slug?: string;
+  sourcePrivate?: boolean;
+  siteOffline?: boolean;
   title: string;
   description: string;
   category: string;

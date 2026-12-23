@@ -8,10 +8,11 @@ import { EASE_OUT } from '@/components/motion/ease';
 import { useHideOnScroll } from '@/lib/use-hide-on-scroll';
 import type { Lang } from '@/types';
 
-export type PageId = 'blog' | 'links' | 'pricing';
+export type PageId = 'projects' | 'blog' | 'links' | 'pricing';
 
 export const NAV_PAGES: Array<{ id: 'home' | PageId; href: string; zh: string; en: string }> = [
   { id: 'home', href: '/', zh: '作品集', en: 'Portfolio' },
+  { id: 'projects', href: '/projects', zh: '專案', en: 'Projects' },
   { id: 'blog', href: '/blog', zh: '部落格', en: 'Blog' },
   { id: 'pricing', href: '/pricing', zh: '服務費用', en: 'Pricing' },
   { id: 'links', href: '/links', zh: '個人連結', en: 'Links' },
@@ -36,6 +37,9 @@ export function PageNav({ current, lang, hideOnScroll = false, back, tools }: Pa
   const scrolledDown = useHideOnScroll();
   const hidden = hideOnScroll && scrolledDown && !focused;
   const zh = lang === 'zh-TW';
+  // 首頁與專案頁有英文網址，其他頁面在同一個網址切換語言
+  const hrefOf = (page: { id: string; href: string }) =>
+    !zh && (page.id === 'home' || page.id === 'projects') ? `/en${page.href === '/' ? '' : page.href}` : page.href;
 
   const shell = 'border-line bg-surface/85 shadow-pop';
   const logoText = 'text-fg';
@@ -79,7 +83,7 @@ export function PageNav({ current, lang, hideOnScroll = false, back, tools }: Pa
           )}
 
           <Link
-            href="/"
+            href={zh ? '/' : '/en'}
             className={`group flex items-center gap-2 rounded-2xl px-2.5 py-1.5 ${logoText}`}
             aria-label={zh ? '回首頁' : 'Home'}
           >
@@ -93,7 +97,7 @@ export function PageNav({ current, lang, hideOnScroll = false, back, tools }: Pa
               return (
                 <Link
                   key={page.id}
-                  href={page.href}
+                  href={hrefOf(page)}
                   aria-current={active ? 'page' : undefined}
                   className={`relative rounded-2xl px-3.5 py-2 text-[13px] font-medium transition-colors duration-200 ${active ? itemActive : itemBase}`}
                 >
