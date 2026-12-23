@@ -13,12 +13,12 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 </style>
 </head>
 <body>
-<h1>Readloop Privacy Policy &amp; 隱私權政策</h1>
-<p><em>Last updated: December 20, 2026</em>
-<em>最後更新日期：2026 年 12 月 20 日</em></p>
+<h1>Readloop Privacy Policy &#x26; 隱私權政策</h1>
+<p><em>Last updated: December 23, 2026</em>
+<em>最後更新日期：2026 年 12 月 23 日</em></p>
 <p><a href="#english">English</a> | <a href="#%E4%B8%AD%E6%96%87">中文</a></p>
 <h1 id="english">English</h1>
-<p>Readloop (formerly LexiTechly) translates web pages and the text inside manga images. What you read and translate never passes through our servers: your browser sends text directly to the translation source you choose, as described below. There are no ads, analytics or trackers. You can use Readloop without an account. Only if you sign in on our website, for example to buy Pro, do we keep the account data listed below.</p>
+<p>Readloop (formerly LexiTechly) translates web pages and the text inside manga images. What you read and translate never passes through our servers: your browser sends text directly to the translation source you choose, as described below. There are no ads and no trackers. The extension sends anonymous usage statistics only if you agree to it, and our website counts visits without cookies; both are described below. You can use Readloop without an account. Only if you sign in on our website, for example to buy Pro, do we keep the account data listed below.</p>
 <h2>When it runs</h2>
 <p>Translation starts only when you ask for it: with a button in the popup, a right-click menu item, or a shortcut. Once started on a tab, it keeps translating as you scroll or turn pages until you stop it. If you do not start it on a page, nothing from that page is sent.</p>
 <h2>What is sent, and where</h2>
@@ -31,7 +31,8 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 <th>Destination</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>Google Translate (default)</td>
 <td>Text, source and target language</td>
 <td><code>translate.googleapis.com</code></td>
@@ -71,9 +72,10 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 <td>Text, translation instructions</td>
 <td><code>chat.mistral.ai</code> (Mistral AI)</td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <ul>
-<li>For image translation, Gemini and the AI websites also receive the names from that series&#39; name list that appear in the text, and up to 8 recent lines of dialogue, so that names and tone stay consistent.</li>
+<li>For image translation, Gemini and the AI websites also receive the names from that series' name list that appear in the text, and up to 8 recent lines of dialogue, so that names and tone stay consistent.</li>
 <li>When your chosen source is unavailable, the text is sent to Google Translate instead. When Google Translate is blocked and you have saved a Gemini API key, the Gemini API may be used instead.</li>
 <li>If you download offline translation in a supported browser, it can be used when Google Translate is blocked. That text stays on your computer.</li>
 <li>As with any web request, each service receives your IP address. Its own privacy policy applies to what it receives.</li>
@@ -81,11 +83,11 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 <h3>The experimental AI websites</h3>
 <p>Before you use each of these for the first time, Readloop explains what will happen and asks you to agree. It then uses the website in your own browser, with the sign-in your browser already has. For ChatGPT, Qwen, Duck.ai and Mistral it opens a background tab, which closes after a few minutes of inactivity.</p>
 <ul>
-<li>Readloop never reads or stores your password. To check whether you are signed in and to send a request, it uses the website&#39;s session information in your browser. That information is sent only to the same website.</li>
+<li>Readloop never reads or stores your password. To check whether you are signed in and to send a request, it uses the website's session information in your browser. That information is sent only to the same website.</li>
 <li>ChatGPT and Gemini use temporary chats that do not appear in your history. OpenAI says it may keep a copy for up to 30 days for safety.</li>
-<li>Qwen chats appear in your Qwen history if you are signed in. Readloop also sets Qwen&#39;s thinking mode to &quot;Fast&quot; in your browser; you can change it back on the website.</li>
+<li>Qwen chats appear in your Qwen history if you are signed in. Readloop also sets Qwen's thinking mode to "Fast" in your browser; you can change it back on the website.</li>
 <li>Mistral chats stay in your Mistral history. Duck.ai keeps recent chats in your own browser.</li>
-<li>These are not uses officially offered by the websites. They may stop working, and a website&#39;s terms may restrict automated use.</li>
+<li>These are not uses officially offered by the websites. They may stop working, and a website's terms may restrict automated use.</li>
 </ul>
 <h2>Other connections</h2>
 <ul>
@@ -100,9 +102,23 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 <li>The source language you chose for each website</li>
 <li>A problem log of up to 300 images: recognized text, translation and image address without its host name. It is never sent. You can export it yourself</li>
 <li>Downloaded recognition models</li>
+<li>If you agreed to share anonymous usage statistics: counts not sent yet, the week you agreed, and which features you used today</li>
 <li>The date you installed the extension, how many whole books you started today, and, if you connected an account, its email address and sign-in token</li>
 </ul>
 <p>Page translations are not saved. If you used LexiTechly before version 1.5.0, vocabulary and conversations you saved may still be in your browser. Readloop no longer uses them.</p>
+<h2>Anonymous usage statistics (optional)</h2>
+<p>The extension asks once whether you want to share anonymous usage statistics. Nothing is recorded or sent unless you agree, and you can turn it off in Settings at any time, which also deletes anything not sent yet.</p>
+<p>If you agree, every few hours of use it sends daily counts to <code>readloop.synvize.com</code>:</p>
+<ul>
+<li>Which features were used, how many page batches and images were translated or failed, how long images took, and how often a free limit was reached</li>
+<li>Error codes and the line in Readloop's own code where an error happened</li>
+<li>Extension version, plan (free, trial or Pro), translation source, languages, browser and operating system type</li>
+<li>Whether this is the first use of the day, week or month, and how many weeks it has been since you agreed</li>
+</ul>
+<p>It never includes web addresses, website names, series titles, original text, translations, images, your email or a user or device ID. It is not linked to your account, even if you connected one.</p>
+<h2>Website statistics</h2>
+<p>Our website counts page views and steps such as pressing Install or starting a payment, together with the website or link you came from, country, page language and whether you use a phone. We store only daily totals. We do not use cookies or a visitor ID for this, and we do not store your IP address. The source and the steps already counted are kept in your browser tab and disappear when you close it. Errors in our pages are reported with the error message and its position in our code. If your browser sends Do Not Track or Global Privacy Control, nothing is counted.</p>
+<p>We delete statistics from both the extension and the website after about 13 months.</p>
 <h2>Accounts and purchases (optional)</h2>
 <p>If you sign in at <code>readloop.synvize.com</code> with Google, our server, hosted on Cloudflare, keeps:</p>
 <ul>
@@ -111,8 +127,8 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 <li>The browsers you are signed in on and the computers you connected: browser and operating system name, and when each was last used</li>
 <li>A record of changes we make to your account, such as extending Pro, with the reason</li>
 </ul>
-<p>Payments are handled by SHOPLINE Payments on its own page. It receives your payment details, and we never see or store your card number. The website uses one sign-in cookie and no tracking cookies. The sign-in button is loaded from Google.</p>
-<p>After you connect the extension to your account, it contacts <code>readloop.synvize.com</code> to check your plan. It sends only its sign-in token, never what you read or translate. If you do not connect an account, it does not contact our server.</p>
+<p>Payments are handled by SHOPLINE Payments. A single payment happens on its payment page, and a subscription uses its card form inside our buy page. Your payment details and email go straight to it, and we never see or store your full card number. If you choose automatic renewal, we keep the billing reference it gives us and the last four digits of your card so the next period can be charged. The reference is deleted when you cancel, and both are deleted when you delete your account. The card form loads code from SHOPLINE Payments and its fraud prevention service, only when you open the card window. The website uses one sign-in cookie and no tracking cookies. The sign-in button is loaded from Google.</p>
+<p>After you connect the extension to your account, it contacts <code>readloop.synvize.com</code> to check your plan. It sends only its sign-in token, never what you read or translate. If you do not connect an account and do not share anonymous statistics, it does not contact our server.</p>
 <h2>Your control</h2>
 <ul>
 <li>In Settings, you can clear saved image translations (with the name lists and problem log), clear the recognition models, and remove your API key.</li>
@@ -126,11 +142,11 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 <li><strong>storage, unlimitedStorage:</strong> keep settings, saved translations and models on your computer</li>
 <li><strong>contextMenus:</strong> the right-click translation items</li>
 <li><strong>offscreen:</strong> recognize text in a hidden extension page</li>
-<li><strong>alarms:</strong> close the hidden page and background tabs when idle</li>
-<li><strong>declarativeNetRequestWithHostAccess:</strong> set the Origin and Referer headers on Readloop&#39;s own requests to <code>gemini.google.com</code>. It does not change other requests</li>
+<li><strong>alarms:</strong> close the hidden page and background tabs when idle, and send anonymous statistics every few hours if you agreed</li>
+<li><strong>declarativeNetRequestWithHostAccess:</strong> set the Origin and Referer headers on Readloop's own requests to <code>gemini.google.com</code>. It does not change other requests</li>
 </ul>
 <h2>Limited use</h2>
-<p>Readloop&#39;s use of information complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including the Limited Use requirements. We do not sell user data, use it for advertising or credit decisions, or allow people to read it.</p>
+<p>Readloop's use of information complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including the Limited Use requirements. We do not sell user data, use it for advertising or credit decisions, or allow people to read it.</p>
 <h2>Children, changes and contact</h2>
 <p>Readloop is not directed at children under 13. We will update this page when our practices change, and the date above will change with it.</p>
 <ul>
@@ -138,7 +154,7 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 </ul>
 <hr>
 <h1 id="中文" lang="zh-Hant">中文</h1>
-<p>Readloop 讀迴（原名 LexiTechly）可以翻譯網頁，以及漫畫圖片裡的文字。你讀的內容與譯文不會經過我們的伺服器：翻譯時，你的瀏覽器會把文字直接送到你選的翻譯來源，細節如下。沒有廣告、分析或追蹤程式。不用帳號就能使用。只有在你登入我們的網站時（例如購買 Pro），我們才會保存下面列出的帳號資料。</p>
+<p>Readloop 讀迴（原名 LexiTechly）可以翻譯網頁，以及漫畫圖片裡的文字。你讀的內容與譯文不會經過我們的伺服器：翻譯時，你的瀏覽器會把文字直接送到你選的翻譯來源，細節如下。沒有廣告，也沒有追蹤程式。擴充功能只有在你同意後才會傳送匿名的使用統計；官網會計算造訪次數，但不用 Cookie。兩者的內容都寫在下面。不用帳號就能使用。只有在你登入我們的網站時（例如購買 Pro），我們才會保存下面列出的帳號資料。</p>
 <h2>什麼時候會執行</h2>
 <p>只有在你按下 popup 的按鈕、右鍵選單或快捷鍵時，才會開始翻譯。在某個分頁開始後，捲動或換頁時會接著翻，直到你停止。沒有啟動翻譯的網頁，內容不會送出。</p>
 <h2>會送出什麼、送到哪裡</h2>
@@ -151,7 +167,8 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 <th>送到哪裡</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>Google 翻譯（預設）</td>
 <td>文字、原文與目標語言</td>
 <td><code>translate.googleapis.com</code></td>
@@ -191,7 +208,8 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 <td>文字、翻譯指示</td>
 <td><code>chat.mistral.ai</code>（Mistral AI）</td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <ul>
 <li>翻譯圖片時，為了讓譯名與語氣一致，Gemini 與各 AI 網站還會收到這次文字裡出現的譯名，以及最近最多 8 句對白。</li>
 <li>你選的來源不能用時，文字會改送到 Google 翻譯。Google 翻譯被擋下、而你存有 Gemini API Key 時，可能改用 Gemini API。</li>
@@ -220,9 +238,23 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 <li>你為各網站選的原文語言</li>
 <li>最多 300 張圖的問題紀錄：辨識出的原文、譯文、去掉主機名稱的圖片網址。不會送出，你可以自己匯出</li>
 <li>下載的辨識模型</li>
+<li>你同意傳送匿名使用統計時：還沒送出的次數、同意的那一週，以及今天用過哪些功能</li>
 <li>安裝擴充功能的日期、今天開始了幾本整本翻譯，以及連接帳號後的 Email 與登入憑證</li>
 </ul>
 <p>網頁翻譯的譯文不會儲存。如果你用過 1.5.0 之前的 LexiTechly，當時存下的單字與對話可能還在你的瀏覽器裡，Readloop 已經不再使用它們。</p>
+<h2>匿名使用統計（選用）</h2>
+<p>擴充功能會問你一次，要不要傳送匿名使用統計。沒有同意時，不會記錄也不會送出。你可以隨時在設定頁關閉，還沒送出的也會一併刪除。</p>
+<p>同意之後，使用時每隔幾個小時會把每天的次數送到 <code>readloop.synvize.com</code>：</p>
+<ul>
+<li>用了哪些功能、網頁段落與圖片翻譯成功或失敗的次數、圖片花的時間、碰到免費版上限的次數</li>
+<li>錯誤代碼，以及錯誤發生在 Readloop 自己程式的哪一行</li>
+<li>擴充功能版本、方案（免費、試用或 Pro）、翻譯來源、語言、瀏覽器與作業系統種類</li>
+<li>是不是今天、這週、這個月第一次使用，以及同意後過了幾週</li>
+</ul>
+<p>不包含網址、網站名稱、作品名稱、原文、譯文、圖片、Email，也沒有使用者或裝置編號。就算你連接了帳號，統計也不會和帳號連在一起。</p>
+<h2>官網統計</h2>
+<p>我們的網站會計算每頁被看幾次，以及按下安裝、開始付款這類步驟，連同你從哪個網站或連結過來、國家、頁面語言、是不是用手機。我們只保存每天的合計，不用 Cookie、沒有訪客編號，也不保存你的 IP 位址。來源與已經算過的步驟放在你的瀏覽器分頁裡，關掉分頁就消失。網頁程式出錯時，會回報錯誤訊息與它在我們程式裡的位置。瀏覽器有開「不要追蹤」或 Global Privacy Control 時，完全不計算。</p>
+<p>擴充功能與官網的統計都會在大約 13 個月後刪除。</p>
 <h2>帳號與購買（選用）</h2>
 <p>如果你在 <code>readloop.synvize.com</code> 用 Google 登入，我們放在 Cloudflare 上的伺服器會保存：</p>
 <ul>
@@ -231,8 +263,8 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 <li>你登入的瀏覽器與連接的電腦：瀏覽器與作業系統名稱、最後使用時間</li>
 <li>我們對你的帳號所做的變更，例如延長 Pro，以及原因</li>
 </ul>
-<p>付款在 SHOPLINE Payments 自己的頁面進行，付款資料由它處理，我們不會看到或保存你的卡號。網站只使用一個登入用的 Cookie，沒有追蹤用的 Cookie。登入按鈕由 Google 載入。</p>
-<p>把擴充功能連接到帳號後，它會向 <code>readloop.synvize.com</code> 確認你的方案，只送出登入憑證，不會送出你讀的內容或譯文。沒有連接帳號時，不會連到我們的伺服器。</p>
+<p>付款由 SHOPLINE Payments 處理：一次付清在它的付款頁進行，訂閱則在購買頁內由它提供的刷卡表單進行，付款資料直接送給它，其中包含你的 Email。我們不會看到或保存你的完整卡號。選擇自動續訂時，我們會保存它給的扣款編號與卡號末四碼，用來扣下一期的款項；取消訂閱時會刪除扣款編號，刪除帳號時兩者都會刪除。刷卡表單會載入 SHOPLINE Payments 與其防盜刷服務的程式，只在你開啟刷卡視窗時載入。網站只使用一個登入用的 Cookie，沒有追蹤用的 Cookie。登入按鈕由 Google 載入。</p>
+<p>把擴充功能連接到帳號後，它會向 <code>readloop.synvize.com</code> 確認你的方案，只送出登入憑證，不會送出你讀的內容或譯文。沒有連接帳號、也沒有同意傳送匿名統計時，不會連到我們的伺服器。</p>
 <h2>你可以控制的部分</h2>
 <ul>
 <li>在設定頁可以清除圖片譯文（連同譯名表與問題紀錄）、清除辨識模型，以及移除 API Key。</li>
@@ -246,7 +278,7 @@ hr{border:0;border-top:1px solid #d8dee9;margin:48px 0}
 <li><strong>storage、unlimitedStorage：</strong> 在你的電腦上保存設定、譯文與模型</li>
 <li><strong>contextMenus：</strong> 右鍵選單的翻譯項目</li>
 <li><strong>offscreen：</strong> 在擴充功能的隱藏頁面裡辨識文字</li>
-<li><strong>alarms：</strong> 閒置時關閉隱藏頁面與背景分頁</li>
+<li><strong>alarms：</strong> 閒置時關閉隱藏頁面與背景分頁，以及在你同意後每隔幾個小時送出匿名統計</li>
 <li><strong>declarativeNetRequestWithHostAccess：</strong> 設定 Readloop 自己送往 <code>gemini.google.com</code> 的請求的 Origin 與 Referer 標頭，不會更動其他請求</li>
 </ul>
 <h2>有限使用</h2>
