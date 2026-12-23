@@ -6,7 +6,14 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "observability": { "enabled": true, "traces": { "enabled": true } },
-  "vars": { "ALLOWED_ORIGINS": "https://sunzhi-will.github.io" },
+  // 後台網域。網站讀寫留言與人數仍用 workers.dev 網址
+  "routes": [{ "pattern": "blog-admin.synvize.com", "custom_domain": true }],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://sunzhi-will.github.io",
+    "ADMIN_ORIGIN": "https://blog-admin.synvize.com",
+    // OAuth 用戶端 ID 是公開資訊。站長信箱放在 secret：ADMIN_EMAIL
+    "GOOGLE_CLIENT_ID": "385022749974-en5dmmshdneoh8co8qjdesbkvslas1n1.apps.googleusercontent.com"
+  },
   "d1_databases": [
     { "binding": "DB", "database_name": "sun-blog", "database_id": "655a1633-0e11-4927-a98a-d62ddd645294", "migrations_dir": "migrations" }
   ]

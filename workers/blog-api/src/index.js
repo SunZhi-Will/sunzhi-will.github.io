@@ -1,5 +1,6 @@
 // 部落格後端：人數統計與留言。資料在 D1，不存 IP、不用 cookie。
-import { ADMIN_HTML } from './admin.js';
+import { adminHtml } from './admin.js';
+import { clearSession, createSession, hasSession, isOwnerToken } from './auth.js';
 
 const DAY_MS = 86_400_000;
 const MAX_BODY_BYTES = 8_000;
@@ -35,13 +36,6 @@ function visitorHash(request, env, day) {
   const agent = request.headers.get('user-agent') ?? '';
   // 日期放進雜湊，所以同一個人隔天就對不起來
   return hmacHex(env.HASH_SECRET, `${day}|${ip}|${agent}`);
-}
-
-async function isAdmin(request, env) {
-  const given = (request.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
-  if (!env.ADMIN_TOKEN || !given) return false;
-  const [a, b] = await Promise.all([given, env.ADMIN_TOKEN].map((value) => crypto.subtle.digest('SHA-256', encoder.encode(value))));
-  return crypto.subtle.timingSafeEqual(a, b);
 }
 
 async function readJson(request) {
@@ -157,7 +151,7 @@ async function addComment(request, env, ctx) {
   await env.DB.prepare('INSERT INTO comments (id, slug, name, body, visitor, created_at) VALUES (?, ?, ?, ?, ?, ?)')
     .bind(crypto.randomUUID(), slug, name, body, visitor, now)
     .run();
-  if (env.NOTIFY_WEBHOOK) ctx.waitUntil(notify(env.NOTIFY_WEBHOOK, slug, new URL(request.url).origin));
+  if (env.NOTIFY_WEBHOOK) ctx.waitUntil(notify(env.NOTIFY_WEBHOOK, slug, env.ADMIN_ORIGIN));
   return { status: 'pending' };
 }
 
@@ -210,8 +204,16 @@ async function adminAction(request, env) {
 
 async function route(request, env, ctx, url, allowed) {
   const key = `${request.method} ${url.pathname}`;
-  if (url.pathname.startsWith('/admin/api')) {
-    if (!(await isAdmin(request, env))) throw new HttpError(401, 'unauthorized');
+  if (url.pathname.startsWith('/admin/')) {
+    // 後台只在自己的網域提供，寫入也只接受從後台頁面送出的
+    if (url.origin !== env.ADMIN_ORIGIN) throw new HttpError(404, 'not_found');
+    if (request.method !== 'GET' && request.headers.get('origin') !== env.ADMIN_ORIGIN) throw new HttpError(403, 'bad_origin');
+    if (key === 'POST /admin/login') {
+      if (!(await isOwnerToken((await readJson(request)).credential, env))) throw new HttpError(403, 'not_owner');
+      return { ok: true, setCookie: await createSession(env) };
+    }
+    if (key === 'POST /admin/logout') return { ok: true, setCookie: clearSession() };
+    if (!(await hasSession(request, env))) throw new HttpError(401, 'unauthorized');
     if (key === 'GET /admin/api') return adminSummary(env, url);
     if (key === 'POST /admin/api') return adminAction(request, env);
   }
@@ -226,14 +228,16 @@ async function route(request, env, ctx, url, allowed) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (request.method === 'GET' && url.pathname === '/' && url.origin === env.ADMIN_ORIGIN) return Response.redirect(`${env.ADMIN_ORIGIN}/admin`, 302);
     if (request.method === 'GET' && url.pathname === '/admin') {
-      return new Response(ADMIN_HTML, {
+      if (url.origin !== env.ADMIN_ORIGIN) return Response.redirect(`${env.ADMIN_ORIGIN}/admin`, 302);
+      return new Response(adminHtml(env.GOOGLE_CLIENT_ID), {
         headers: {
           'content-type': 'text/html; charset=utf-8',
           'cache-control': 'no-store',
           'x-robots-tag': 'noindex',
-          'referrer-policy': 'no-referrer',
-          'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+          'referrer-policy': 'strict-origin-when-cross-origin',
+          'content-security-policy': "default-src 'none'; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
         },
       });
     }
@@ -247,7 +251,9 @@ export default {
     }
 
     try {
-      return new Response(JSON.stringify(await route(request, env, ctx, url, allowed)), { headers });
+      const { setCookie, ...data } = await route(request, env, ctx, url, allowed);
+      if (setCookie) headers['set-cookie'] = setCookie;
+      return new Response(JSON.stringify(data), { headers });
     } catch (error) {
       if (error instanceof HttpError) return new Response(JSON.stringify({ error: error.code }), { status: error.status, headers });
       console.error(JSON.stringify({ event: 'unhandled', path: url.pathname, message: String(error) }));

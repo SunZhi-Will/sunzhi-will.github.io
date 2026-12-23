@@ -12,14 +12,15 @@
 2. `npx wrangler d1 migrations apply sun-blog --remote`
 3. `npx wrangler deploy`，記下回傳的網址。
 4. `npx wrangler secret put HASH_SECRET`，貼上一組隨機字串。
-5. `npx wrangler secret put ADMIN_TOKEN`，貼上另一組隨機字串，這是後台通行碼，存進密碼管理器。
-6. 到 GitHub repo 的 Settings、Secrets and variables、Actions、Variables，新增 `NEXT_PUBLIC_BLOG_API_URL`，值是第 3 步的網址，再重新執行網站部署。
+5. `npx wrangler secret put ADMIN_EMAIL`，輸入站長的 Google 信箱。只有這個帳號能進後台。
+6. 到 Google Cloud 的「用戶端」建立網頁應用程式，「已授權的 JavaScript 來源」填後台網域，把用戶端 ID 填進 `wrangler.jsonc` 的 `GOOGLE_CLIENT_ID`。不需要用戶端密鑰。
+7. 到 GitHub repo 的 Settings、Secrets and variables、Actions、Variables，新增 `NEXT_PUBLIC_BLOG_API_URL`，值是第 3 步的網址，再重新執行網站部署。
 
 想在有新留言時收到 Discord 通知，再執行 `npx wrangler secret put NOTIFY_WEBHOOK`，貼上頻道的 webhook 網址。通知只含文章代號。
 
 ## 日常使用
 
-打開後端網址加 `/admin`，輸入通行碼：
+打開 <https://blog-admin.synvize.com>，用站長的 Google 帳號登入，一次有效 7 天：
 
 - 審核、回覆、刪除留言。新留言一律先待確認，按「公開」才會出現在文章下方。
 - 看每日人次、熱門頁面、訪客從哪裡來（電子報點進來的會單獨列出）。
@@ -36,7 +37,13 @@
 ```bash
 cd workers/blog-api
 npx wrangler d1 migrations apply sun-blog --local
-npx wrangler dev --ip 127.0.0.1 --port 8799 --var HASH_SECRET:local ADMIN_TOKEN:local-test-token
+npx wrangler dev --ip 127.0.0.1 --port 8811 --host 127.0.0.1:8811 --var HASH_SECRET:local ADMIN_EMAIL:owner@example.com GOOGLE_CLIENT_ID:test-client GOOGLE_JWKS_URL:http://127.0.0.1:8812 ADMIN_ORIGIN:http://127.0.0.1:8811
 ```
 
 另開一個終端機執行 `node --test test/api.test.mjs`。
+
+## 後台登入怎麼運作
+
+- 瀏覽器向 Google 登入，後端驗證憑證的簽章、對象、期限與信箱，全部符合才發登入 cookie。
+- 換站長：重設 `ADMIN_EMAIL`，舊的登入會立刻失效。
+- 要強制所有裝置登出：重設 `HASH_SECRET`。當天的訪客會因此重複計算一次。
