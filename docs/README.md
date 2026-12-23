@@ -57,12 +57,14 @@ GitHub 內建安全功能的配置指南：
 
 ## ⚙️ 設置文檔 (Setup)
 
-### [Disqus 留言系統設置](./setup/disqus.md)
-如何設置 Disqus 留言系統：
-- 取得 Disqus Shortname
-- 環境變數配置
-- 本地開發設置
-- 部署平台設置
+### [留言與人數統計](./setup/blog-api.md)
+部落格後端（Cloudflare Workers 加 D1，免費方案）：
+- 第一次部署
+- 審核留言、看人數
+- 本機測試
+
+### [電子報設置](./setup/newsletter-setup.md)
+訂閱表單、寄送流程與更新步驟
 
 ---
 
@@ -108,7 +110,7 @@ Cursor IDE 的 AI 規則配置說明：
 - [安全評級報告](./security/rating-report.md) - 查看安全狀況
 
 ### 設置指南
-- [Disqus 設置](./setup/disqus.md) - 留言系統設置
+- [留言與人數統計](./setup/blog-api.md) - 部署與日常使用
 - [AI 日報腳本](./scripts/ai-daily-generation.md) - 自動生成腳本
 
 ### 安全相關

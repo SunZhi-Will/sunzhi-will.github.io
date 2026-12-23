@@ -23,12 +23,15 @@ const translations = {
         unsubscribe: '取消訂閱',
         successTitle: '去收信，完成最後一步',
         successBody: (email: string) => `驗證信已經寄到 ${email}，點信裡的按鈕就完成訂閱。沒看到的話，找找垃圾信件匣。`,
+        alreadyTitle: '你已經訂閱了',
+        alreadyBody: (email: string) => `${email} 已經在名單上，不用再做任何事。之後有新文章就會寄給你。`,
         useAnother: '換一個信箱',
         errors: {
             invalid_email: '這個信箱格式不太對，再檢查一次。',
             not_configured: '訂閱服務暫時無法使用，請稍後再試。',
             rate_limited: '送出太頻繁了，請一分鐘後再試。',
             verification_not_sent: '驗證信沒有寄出去，請稍後再試一次。',
+            unconfirmed: '沒有收到確認。先看看信箱有沒有驗證信，沒有的話再試一次。',
             timeout: '連線逾時，請再試一次。',
             network: '網路連線失敗，請檢查連線後再試。',
             not_found: '訂閱失敗，請稍後再試。',
@@ -47,12 +50,15 @@ const translations = {
         unsubscribe: 'unsubscribe',
         successTitle: 'One last step: check your inbox',
         successBody: (email: string) => `A confirmation link is on its way to ${email}. Click it to finish subscribing. If it is not there, check your spam folder.`,
+        alreadyTitle: 'You are already subscribed',
+        alreadyBody: (email: string) => `${email} is on the list, so there is nothing more to do. New posts will be sent to you.`,
         useAnother: 'Use a different email',
         errors: {
             invalid_email: 'That email address does not look right. Please check it.',
             not_configured: 'Subscriptions are unavailable right now. Please try again later.',
             rate_limited: 'Too many attempts. Please try again in a minute.',
             verification_not_sent: 'The confirmation email could not be sent. Please try again later.',
+            unconfirmed: 'We could not confirm that. Check your inbox for a confirmation email first, then try again.',
             timeout: 'The request timed out. Please try again.',
             network: 'Network error. Check your connection and try again.',
             not_found: 'Subscription failed. Please try again later.',
@@ -75,6 +81,7 @@ export function NewsletterSubscribe({ lang, variant = 'section' }: NewsletterSub
     const [error, setError] = useState<NewsletterFailure | null>(null);
     // 送出成功後記住寄到哪個信箱，畫面改成「去收信」的下一步提示
     const [sentTo, setSentTo] = useState<string | null>(null);
+    const [already, setAlready] = useState(false);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -93,6 +100,7 @@ export function NewsletterSubscribe({ lang, variant = 'section' }: NewsletterSub
 
         if (result.ok) {
             setSentTo(value);
+            setAlready(Boolean(result.already));
             setEmail('');
         } else {
             setError(result.reason);
@@ -125,9 +133,9 @@ export function NewsletterSubscribe({ lang, variant = 'section' }: NewsletterSub
                 </svg>
             </span>
             <div className="min-w-0">
-                <p className={`${isSection ? 'text-base' : 'text-sm'} font-semibold ${tone.title}`}>{t.successTitle}</p>
+                <p className={`${isSection ? 'text-base' : 'text-sm'} font-semibold ${tone.title}`}>{already ? t.alreadyTitle : t.successTitle}</p>
                 <p className={`mt-1 break-words ${isSection ? 'text-sm leading-relaxed' : 'text-xs leading-relaxed'} ${tone.body}`}>
-                    {t.successBody(sentTo)}
+                    {(already ? t.alreadyBody : t.successBody)(sentTo)}
                 </p>
                 <button
                     type="button"

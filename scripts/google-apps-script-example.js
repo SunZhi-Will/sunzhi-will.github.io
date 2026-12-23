@@ -375,8 +375,9 @@ function doPost(e) {
             PropertiesService.getScriptProperties().setProperty(globalRequestCountKey, '1');
         }
 
-        // 每個 Email 的速率限制檢查（防止單個 Email 濫用）
-        if (email) {
+        // 每個 Email 的速率限制檢查（防止單個 Email 濫用）。
+        // 寄送程式回報進度時不限制，否則一分鐘內寄兩篇，第二篇的紀錄會寫不進去
+        if (email && data.action !== 'update_last_article') {
             const rateLimitKey = 'rate_limit_' + email;
             const lastRequest = PropertiesService.getScriptProperties().getProperty(rateLimitKey);
 
@@ -475,6 +476,17 @@ function doPost(e) {
             }
         }
 
+        // 已經驗證過的人再填一次表單：保持原狀，不要改回未驗證，否則他會從此收不到信。
+        // 也避免別人拿他的信箱來填，就把他的訂閱弄掉
+        if (existingRow > 0) {
+            const verified = values[existingRow - 1][4];
+            if (verified === true || String(verified).toUpperCase() === 'TRUE') {
+                return ContentService.createTextOutput(
+                    JSON.stringify({ success: true, code: 'already_subscribed', message: 'Already subscribed' })
+                ).setMimeType(ContentService.MimeType.JSON);
+            }
+        }
+
         if (existingRow > 0) {
             // 更新現有訂閱
             sheet.getRange(existingRow, 2).setValue(typesStr); // Types
@@ -485,7 +497,7 @@ function doPost(e) {
             sheet.getRange(existingRow, 7).setValue(tokenExpiry); // TokenExpiry
         } else {
             // 添加新訂閱
-            sheet.appendRow([email, typesStr, lang, now, false, verifyToken, tokenExpiry, '']);
+            sheet.appendRow([email, typesStr, lang, subscribedAt, false, verifyToken, tokenExpiry, '']);
         }
 
         // 發送驗證郵件
@@ -494,9 +506,9 @@ function doPost(e) {
 
         try {
             emailSent = sendVerificationEmail(email, verifyToken, lang, blogUrl, validTypes);
-        } catch (emailError) {
-            Logger.log('Error sending verification email: ' + emailError.toString());
-            emailError = emailError.toString();
+        } catch (error) {
+            Logger.log('Error sending verification email: ' + error.toString());
+            emailError = error.toString();
         }
 
         // 記錄結果（不記錄完整 Email，只記錄部分）
@@ -523,6 +535,35 @@ function doPost(e) {
             })
         ).setMimeType(ContentService.MimeType.JSON);
     }
+}
+
+/**
+ * 補寄驗證信給還沒驗證的人，每個信箱只補寄一次。
+ * 不會自動執行：在 Apps Script 編輯器選這個函數，按「執行」才會寄出
+ */
+function resendPendingVerifications() {
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    const properties = PropertiesService.getScriptProperties();
+    const blogUrl = properties.getProperty('BLOG_URL') || 'https://sunzhi-will.github.io';
+    const values = sheet.getDataRange().getValues();
+    let sent = 0;
+
+    for (let i = 1; i < values.length; i++) {
+        const email = normalizeEmail(values[i][0]);
+        const verified = values[i][4] === true || String(values[i][4]).toUpperCase() === 'TRUE';
+        const remindedKey = 'reminded_' + email;
+        if (!email || verified || properties.getProperty(remindedKey)) continue;
+
+        const token = generateVerifyToken();
+        sheet.getRange(i + 1, 6).setValue(token);
+        sheet.getRange(i + 1, 7).setValue(Date.now() + 7 * 24 * 60 * 60 * 1000);
+        const types = String(values[i][1] || 'all').split(',');
+        if (sendVerificationEmail(email, token, values[i][2] || 'zh-TW', blogUrl, types)) {
+            properties.setProperty(remindedKey, new Date().toISOString());
+            sent++;
+        }
+    }
+    Logger.log('補寄驗證信：' + sent + ' 封');
 }
 
 /**

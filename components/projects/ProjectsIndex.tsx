@@ -13,6 +13,7 @@ export function ProjectsIndex({ lang, items }: { lang: Lang; items: IndexItem[] 
   const copy = projectCopy[lang];
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string | null>(null);
+  const [availableOnly, setAvailableOnly] = useState(false);
 
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
@@ -26,21 +27,24 @@ export function ProjectsIndex({ lang, items }: { lang: Lang; items: IndexItem[] 
     setQuery(params.get('q') ?? '');
     const wanted = params.get('category');
     setCategory(categories.some((item) => item.name === wanted) ? wanted : null);
+    setAvailableOnly(params.get('available') === '1');
   }, [categories]);
 
-  const apply = (nextQuery: string, nextCategory: string | null) => {
+  const apply = (nextQuery: string, nextCategory: string | null, nextAvailable = availableOnly) => {
     setQuery(nextQuery);
     setCategory(nextCategory);
+    setAvailableOnly(nextAvailable);
     const params = new URLSearchParams();
     if (nextQuery.trim()) params.set('q', nextQuery.trim());
     if (nextCategory) params.set('category', nextCategory);
+    if (nextAvailable) params.set('available', '1');
     const search = params.toString();
     window.history.replaceState(window.history.state, '', `${window.location.pathname}${search ? `?${search}` : ''}`);
   };
 
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const visible = items.filter(
-    (item) => (!category || item.category === category) && words.every((word) => item.keywords.includes(word))
+    (item) => (!availableOnly || item.release) && (!category || item.category === category) && words.every((word) => item.keywords.includes(word))
   );
   const prefix = lang === 'en' ? '/en' : '';
 
@@ -63,7 +67,20 @@ export function ProjectsIndex({ lang, items }: { lang: Lang; items: IndexItem[] 
           />
         </label>
 
-        <div className="-mx-5 mt-6 overflow-x-auto px-5 scrollbar-hide md:mx-0 md:px-0">
+        <button
+          type="button"
+          aria-pressed={availableOnly}
+          onClick={() => apply(query, category, !availableOnly)}
+          className={`mt-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+            availableOnly ? 'border-white bg-white text-zinc-950' : 'border-white/10 text-zinc-200 hover:text-yellow-400'
+          }`}
+        >
+          <span aria-hidden="true" className={`h-2 w-2 rounded-full ${availableOnly ? 'bg-emerald-600' : 'bg-emerald-400'}`} />
+          {copy.available}
+          <span className="font-geist-mono text-[11px]">{items.filter((item) => item.release).length}</span>
+        </button>
+
+        <div className="-mx-5 mt-3 overflow-x-auto px-5 scrollbar-hide md:mx-0 md:px-0">
           <div className="flex w-max gap-2 md:w-auto md:flex-wrap" role="group" aria-label={copy.filter}>
             {[{ name: null, label: copy.all, count: items.length }, ...categories.map((item) => ({ ...item, label: item.name }))].map((chip) => {
               const active = chip.name === category;
@@ -92,7 +109,7 @@ export function ProjectsIndex({ lang, items }: { lang: Lang; items: IndexItem[] 
         <ul className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((item) => (
             <li key={item.slug}>
-              <ProjectCard item={item} href={`${prefix}/projects/${item.slug}`} />
+              <ProjectCard item={item} href={`${prefix}/projects/${item.slug}`} lang={lang} />
             </li>
           ))}
         </ul>
@@ -101,7 +118,7 @@ export function ProjectsIndex({ lang, items }: { lang: Lang; items: IndexItem[] 
           <p className="text-zinc-200">{copy.empty}</p>
           <button
             type="button"
-            onClick={() => apply('', null)}
+            onClick={() => apply('', null, false)}
             className="mt-5 rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-zinc-200 transition-colors duration-300 hover:border-white/40 hover:text-white"
           >
             {copy.reset}

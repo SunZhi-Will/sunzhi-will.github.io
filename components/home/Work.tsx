@@ -15,6 +15,7 @@ import { CoverImage } from './CoverImage';
 import { ProjectDetail } from './ProjectDetail';
 import { SectionHeading } from './SectionHeading';
 import { coverOf, splitShowcaseTitle, type ShowcaseItem } from './showcase';
+import { ReleaseBadge } from '@/components/projects/ReleaseBadge';
 import { Reveal } from '@/components/motion/Reveal';
 import { EASE_OUT } from '@/components/motion/ease';
 import { useMediaQuery } from '@/lib/use-media-query';
@@ -25,6 +26,8 @@ import type { Lang } from '@/types';
 // 排序最前面的幾個專案做成置頂堆疊的精選卡，其餘收進可篩選的作品格
 const FEATURED_COUNT = 4;
 const INITIAL_VISIBLE = 9;
+// 不是分類，是「現在可以用」這顆篩選鈕的代號
+const AVAILABLE = 'available';
 
 interface FeaturedCardProps {
   item: ShowcaseItem;
@@ -32,12 +35,13 @@ interface FeaturedCardProps {
   total: number;
   progress: MotionValue<number>;
   pinned: boolean;
+  lang: Lang;
   detailsLabel: string;
   achievementsLabel: string;
   onOpen: () => void;
 }
 
-function FeaturedCard({ item, index, total, progress, pinned, detailsLabel, achievementsLabel, onOpen }: FeaturedCardProps) {
+function FeaturedCard({ item, index, total, progress, pinned, lang, detailsLabel, achievementsLabel, onOpen }: FeaturedCardProps) {
   const { name, tagline } = splitShowcaseTitle(item);
   const cover = coverOf(item);
   // 後面的卡片蓋上來時，前面的卡片往後退一點，疊出層次
@@ -84,6 +88,7 @@ function FeaturedCard({ item, index, total, progress, pinned, detailsLabel, achi
             </span>
           </div>
 
+          <ReleaseBadge release={item.release} lang={lang} className="mt-6 self-start" />
           <h3 className="mt-6 text-3xl font-semibold leading-tight tracking-tight text-white md:text-4xl">{name}</h3>
           <p className="mt-1.5 text-base text-zinc-200">{tagline}</p>
           <p className="mt-5 line-clamp-4 text-[15px] leading-relaxed text-zinc-200">{item.description}</p>
@@ -126,7 +131,7 @@ function FeaturedCard({ item, index, total, progress, pinned, detailsLabel, achi
 }
 
 // AnimatePresence 的 popLayout 需要拿到實際的 DOM 節點，所以這裡要轉發 ref
-const WorkCard = forwardRef<HTMLLIElement, { item: ShowcaseItem; href: string; onOpen: () => void; delay: number }>(({ item, href, onOpen, delay }, ref) => {
+const WorkCard = forwardRef<HTMLLIElement, { item: ShowcaseItem; href: string; lang: Lang; onOpen: () => void; delay: number }>(({ item, href, lang, onOpen, delay }, ref) => {
   const { name, tagline } = splitShowcaseTitle(item);
   const cover = coverOf(item);
 
@@ -156,6 +161,7 @@ const WorkCard = forwardRef<HTMLLIElement, { item: ShowcaseItem; href: string; o
               className="transition-transform duration-700 ease-out group-hover:scale-[1.05]"
             />
           )}
+          <ReleaseBadge release={item.release} lang={lang} className="absolute left-3 top-3 z-10" />
           <span className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/30" />
           <span
             aria-hidden="true"
@@ -199,7 +205,8 @@ export function Work({ lang }: { lang: Lang }) {
   }, [projects]);
 
   // 「全部」時不重複顯示上方已出現的精選專案；選了分類則列出該分類的所有專案
-  const list = filter ? projects.filter((project) => project.category === filter) : projects.slice(FEATURED_COUNT);
+  const available = projects.filter((project) => project.release);
+  const list = filter === AVAILABLE ? available : filter ? projects.filter((project) => project.category === filter) : projects.slice(FEATURED_COUNT);
   const visible = expanded ? list : list.slice(0, INITIAL_VISIBLE);
   const hiddenCount = list.length - INITIAL_VISIBLE;
 
@@ -228,6 +235,7 @@ export function Work({ lang }: { lang: Lang }) {
               total={featured.length}
               progress={scrollYProgress}
               pinned={isDesktop && !reduceMotion}
+              lang={lang}
               detailsLabel={copy.details}
               achievementsLabel={t.projects.mainAchievements}
               onOpen={() => open(item)}
@@ -245,7 +253,7 @@ export function Work({ lang }: { lang: Lang }) {
 
           <Reveal className="-mx-5 mt-6 overflow-x-auto px-5 scrollbar-hide md:mx-0 md:px-0">
             <div className="flex w-max gap-2 md:w-auto md:flex-wrap" role="group" aria-label={copy.all}>
-              {[{ name: null as string | null, label: t.categories.all, count: projects.length }, ...categories.map((c) => ({ name: c.name as string | null, label: c.name, count: c.count }))].map((chip) => {
+              {[{ name: null as string | null, label: t.categories.all, count: projects.length }, { name: AVAILABLE as string | null, label: copy.available, count: available.length }, ...categories.map((c) => ({ name: c.name as string | null, label: c.name, count: c.count }))].map((chip) => {
                 const isActive = filter === chip.name;
                 return (
                   <button
@@ -282,7 +290,7 @@ export function Work({ lang }: { lang: Lang }) {
           <ul className="relative mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             <AnimatePresence mode="popLayout" initial={false}>
               {visible.map((item, i) => (
-                <WorkCard key={item.title} item={item} href={`${prefix}/projects/${item.slug}`} onOpen={() => open(item)} delay={(i % INITIAL_VISIBLE) * 0.04} />
+                <WorkCard key={item.title} item={item} href={`${prefix}/projects/${item.slug}`} lang={lang} onOpen={() => open(item)} delay={(i % INITIAL_VISIBLE) * 0.04} />
               ))}
             </AnimatePresence>
           </ul>

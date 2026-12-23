@@ -23,6 +23,7 @@ export const homeCopy: Record<Lang, {
         details: string;
         showAll: string;
         browse: string;
+        available: string;
         openPage: string;
         sourcePrivate: string;
         siteOffline: string;
@@ -67,6 +68,7 @@ export const homeCopy: Record<Lang, {
             details: '查看詳情',
             showAll: '顯示全部',
             browse: '搜尋全部專案',
+            available: '現在可以用',
             openPage: '開啟專案頁',
             sourcePrivate: '原始碼未公開',
             siteOffline: '網站暫停服務',
@@ -111,6 +113,7 @@ export const homeCopy: Record<Lang, {
             details: 'View details',
             showAll: 'Show all',
             browse: 'Search all projects',
+            available: 'Available now',
             openPage: 'Open project page',
             sourcePrivate: 'Source not public',
             siteOffline: 'Site currently offline',

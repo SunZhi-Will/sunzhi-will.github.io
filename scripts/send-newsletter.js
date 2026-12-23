@@ -30,6 +30,18 @@ function normalizeEmail(email) {
 }
 
 /**
+ * 記錄用的遮罩信箱。這個 repo 是公開的，Actions 的執行紀錄任何人都看得到，
+ * 所以完整信箱絕對不能印出來
+ */
+function maskEmail(email) {
+    const [name = '', domain = ''] = String(email).split('@');
+    return `${name.slice(0, 2)}***@${domain.slice(0, 1)}***`;
+}
+
+// 錯誤訊息（例如 SMTP 退信）也可能夾帶收件信箱
+const maskText = (text) => String(text).replace(/[^\s<>"'@]+@[^\s<>"'@]+/g, maskEmail);
+
+/**
  * 更新用戶的 LastArticleSent 欄位
  * @param {string} email - 用戶的Email地址
  * @param {string} articleSlug - 文章的slug
@@ -928,7 +940,8 @@ function generateNewsletterHtml(article, slug, lang, blogUrl, recipientEmail) {
     const coverImage = meta.coverImage || '';
 
     // 生成文章 URL
-    const articleUrl = `${blogUrl}/blog/${slug}`;
+    // ref 讓人數統計看得出讀者是從信裡點進來的
+    const articleUrl = `${blogUrl}/blog/${slug}?ref=newsletter`;
     const unsubscribeUrl = getUnsubscribeUrl(blogUrl, lang, recipientEmail);
 
     // 生成封面圖 URL（如果有的話）
@@ -1063,7 +1076,7 @@ function generateNewsletterText(article, slug, lang, blogUrl, recipientEmail) {
     return [
         meta.title || '',
         meta.description || '',
-        `${isZh ? '在網站上閱讀：' : 'Read on the website: '}${blogUrl}/blog/${slug}`,
+        `${isZh ? '在網站上閱讀：' : 'Read on the website: '}${blogUrl}/blog/${slug}?ref=newsletter`,
         `${isZh ? '取消訂閱：' : 'Unsubscribe: '}${getUnsubscribeUrl(blogUrl, lang, recipientEmail)}`
     ].filter(Boolean).join('\n\n');
 }
@@ -1109,7 +1122,7 @@ async function sendNewsletter(slug) {
     console.log('✅ No previous newsletter detected for today. Proceeding with sending.');
 
     console.log(`\n📧 Sending newsletter for article: ${slug}...`);
-    console.log(`📡 Google Apps Script URL: ${process.env.GOOGLE_APPS_SCRIPT_URL || 'NOT SET'}`);
+    console.log(`📡 Google Apps Script URL: ${process.env.GOOGLE_APPS_SCRIPT_URL ? '已設定' : '未設定'}`);
 
     // 讀取文章內容
     const article = getLatestArticle(slug);
@@ -1146,7 +1159,7 @@ async function sendNewsletter(slug) {
         // 只發送給已驗證的訂閱者
         if (!subscription.verified) {
             // 使用遮罩的 Email 記錄日誌（安全措施）
-            const maskedEmail = subscription.email.substring(0, 3) + '***@' + subscription.email.split('@')[1];
+            const maskedEmail = maskEmail(subscription.email);
             console.log(`   Skipping ${maskedEmail} (not verified)`);
             continue;
         }
@@ -1157,7 +1170,7 @@ async function sendNewsletter(slug) {
 
         if (!shouldSend) {
             // 使用遮罩的 Email 記錄日誌（安全措施）
-            const maskedEmail = subscription.email.substring(0, 3) + '***@' + subscription.email.split('@')[1];
+            const maskedEmail = maskEmail(subscription.email);
             console.log(`   Skipping ${maskedEmail} (not subscribed to this type)`);
             continue;
         }
@@ -1165,7 +1178,7 @@ async function sendNewsletter(slug) {
         // 檢查是否已經發送過這篇文章
         if (subscription.lastArticleSent === slug) {
             // 使用遮罩的 Email 記錄日誌（安全措施）
-            const maskedEmail = subscription.email.substring(0, 3) + '***@' + subscription.email.split('@')[1];
+            const maskedEmail = maskEmail(subscription.email);
             console.log(`   Skipping ${maskedEmail} (already received this article: ${slug})`);
             continue;
         }
@@ -1244,30 +1257,29 @@ async function sendNewsletter(slug) {
 
             // 發送成功後，更新用戶的 LastArticleSent 欄位
             try {
-                console.log(`   🔄 Updating LastArticleSent for ${subscription.email} with slug: ${slug}`);
-                console.log(`   📡 Using Google Apps Script URL: ${process.env.GOOGLE_APPS_SCRIPT_URL}`);
+                console.log(`   🔄 Updating LastArticleSent for ${maskEmail(subscription.email)} with slug: ${slug}`);
+                console.log(`   📡 Using Google Apps Script URL: ${process.env.GOOGLE_APPS_SCRIPT_URL ? '已設定' : '未設定'}`);
                 await updateLastArticleSent(subscription.email, slug, lang);
-                console.log(`   ✅ LastArticleSent updated successfully for ${subscription.email}`);
+                console.log(`   ✅ LastArticleSent updated successfully for ${maskEmail(subscription.email)}`);
             } catch (updateError) {
-                console.error(`   ❌ CRITICAL: Failed to update LastArticleSent for ${subscription.email}:`, updateError.message);
-                console.error(`   📡 GOOGLE_APPS_SCRIPT_URL: ${process.env.GOOGLE_APPS_SCRIPT_URL || 'NOT SET'}`);
+                console.error(`   ❌ CRITICAL: Failed to update LastArticleSent for ${maskEmail(subscription.email)}:`, maskText(updateError.message));
+                console.error(`   📡 GOOGLE_APPS_SCRIPT_URL: ${process.env.GOOGLE_APPS_SCRIPT_URL ? '已設定' : '未設定'}`);
                 console.error(`   ⚠️  WARNING: Duplicate prevention may not work for this subscriber!`);
                 console.error(`   💡 Consider checking:`);
                 console.error(`      1. Google Apps Script URL is correct`);
                 console.error(`      2. GAS script is deployed and has proper permissions`);
                 console.error(`      3. Spreadsheet has LastArticleSent column (8th column)`);
-                console.error(`   Full error:`, updateError);
 
                 // 不要因為更新失敗而中斷發送，但記錄警告
                 errorCount++; // 將此計為錯誤，因為重複發送防護失效
             }
 
             // 使用遮罩的 Email 記錄日誌（安全措施）
-            const maskedEmail = subscription.email.substring(0, 3) + '***@' + subscription.email.split('@')[1];
+            const maskedEmail = maskEmail(subscription.email);
             console.log(`   ✅ Sent to ${maskedEmail}`);
             sentCount++;
         } catch (error) {
-            console.error(`   ❌ Failed to send to ${subscription.email}:`, error.message);
+            console.error(`   ❌ Failed to send to ${maskEmail(subscription.email)}:`, maskText(error.message));
             errorCount++;
         }
     }
@@ -1456,6 +1468,8 @@ if (require.main === module) {
 }
 
 module.exports = {
+    maskEmail,
+    maskText,
     sendNewsletter,
     getLatestArticle,
     resolveArticleLanguage,

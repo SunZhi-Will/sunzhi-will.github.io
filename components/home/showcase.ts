@@ -6,6 +6,7 @@ export type ShowcaseItem = {
   slug?: string;
   sourcePrivate?: boolean;
   siteOffline?: boolean;
+  release?: 'live' | 'demo';
   title: string;
   description: string;
   category: string;

@@ -1,0 +1,42 @@
+# 留言與人數統計
+
+後端在 `workers/blog-api`：Cloudflare Workers 加 D1 資料庫，使用免費方案。超過免費額度時請求會失敗，不會扣款；網站會自動隱藏人數，文章照常閱讀。
+
+網站沒設定 `NEXT_PUBLIC_BLOG_API_URL` 時，留言區與人數都不顯示。
+
+## 第一次部署
+
+在 `workers/blog-api` 資料夾執行：
+
+1. `npx wrangler d1 create sun-blog`，把回傳的 `database_id` 填進 `wrangler.jsonc`。
+2. `npx wrangler d1 migrations apply sun-blog --remote`
+3. `npx wrangler deploy`，記下回傳的網址。
+4. `npx wrangler secret put HASH_SECRET`，貼上一組隨機字串。
+5. `npx wrangler secret put ADMIN_TOKEN`，貼上另一組隨機字串，這是後台通行碼，存進密碼管理器。
+6. 到 GitHub repo 的 Settings、Secrets and variables、Actions、Variables，新增 `NEXT_PUBLIC_BLOG_API_URL`，值是第 3 步的網址，再重新執行網站部署。
+
+想在有新留言時收到 Discord 通知，再執行 `npx wrangler secret put NOTIFY_WEBHOOK`，貼上頻道的 webhook 網址。通知只含文章代號。
+
+## 日常使用
+
+打開後端網址加 `/admin`，輸入通行碼：
+
+- 審核、回覆、刪除留言。新留言一律先待確認，按「公開」才會出現在文章下方。
+- 看每日人次、熱門頁面、訪客從哪裡來（電子報點進來的會單獨列出）。
+
+## 人數怎麼算
+
+- 同一人同一天看同一頁只算一次，隔天再來會再算一次，所以顯示「人次」。
+- 不用 cookie，不存 IP。去重用的是每天更換的雜湊值，兩天內刪除。留言會保留當天的雜湊值，用來限制洗版。
+- 搜尋引擎與常見機器人不計入。
+- 從部署那天開始累計，之前的造訪補不回來。
+
+## 本機測試
+
+```bash
+cd workers/blog-api
+npx wrangler d1 migrations apply sun-blog --local
+npx wrangler dev --ip 127.0.0.1 --port 8799 --var HASH_SECRET:local ADMIN_TOKEN:local-test-token
+```
+
+另開一個終端機執行 `node --test test/api.test.mjs`。

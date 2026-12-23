@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { formatDate } from '@/lib/blog-utils';
+import { ReaderCount } from '@/components/blog/ReaderCount';
 import type { BlogPost } from '@/types/blog';
 import { Lang } from '@/types';
 import { blogTranslations, filterTagsByLanguage, translateTag } from '@/lib/blog-translations';
@@ -84,6 +85,7 @@ export function BlogCard({ post, lang, index, layout = 'horizontal', featured = 
                                     </svg>
                                     {formatDate(post.date, lang === 'zh-TW' ? 'zh-TW' : 'en-US')}
                                 </time>
+                                <ReaderCount slug={post.slug} lang={lang} className="text-xs font-medium" prefix={<span aria-hidden="true">·</span>} />
 
                                 {(() => {
                                     const filteredTags = filterTagsByLanguage(post.tags, lang);

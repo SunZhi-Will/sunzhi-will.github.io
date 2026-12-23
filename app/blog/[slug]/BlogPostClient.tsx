@@ -248,9 +248,7 @@ export default function BlogPostClient({
                             {/* 留言區 */}
                             <CommentSection
                                 postSlug={currentPost.slug}
-                                postTitle={currentPost.title}
                                 lang={lang}
-                                postUrl={`${currentBaseUrl}/blog/${currentPost.slug}`}
                             />
                         </div>
                     </div>

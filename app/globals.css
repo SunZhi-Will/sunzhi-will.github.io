@@ -746,21 +746,3 @@ html, * {
 .animate-fade-in-up {
   animation: fade-in-up 0.5s ease-out forwards;
 }
-
-/* Disqus 樣式優化 */
-.disqus-container {
-  margin-top: 2rem;
-}
-
-/* 確保 Disqus 在深色模式下可讀 */
-#disqus_thread {
-  color: #cbd5e1;
-}
-
-#disqus_thread a {
-  color: #60a5fa;
-}
-
-#disqus_thread a:hover {
-  color: #93c5fd;
-}

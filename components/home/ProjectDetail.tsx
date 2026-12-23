@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MediaCarousel } from './MediaCarousel';
 import { type ShowcaseItem, splitShowcaseTitle } from './showcase';
+import { ReleaseBadge } from '@/components/projects/ReleaseBadge';
 import { EASE_OUT } from '@/components/motion/ease';
 import { translations } from '@/data/translations';
 import { homeCopy } from '@/data/translations/home';
@@ -154,6 +155,7 @@ export function ProjectDetail({ items, index, lang, onChange, onClose }: Project
                   </div>
 
                   <div className="px-5 pb-8 pt-2 md:px-7 md:py-8 md:pl-2">
+                    <ReleaseBadge release={item.release} lang={lang} className="mb-4" />
                     <h3 id="project-detail-title" className="text-2xl font-semibold tracking-tight text-white md:text-3xl">
                       {title.name}
                     </h3>

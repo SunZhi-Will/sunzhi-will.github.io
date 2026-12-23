@@ -83,6 +83,10 @@ type ProjectEntry = {
     slug: string;
     // 別人的開源專案設為 false，結構化資料就不會標成本人作品
     authored?: boolean;
+    // 訪客現在就能使用的產品：live 是正式上線，demo 是只開放試玩。實際打開確認過才標
+    release?: 'live' | 'demo';
+    // 專案資料沒有寫到的正式網址
+    site?: string;
     timelineOrder: number;
     startYear?: number;
 };
@@ -90,17 +94,17 @@ type ProjectEntry = {
 const projectEntries: ProjectEntry[] = [
     { project: vozmira, slug: 'vozmira', timelineOrder: 45, startYear: 2026 },
     { project: mountainsUnreturned, slug: 'where-the-mountains-await', timelineOrder: 44, startYear: 2026 },
-    { project: sunkoro, slug: 'sunkoro', timelineOrder: 43, startYear: 2026 },
-    { project: fangjie, slug: 'fangjie', timelineOrder: 42, startYear: 2026 },
+    { project: sunkoro, slug: 'sunkoro', release: 'live', timelineOrder: 43, startYear: 2026 },
+    { project: fangjie, slug: 'fangjie', release: 'demo', timelineOrder: 42, startYear: 2026 },
     // 趣味作品，不佔上方精選卡的位置，排在作品格第一個
     { project: morphline, slug: 'morphline', timelineOrder: 41.5, startYear: 2026 },
-    { project: vwonest, slug: 'vwonest', timelineOrder: 41.4, startYear: 2026 },
+    { project: vwonest, slug: 'vwonest', release: 'live', site: 'https://vwonest.synvize.com', timelineOrder: 41.4, startYear: 2026 },
     { project: schedary, slug: 'schedary', timelineOrder: 41.3, startYear: 2026 },
-    { project: tagStory, slug: 'tag-story', timelineOrder: 41.2, startYear: 2026 },
+    { project: tagStory, slug: 'tag-story', release: 'live', timelineOrder: 41.2, startYear: 2026 },
     { project: usermeld, slug: 'usermeld', timelineOrder: 41.1, startYear: 2026 },
     { project: nexusos, slug: 'nexusos', timelineOrder: 41, startYear: 2026 },
     { project: openring, slug: 'openring', timelineOrder: 40, startYear: 2026 },
-    { project: broadvize, slug: 'broadvize', timelineOrder: 39, startYear: 2025 },
+    { project: broadvize, slug: 'broadvize', release: 'live', site: 'https://broadvize.synvize.com', timelineOrder: 39, startYear: 2025 },
     { project: threado, slug: 'threado', timelineOrder: 38, startYear: 2025 },
     { project: skyvize, slug: 'skyvize', timelineOrder: 37, startYear: 2026 },
     { project: resumeai, slug: 'resumeai', timelineOrder: 36, startYear: 2025 },
@@ -122,10 +126,10 @@ const projectEntries: ProjectEntry[] = [
     { project: specformula, slug: 'specformula', timelineOrder: 19, startYear: 2025 },
     { project: zettelify, slug: 'zettelify', timelineOrder: 18, startYear: 2025 },
     { project: toolnest, slug: 'toolnest', timelineOrder: 17, startYear: 2025 },
-    { project: ithomeHelper, slug: 'ithome-helper', timelineOrder: 16, startYear: 2024 },
-    { project: threadsSaver, slug: 'threads-saver', timelineOrder: 15, startYear: 2025 },
+    { project: ithomeHelper, slug: 'ithome-helper', release: 'live', timelineOrder: 16, startYear: 2024 },
+    { project: threadsSaver, slug: 'threads-saver', release: 'live', timelineOrder: 15, startYear: 2025 },
     { project: postly, slug: 'postly', timelineOrder: 14, startYear: 2024 },
-    { project: lexitechly, slug: 'lexitechly', timelineOrder: 13, startYear: 2025 },
+    { project: lexitechly, slug: 'lexitechly', release: 'live', timelineOrder: 13, startYear: 2025 },
     { project: coinhub, slug: 'coinhub', timelineOrder: 12, startYear: 2025 },
     { project: sunui, slug: 'sun-ui-design', timelineOrder: 11, startYear: 2025 },
     { project: gformAi, slug: 'google-form-ai', timelineOrder: 10, startYear: 2025 },
@@ -154,9 +158,10 @@ const resolveLinks = ({ link, demo }: Pick<ProjectItem, 'link' | 'demo'>) => {
 
 const buildProjects = (lang: SupportedLang) => {
     return projectEntries
-        .map(({ project, slug, authored = true, timelineOrder, startYear }) => ({
+        .map(({ project, slug, authored = true, release, site, timelineOrder, startYear }) => ({
             ...project[lang],
-            ...resolveLinks(project[lang] as ProjectItem),
+            ...resolveLinks({ demo: site, ...(project[lang] as ProjectItem) }),
+            release,
             media: (project[lang] as ProjectItem).media.map(withWebp),
             slug,
             authored,

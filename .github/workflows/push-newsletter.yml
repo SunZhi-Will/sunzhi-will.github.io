@@ -5,10 +5,26 @@ on:
     branches: [main, master]
     paths:
       - 'content/blog/**'
+  # 手動寄一篇已上線的文章：漏寄或寄送失敗時用
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: '文章 slug，例如 2026-12-23-indie-app-business-guide。會寄給所有已驗證的訂閱者'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+# 一次只寄一輪，後面的排隊
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
 
 jobs:
   send-newsletter:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     
     steps:
       - name: Checkout repository
@@ -30,6 +46,7 @@ jobs:
 
       - name: Run Push Newsletter Script
         env:
+          NEWSLETTER_SLUG: ${{ inputs.slug }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           BLOG_URL: ${{ secrets.BLOG_URL || 'https://sunzhi-will.github.io' }}

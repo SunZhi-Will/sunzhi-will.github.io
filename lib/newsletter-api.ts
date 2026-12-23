@@ -10,11 +10,13 @@ export type NewsletterFailure =
     | 'not_found'
     | 'not_subscribed'
     | 'verification_not_sent'
+    | 'unconfirmed'
     | 'timeout'
     | 'network'
     | 'unknown';
 
-export type NewsletterResult = { ok: true } | { ok: false; reason: NewsletterFailure };
+// already：這個信箱早就訂閱且驗證過，不會再寄驗證信
+export type NewsletterResult = { ok: true; already?: boolean } | { ok: false; reason: NewsletterFailure };
 
 const TIMEOUT_MS = 15000;
 
@@ -63,17 +65,18 @@ export async function postNewsletter(fields: Record<string, string>): Promise<Ne
         }
 
         const responseText = await response.text();
-        let data: { success?: boolean; message?: string; verificationSent?: boolean };
+        let data: { success?: boolean; code?: string; message?: string; verificationSent?: boolean };
         try {
             data = JSON.parse(responseText);
         } catch {
-            // Apps Script 偶爾回傳非 JSON 內容，狀態碼 200 就視為已處理
-            return { ok: true };
+            // Apps Script 出錯時會用狀態碼 200 回一頁 HTML，不能當成訂閱成功
+            return { ok: false, reason: 'unconfirmed' };
         }
 
         if (!data.success) {
             return { ok: false, reason: reasonFromMessage(data.message || '') };
         }
+        if (data.code === 'already_subscribed') return { ok: true, already: true };
         if (data.verificationSent === false) {
             return { ok: false, reason: 'verification_not_sent' };
         }

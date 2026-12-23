@@ -76,6 +76,7 @@ export function projectJsonLd(slug: string, lang: Lang) {
         inLanguage: lang,
         keywords: project.technologies.join(', '),
         genre: project.category,
+        ...(project.release ? { creativeWorkStatus: project.release === 'live' ? 'Published' : 'Demo' } : {}),
         ...(cover ? { image: absoluteUrl(cover.original ?? cover.src) } : {}),
         // 別人的開源專案不標示成本人作品
         ...(project.authored ? { creator: { '@id': `${SITE_URL}/#person` } } : {}),

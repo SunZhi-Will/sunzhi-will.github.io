@@ -88,6 +88,7 @@ node .claude/skills/blog-interactive-article/check-headings.mjs content/blog/<sl
 ## 5. 部署
 
 - push `content/blog/**` 到 master 會觸發 GitHub Pages 部署與「Auto Send Newsletter on Push」電子報。**沒有使用者明確說要部署，不要 push。**
-- **修改已發布的文章再 push，會把整篇文章重新寄給所有已驗證的訂閱者。** `send-newsletter.js` 裡「已寄過就跳過」的檢查（`lastArticleSent === slug`）實際上沒有作用：2026-10-12 修正目錄標題後重推，3 位訂閱者收到第二封。所以已發布文章的修正要先問使用者能不能接受重寄，或把多次修正合併成一次 push。
+- 電子報只寄「這次 push 新增」的文章，而且會等文章上線（最多 30 分鐘）才寄。修改已發布的文章、補上另一種語言都不會重寄。**但資料夾改名會被當成新文章而重寄，所以發布後不要改 slug。**
+- 漏寄或寄送失敗時，到 Actions 手動執行「Auto Send Newsletter on Push」並填 slug，會寄給所有已驗證的訂閱者。`send-newsletter.js` 裡「已寄過就跳過」的檢查實測沒有作用，不要依賴它，手動寄之前先確認沒寄過。
 - 部署後用 `gh run list` 確認「Deploy Next.js site to Pages」成功，再 `curl` 正式網址確認 200。
 - 網站有 Service Worker（scope `/blog`），舊讀者可能要重新整理才看到新版。

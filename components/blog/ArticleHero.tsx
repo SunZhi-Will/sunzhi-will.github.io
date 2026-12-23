@@ -1,5 +1,6 @@
 'use client'
 
+import { ReaderCount } from '@/components/blog/ReaderCount';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { BlogPost } from '@/types/blog';
@@ -219,6 +220,7 @@ export function ArticleHero({ post, lang, readingTime }: ArticleHeroProps) {
                 <span>
                     {readingTime} {t.readTime}
                 </span>
+                <ReaderCount slug={post.slug} lang={lang} live prefix={<span aria-hidden="true">/</span>} />
             </div>
 
             {/* 標題與日期、內文、封面共用同一條左右邊線，不往外推；差一點放不下時由 FitLine 縮小字級 */}

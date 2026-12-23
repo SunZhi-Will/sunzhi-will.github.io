@@ -14,6 +14,7 @@ const summarize = (project: ProjectData): ProjectSummary => ({
   ...splitShowcaseTitle(project),
   category: project.category,
   startYear: project.startYear,
+  release: project.release,
   cover: coverOf(project)?.src,
 });
 

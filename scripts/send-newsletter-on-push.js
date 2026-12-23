@@ -1,91 +1,73 @@
-const { execSync } = require('child_process');
-const path = require('path');
+// push 之後寄電子報。只寄「這次新增」的文章，修改舊文章不會重寄，
+// 而且會等文章真的上線才寄，讀者點信裡的連結不會看到 404。
+const { execFileSync } = require('child_process');
 const fs = require('fs');
-const { sendNewsletter } = require('./send-newsletter');
 
-/**
- * Normalizes and extracts unique slugs from changed file paths.
- * Matches patterns like content/blog/slug/article.zh-TW.mdx
- */
-function extractSlugs(files) {
-    const slugs = new Set();
-    for (const file of files) {
-        const parts = file.split('/');
-        // Looking for files inside content/blog/<slug>/...
-        if (parts.length >= 3 && parts[0] === 'content' && parts[1] === 'blog') {
-            const slug = parts[2];
-            // Verify it's a directory and contains article files
-            const postFolder = path.join(__dirname, '..', 'content', 'blog', slug);
-            if (fs.existsSync(postFolder) && fs.statSync(postFolder).isDirectory()) {
-                if (fs.existsSync(path.join(postFolder, 'article.zh-TW.mdx')) ||
-                    fs.existsSync(path.join(postFolder, 'article.en.mdx'))) {
-                    slugs.add(slug);
-                }
-            }
-        }
-    }
-    return Array.from(slugs);
+const ARTICLE_PATTERN = /^content\/blog\/([^/]+)\/article\.[^/]+\.mdx$/;
+const POLL_MS = 20_000;
+const MAX_WAIT_MS = 30 * 60_000;
+
+const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8' });
+
+const slugsAt = (ref, cwd) =>
+    new Set(
+        git(['ls-tree', '-r', '-z', '--name-only', ref, '--', 'content/blog'], cwd)
+            .split('\0')
+            .map((file) => file.match(ARTICLE_PATTERN)?.[1])
+            .filter(Boolean)
+    );
+
+/** 推送後才出現的文章。替舊文章補上另一種語言不算新文章 */
+function findNewSlugs(before, after, cwd = process.cwd()) {
+    const known = slugsAt(before, cwd);
+    return [...slugsAt(after, cwd)].filter((slug) => !known.has(slug));
 }
 
-/**
- * Gets the list of files changed in the push.
- * Attempts to use the Github event commits range, falling back to HEAD~1.
- */
-function getChangedFiles() {
-    // If run inside GitHub Actions, we can check if GITHUB_EVENT_PATH is set
-    const eventPath = process.env.GITHUB_EVENT_PATH;
-    if (eventPath && fs.existsSync(eventPath)) {
-        try {
-            const event = JSON.parse(fs.readFileSync(eventPath, 'utf8'));
-            const before = event.before;
-            const after = event.after;
-            
-            // Check if before/after are valid commit SHAs
-            if (before && after && before !== '0000000000000000000000000000000000000000') {
-                console.log(`🔍 Detecting changes between ${before} and ${after}...`);
-                const output = execSync(`git diff --name-only ${before} ${after}`, { encoding: 'utf8' });
-                return output.split('\n').map(f => f.trim()).filter(Boolean);
-            }
-        } catch (e) {
-            console.warn('⚠️ Failed to parse GitHub event payload, falling back to HEAD~1 diff:', e.message);
-        }
+function readPushRange() {
+    const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+    if (!event.before || !event.after || /^0+$/.test(event.before)) {
+        throw new Error('讀不到推送前後的版本，無法判斷哪些是新文章');
     }
+    return event;
+}
 
-    try {
-        console.log('🔍 Detecting changes using git diff HEAD~1 HEAD...');
-        const output = execSync('git diff --name-only HEAD~1 HEAD', { encoding: 'utf8' });
-        return output.split('\n').map(f => f.trim()).filter(Boolean);
-    } catch (error) {
-        console.warn('⚠️ git diff HEAD~1 failed:', error.message);
-        return [];
+// 手動執行時寄指定的那一篇，push 觸發時寄新增的文章
+function slugsToSend() {
+    const manual = process.env.NEWSLETTER_SLUG?.trim();
+    if (manual) {
+        if (!slugsAt('HEAD').has(manual)) throw new Error(`找不到文章：${manual}`);
+        return [manual];
+    }
+    const { before, after } = readPushRange();
+    return findNewSlugs(before, after);
+}
+
+async function waitUntilLive(url, { pollMs = POLL_MS, maxWaitMs = MAX_WAIT_MS } = {}) {
+    const deadline = Date.now() + maxWaitMs;
+    for (;;) {
+        const status = await fetch(url, { signal: AbortSignal.timeout(15_000) }).then((response) => response.status, () => 0);
+        if (status === 200) return;
+        if (Date.now() + pollMs > deadline) throw new Error(`等了 ${Math.round(maxWaitMs / 60_000)} 分鐘，文章還沒上線：${url}`);
+        await new Promise((resolve) => setTimeout(resolve, pollMs));
     }
 }
 
 async function main() {
-    console.log('=== Automated Push Newsletter Sender ===');
-    
-    const changedFiles = getChangedFiles();
-    console.log(`📄 Changed files detected (${changedFiles.length}):`);
-    changedFiles.forEach(f => console.log(`  - ${f}`));
-
-    const slugs = extractSlugs(changedFiles);
-    
+    const slugs = slugsToSend();
     if (slugs.length === 0) {
-        console.log('ℹ️ No new or modified articles detected in content/blog/. Skipping newsletter.');
-        process.exit(0);
+        console.log('這次沒有新增文章，不寄電子報。');
+        return;
     }
 
-    console.log(`\n📬 Found ${slugs.length} article(s) to process:`, slugs);
-
+    const { sendNewsletter } = require('./send-newsletter');
+    const blogUrl = process.env.BLOG_URL || 'https://sunzhi-will.github.io';
     for (const slug of slugs) {
-        console.log(`\n🚀 Sending newsletter for: ${slug}`);
         try {
-            // Under push-based sending, we bypass the AI-daily generation marker since it's manual
+            console.log(`等待文章上線：${slug}`);
+            await waitUntilLive(`${blogUrl}/blog/${slug}`);
             await sendNewsletter(slug);
-            console.log(`✅ Completed sending for: ${slug}`);
         } catch (error) {
-            console.error(`❌ Error sending newsletter for ${slug}:`, error.message);
-            // Continue to the next slug if there are multiple, but exit with failure code at the end
+            console.error(`${slug} 沒有寄出：${error.message}`);
             process.exitCode = 1;
         }
     }
@@ -93,7 +75,9 @@ async function main() {
 
 if (require.main === module) {
     main().catch((error) => {
-        console.error('Unhandled error:', error);
+        console.error(`沒有寄出任何信：${error.message}。需要寄的話，到 Actions 手動執行 Auto Send Newsletter on Push，填入文章 slug。`);
         process.exit(1);
     });
 }
+
+module.exports = { findNewSlugs, waitUntilLive };

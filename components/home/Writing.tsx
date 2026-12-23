@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { NewsletterSubscribe } from '@/components/blog/NewsletterSubscribe';
 import { Reveal } from '@/components/motion/Reveal';
 import { homeCopy } from '@/data/translations/home';
 import { formatDate } from '@/lib/blog-utils';
@@ -57,6 +58,9 @@ export function Writing({ lang, posts }: { lang: Lang; posts: HomePost[] }) {
             </li>
           ))}
         </ul>
+        <Reveal className="mt-12 md:mt-16">
+          <NewsletterSubscribe lang={lang} />
+        </Reveal>
       </div>
     </section>
   );

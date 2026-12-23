@@ -8,6 +8,7 @@ import { projectCopy } from '@/data/translations/project-pages';
 import type { Lang } from '@/types';
 import { ProjectCard, type ProjectSummary } from './ProjectCard';
 import { ProjectShell } from './ProjectShell';
+import { ReleaseBadge } from './ReleaseBadge';
 
 interface ProjectPageProps {
   lang: Lang;
@@ -45,6 +46,7 @@ export function ProjectPage({ lang, project, name, tagline, prev, next, related 
       </nav>
 
       <header className="mt-8 md:mt-12">
+        <ReleaseBadge release={project.release} lang={lang} className="mb-5" />
         <h1 className="max-w-4xl text-4xl font-semibold leading-[1.1] tracking-tight text-white [text-wrap:balance] md:text-6xl">{name}</h1>
         {tagline !== project.category && <p className="mt-4 text-xl text-zinc-200 md:text-2xl">{tagline}</p>}
         {links.length > 0 && (
@@ -117,7 +119,7 @@ export function ProjectPage({ lang, project, name, tagline, prev, next, related 
         <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((item) => (
             <li key={item.slug}>
-              <ProjectCard item={item} href={`${base}/${item.slug}`} />
+              <ProjectCard item={item} href={`${base}/${item.slug}`} lang={lang} />
             </li>
           ))}
         </ul>

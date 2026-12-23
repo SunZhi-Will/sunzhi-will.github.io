@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { CoverImage } from '@/components/home/CoverImage';
+import { ReleaseBadge } from '@/components/projects/ReleaseBadge';
+import type { Lang } from '@/types';
 
 export type ProjectSummary = {
   slug: string;
@@ -7,11 +9,12 @@ export type ProjectSummary = {
   tagline: string;
   category: string;
   startYear?: number;
+  release?: 'live' | 'demo';
   cover?: string;
 };
 
 // 專案索引與「相關專案」共用的卡片，外觀與首頁作品格一致
-export function ProjectCard({ item, href }: { item: ProjectSummary; href: string }) {
+export function ProjectCard({ item, href, lang }: { item: ProjectSummary; href: string; lang: Lang }) {
   return (
     <Link href={href} className="group block">
       <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-zinc-950">
@@ -23,6 +26,7 @@ export function ProjectCard({ item, href }: { item: ProjectSummary; href: string
             className="transition-transform duration-700 ease-out group-hover:scale-[1.05]"
           />
         )}
+        <ReleaseBadge release={item.release} lang={lang} className="absolute left-3 top-3" />
       </div>
       <div className="mt-3.5 flex items-baseline justify-between gap-3">
         <h3 className="truncate text-base font-medium text-zinc-100 transition-colors duration-200 group-hover:text-yellow-400">{item.name}</h3>
