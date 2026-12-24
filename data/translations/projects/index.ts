@@ -131,7 +131,7 @@ const projectEntries: ProjectEntry[] = [
     { project: postly, slug: 'postly', timelineOrder: 14, startYear: 2024 },
     { project: lexitechly, slug: 'lexitechly', release: 'live', timelineOrder: 13, startYear: 2025 },
     { project: coinhub, slug: 'coinhub', timelineOrder: 12, startYear: 2025 },
-    { project: sunui, slug: 'sun-ui-design', timelineOrder: 11, startYear: 2025 },
+    { project: sunui, slug: 'sun-ui-design', release: 'live', timelineOrder: 11, startYear: 2025 },
     { project: gformAi, slug: 'google-form-ai', timelineOrder: 10, startYear: 2025 },
     { project: deepcrawlai, slug: 'deepcrawlai', timelineOrder: 9, startYear: 2025 },
     { project: synvize, slug: 'synvize', timelineOrder: 8, startYear: 2025 },

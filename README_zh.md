@@ -18,7 +18,7 @@ Sun 目前主導多個核心專案：
 
 **Synvize**：AI 驅動的發布平台，能夠聚合新聞、執行語義合成，並自動生成文章和電子報。它簡化了從網頁爬取到結構化發布的整個內容流程。
 
-**Sun UI Design**：使用 TypeScript 和 TailwindCSS 構建的現代動畫 React UI 組件庫。支援模組化或完整套件安裝、完整型別安全、Tree-shaking 導出，以及互動式 Storybook 文檔。
+**SunUI**：給 React 與 Tailwind 用的動畫元件庫，用 shadcn 指令安裝。超過 100 個免費元件（MIT 授權），另有 Pro 完整畫面，並提供 MCP 伺服器讓 AI 工具搜尋與安裝。
 
 **LexiTechly**：使用 Google Gemini 的 AI 輔助英語閱讀學習平台。提供 CEFR 等級評估、詞彙分析、互動式 AI 對話、單字/句子音頻，以及無限本地儲存。
 
@@ -76,9 +76,9 @@ Sun 相信偉大的技術不僅僅是演算法——而是要建構人們信任�
 專注於個人成長和反思分享的社群平台，讓使用者能夠記錄並分享他們的日常反思和見解。使用 Next.js 15、React 19 和現代化網頁技術構建。  
 [線上體驗](https://postly-gilt.vercel.app)
 
-### [Sun UI Design](https://github.com/SunZhi-Will/sunui-design)
-一個具有精美動畫效果的現代 React UI 組件庫，使用 React、TailwindCSS 和 TypeScript 構建。提供現代化且可自定義的組件，支持 Tree-shaking 導出。  
-[查看文檔](https://sunui.vercel.app/)
+### [SunUI](https://github.com/SunZhi-Will/sunui-design)
+給 React 與 Tailwind 用的動畫元件庫，重點放在細節與手感。用一行 shadcn 指令把原始碼裝進專案，也可以交給 AI 工具安裝。  
+[前往網站](https://sunui.synvize.com/)
 
 ### [Google Form AI 自動填寫工具](https://github.com/SunZhi-Will/AutoFormAI)
 使用 Google Gemini AI 來自動填寫 Google Form 的智能工具，只需提供表單網址和基本資訊，即可自動生成填寫用的網址。  

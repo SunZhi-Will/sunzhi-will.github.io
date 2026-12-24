@@ -18,7 +18,7 @@ Sun currently leads several core projects:
 
 **Synvize**: An AI-powered publishing platform that aggregates news, performs semantic synthesis, and auto-generates articles and newsletters. It streamlines the entire content pipeline from web scraping to structured publishing.
 
-**Sun UI Design**: A modern, animated React UI component library built with TypeScript and TailwindCSS. It supports modular or full-package installation, complete type safety, tree-shaking exports, and interactive Storybook documentation.
+**SunUI**: Animated React and Tailwind blocks installed with the shadcn CLI. Over 100 free blocks under MIT, Pro scenes, and an MCP server so AI tools can search and install them.
 
 **LexiTechly**: An AI-assisted English reading and learning platform using Google Gemini. It provides CEFR-level assessments, vocabulary analysis, interactive AI conversation, word/sentence audio, and unlimited local storage.
 
@@ -76,9 +76,9 @@ Sun believes great technology isn't just about algorithms—it's about building 
 A community platform focused on personal growth and reflection sharing, allowing users to record and share their daily reflections and insights. Built with Next.js 15, React 19, and modern web technologies.  
 [Try it live](https://postly-gilt.vercel.app)
 
-### [Sun UI Design](https://github.com/SunZhi-Will/sunui-design)
-A modern React UI component library with beautiful animation effects, built with React, TailwindCSS and TypeScript.  
-[View Documentation](https://sunui.vercel.app/)
+### [SunUI](https://github.com/SunZhi-Will/sunui-design)
+Animated React and Tailwind blocks built around detail and feel. Copy the source into your project with one shadcn command, or let your AI tool install it.  
+[Visit website](https://sunui.synvize.com/)
 
 ### [Google Form AI Auto-Filler](https://github.com/SunZhi-Will/AutoFormAI)
 An intelligent tool using Google Gemini AI to automatically fill in Google Forms. Simply provide the form URL and basic information to generate a pre-filled form URL.  

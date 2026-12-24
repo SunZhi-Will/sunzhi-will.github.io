@@ -1,54 +1,54 @@
 export const sunui = {
     'zh-TW': {
-        title: "Sun UI Design",
-        description: "一個具有精美動畫效果的現代 React UI 組件庫，使用 React、TailwindCSS 和 TypeScript 構建。提供現代化且可自定義的組件，支持 Tree-shaking 導出。",
+        title: "SunUI",
+        description: "給 React 與 Tailwind 用的動畫元件庫，重點放在細節與手感。挑好元件，用一行 shadcn 指令把原始碼裝進專案，也可以直接交給 AI 工具安裝。",
         category: "前端開發",
         achievements: [
-            "設計並實現多個現代化 UI 組件",
-            "支持獨立包或整體打包安裝",
-            "完整的 TypeScript 類型支持",
-            "TailwindCSS 整合優化",
-            "Storybook 文檔與展示",
-            "優化的打包與發佈流程"
+            "超過 100 個免費元件，採 MIT 授權",
+            "Pro 提供組好的完整畫面，例如首屏、購物車與結帳",
+            "原始碼直接放進專案，可以自由修改",
+            "沿用專案的 shadcn 色彩設定，支援深色模式",
+            "提供 MCP 伺服器與 llms.txt，AI 工具能搜尋元件並取得安裝指令",
+            "網站提供英文、繁體中文、簡體中文與日文"
         ],
         technologies: [
             "React",
+            "Next.js",
             "TypeScript",
             "TailwindCSS",
-            "Storybook",
-            "Lerna",
-            "npm"
+            "shadcn",
+            "MCP"
         ],
         media: [
-            { type: 'image' as const, src: "/projects/sunui/preview.png", alt: "Sun UI Design Logo" }
+            { type: 'image' as const, src: "/projects/sunui/preview.png", alt: "SunUI 網站首頁" }
         ],
         link: "https://github.com/SunZhi-Will/sunui-design",
-        demo: "https://sunui.vercel.app/"
+        demo: "https://sunui.synvize.com/"
     },
     'en': {
-        title: "Sun UI Design",
-        description: "A modern React UI component library with beautiful animation effects, built with React, TailwindCSS, and TypeScript. Provides modern and customizable components with Tree-shaking export support.",
+        title: "SunUI",
+        description: "Animated React and Tailwind blocks built around detail and feel. Pick a block, copy its source into your project with one shadcn command, or let your AI tool install it.",
         category: "Frontend Development",
         achievements: [
-            "Design and implement multiple modern UI components",
-            "Support for individual package or full bundle installation",
-            "Complete TypeScript type support",
-            "TailwindCSS integration optimization",
-            "Storybook documentation and showcase",
-            "Optimized build and publishing process"
+            "Over 100 free blocks under the MIT license",
+            "Pro scenes: whole screens already composed, such as heroes, carts and checkout",
+            "The source lands in your project, so you can change anything",
+            "Uses your shadcn theme colors and supports dark mode",
+            "MCP server and llms.txt let AI tools search blocks and get install commands",
+            "Website in English, Traditional Chinese, Simplified Chinese and Japanese"
         ],
         technologies: [
             "React",
+            "Next.js",
             "TypeScript",
             "TailwindCSS",
-            "Storybook",
-            "Lerna",
-            "npm"
+            "shadcn",
+            "MCP"
         ],
         media: [
-            { type: 'image' as const, src: "/projects/sunui/preview.png", alt: "Sun UI Design Logo" }
+            { type: 'image' as const, src: "/projects/sunui/preview.png", alt: "SunUI website home page" }
         ],
         link: "https://github.com/SunZhi-Will/sunui-design",
-        demo: "https://sunui.vercel.app/"
+        demo: "https://sunui.synvize.com/"
     }
 };
