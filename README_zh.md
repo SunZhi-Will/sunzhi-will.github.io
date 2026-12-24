@@ -94,7 +94,7 @@ Chrome 擴充功能，使用 Google Gemini AI 分析英文網頁內容，提供 
 一個結合網頁爬蟲和 AI 分析的智能爬蟲工具，能夠深度爬取網頁內容並使用 Gemini AI 進行智能分析。
 
 ### [Synvize](https://synvize.com/)
-AI 驅動的內容生成平台，自動整合多元資料來源，提供智能分析與文章生成服務。
+我獨立經營的產品品牌與作品集，集中遊戲、瀏覽器擴充、AI 工具與網站，每個專案都標示目前狀態。
 
 ### [MemoryLane](https://github.com/Sunzhi-will/memory-lane)
 優雅的 LINE 聊天記錄回顧網站，讓您以全新方式重溫珍貴對話與回憶。支援上傳 LINE 聊天紀錄並以時間軸方式呈現，提供彈幕特效與完全本地處理機制保護隱私。  

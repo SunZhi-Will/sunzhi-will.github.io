@@ -8,13 +8,8 @@ export const PRIVATE_REPOS = [
   'vibeacademy', 'vibe-workshop', 'specformula-desktop-app', 'zettelify', 'toolnest',
 ];
 
-// 目前打不開的網站。2026-12-24 檢查時 Vercel 回 402 DEPLOYMENT_DISABLED。恢復之後把那一行刪掉
-export const OFFLINE_HOSTS = [
-  'wtma.synvize.com',
-  'postly-gilt.vercel.app',
-  'auto-form-ai.vercel.app',
-  'memorylane-nine.vercel.app',
-];
+// 目前打不開的網站，寫法是 'example.com'。恢復之後把那一行刪掉
+export const OFFLINE_HOSTS: string[] = [];
 
 export type LinkState = 'ok' | 'private' | 'offline';
 

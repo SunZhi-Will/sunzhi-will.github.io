@@ -8,7 +8,7 @@ export const mountainsUnreturned = {
             "全三卷《白蘆渡》《青崖舊雨》《歸路無名》＋終卷完整版全數上線",
             "分支選擇系統：玩家行為即時反映在人物態度、事件狀態與江湖傳聞",
             "戰鬥以對話與抉擇呈現——試探、問招、繳械、撤退，取代單純數值對抗",
-            "單次買斷制，早鳥價 NT$310（原價 NT$388），無章節拆售、無訂閱、無廣告"
+            "單次買斷制，優惠價 US$11.99（原價 US$14.99），無章節拆售、無訂閱、無廣告"
         ],
         media: [
             { type: 'image' as const, src: "/projects/mountains_unreturned/home.jpg", alt: "山河未歸 首頁" },
@@ -30,7 +30,7 @@ export const mountainsUnreturned = {
             "All three volumes plus the finale are fully released",
             "Branching choice system: player actions shape character attitudes, world events, and rumors in real time",
             "Combat plays out through dialogue and decisions — probe, spar, disarm, retreat — instead of pure stat checks",
-            "One-time purchase, early-bird price NT$310 (regular NT$388); no chapter unlocks, subscriptions, or ads"
+            "One-time purchase, currently US$11.99 (regular US$14.99); no chapter unlocks, subscriptions, or ads"
         ],
         media: [
             { type: 'image' as const, src: "/projects/mountains_unreturned/home.jpg", alt: "Where the Mountains Await homepage" },

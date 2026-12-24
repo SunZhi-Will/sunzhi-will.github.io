@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 const projectsDir = path.join(root, 'data/translations/projects');
 const status = fs.readFileSync(path.join(root, 'data/link-status.ts'), 'utf8');
 const listOf = (name) => {
-  const block = status.match(new RegExp(`${name} = \\[([\\s\\S]*?)\\]`));
+  const block = status.match(new RegExp(`${name}(?:: string\\[\\])? = \\[([\\s\\S]*?)\\]`));
   return [...block[1].matchAll(/'([^']+)'/g)].map((match) => match[1]);
 };
 const privateRepos = listOf('PRIVATE_REPOS');

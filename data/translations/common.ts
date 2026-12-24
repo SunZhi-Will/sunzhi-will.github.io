@@ -71,15 +71,15 @@ export const common = {
 
 Sun 目前主導多個核心專案：
 
-<strong>Synvize 新維境</strong>：由 Sun 獨立創立與經營的 AI 原生產品公司，打造 AI 創作工具、學習平台與互動敘事體驗，旗下 6 項產品已公開，每項都清楚標示目前狀態與可用範圍。
+<strong>Synvize 新維境</strong>：由 Sun 獨立創立與經營的 AI 原生產品公司，打造遊戲、瀏覽器擴充、AI 工具與網站，官網集中所有公開專案，每個都標示目前狀態。
 
-<strong>Vozmira</strong>：AI 短影音生成平台，把網址、部落格文章或 Podcast 逐字稿轉成腳本、分鏡與真人感中文配音，整合 VoxCPM2 語音克隆與可再編輯的互動式分鏡工作流程。
+<strong>Vozmira</strong>：AI 短影音生成平台，貼上網址或一段文字，就能產出腳本、分鏡與中文配音俱全的產品短片，整合 VoxCPM2 語音克隆與可再編輯的互動式分鏡工作流程。
 
 <strong>山河未歸</strong>：動態繪卷式武俠敘事 RPG，選擇與後果化為人物態度與江湖傳聞，全三卷與終卷已上線，單次買斷、無訂閱、無廣告。
 
-<strong>方界：破碎祭壇</strong>：從 Three.js 原型發展成的體素合作動作 RPG，程序生成世界、職業與種族選角、最多 48 人合作。免費試玩版已在 Steam 推出，已有 195 位玩家體驗。
+<strong>方界：破碎祭壇</strong>：從 Three.js 原型發展成的體素合作動作 RPG，程序生成世界、職業與種族選角、最多 48 人合作。免費試玩版已在 Steam 推出，已有 389 位玩家體驗。
 
-<strong>KapZoom</strong>（前身 AutoLens）：Windows／Mac 桌面 AI 螢幕錄製與剪輯工具，自動聚焦操作、離線 Whisper 生成字幕，並開放 MCP 橋接讓 Claude Code 驅動錄製到匯出的完整流程。
+<strong>KapZoom</strong>（前身 AutoLens）：Windows 桌面 AI 螢幕錄製與剪輯工具（Mac 版準備中），自動聚焦操作、離線 Whisper 生成字幕，並開放 MCP 橋接讓 Claude Code 驅動錄製到匯出的完整流程。
 
 除了開發工作，Sun 也把工作坊與企業技術分享的實戰內容整理成 Sunkoro 課程平台，涵蓋 Google AI Studio 原型製作、Unity AR × Gemini AI 開發等主題。他的技術廣度橫跨 Unity 遊戲、.NET 系統、全棧 Web、AI 工具與桌面應用。
 
@@ -260,15 +260,15 @@ Sun 相信偉大的技術不僅僅是演算法，而是要建構人們信任、�
 
 Sun currently leads several core projects:
 
-<strong>Synvize</strong>: An AI-native product company independently founded and run by Sun, building AI creative tools, learning platforms, and interactive narrative experiences. Six products are public, each with a clearly stated status and scope.
+<strong>Synvize</strong>: An AI-native product company independently founded and run by Sun, building games, browser extensions, AI tools, and websites. Its site gathers every public project, each with its current status.
 
-<strong>Vozmira</strong>: An AI short-video platform that turns a URL, blog post, or podcast transcript into a script, storyboard, and natural Mandarin voice-over, with VoxCPM2 voice cloning and an editable, interactive storyboard workflow.
+<strong>Vozmira</strong>: An AI short-video platform that turns a URL or a piece of text into a product video with a script, storyboard, and natural Mandarin voice-over, with VoxCPM2 voice cloning and an editable, interactive storyboard workflow.
 
 <strong>Where the Mountains Await</strong>: A living-scroll wuxia narrative RPG where choices become character attitudes and rumors across the jianghu. All three volumes and the finale are out, as a one-time purchase with no subscription and no ads.
 
-<strong>Fangjie: Shattered Altars</strong>: A voxel co-op action RPG grown from a Three.js prototype, with a procedurally generated world, class and race selection, and co-op for up to 48 players. The free demo is out on Steam and 195 players have played it.
+<strong>Fangjie: Shattered Altars</strong>: A voxel co-op action RPG grown from a Three.js prototype, with a procedurally generated world, class and race selection, and co-op for up to 48 players. The free demo is out on Steam and 389 players have played it.
 
-<strong>KapZoom</strong> (formerly AutoLens): A Windows/Mac desktop AI screen recording and editing tool with auto-focus zoom, offline Whisper captioning, and an MCP bridge that lets Claude Code drive the full record-to-export workflow.
+<strong>KapZoom</strong> (formerly AutoLens): A Windows desktop AI screen recording and editing tool (Mac version in preparation) with auto-focus zoom, offline Whisper captioning, and an MCP bridge that lets Claude Code drive the full record-to-export workflow.
 
 Beyond building products, Sun turns his workshop and enterprise tech sessions into Sunkoro, a course platform covering Google AI Studio prototyping and Unity AR × Gemini AI development. His technical breadth spans Unity games, .NET systems, full-stack web, AI tools, and desktop applications.
 

@@ -94,7 +94,7 @@ Chrome extension that analyzes English web content using Google Gemini AI, provi
 An intelligent crawler tool that combines web scraping and AI analysis, capable of deep crawling web content and performing intelligent analysis using Gemini AI.
 
 ### [Synvize](https://synvize.com/)
-AI-powered content generation platform that automatically integrates data from multiple sources, providing intelligent analysis and article generation services.
+My independent product brand and portfolio, gathering games, browser extensions, AI tools, and websites, each with its current status.
 
 ### [MemoryLane](https://github.com/Sunzhi-will/memory-lane)
 An elegant LINE chat history review website that lets you relive precious conversations and memories in a brand new way. All processing is done locally, ensuring your privacy.  
