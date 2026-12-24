@@ -18,6 +18,7 @@ interface ProjectPageProps {
   prev: { slug: string; name: string };
   next: { slug: string; name: string };
   related: ProjectSummary[];
+  caseStudy?: ReactNode;
 }
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {
@@ -29,7 +30,7 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-export function ProjectPage({ lang, project, name, tagline, prev, next, related }: ProjectPageProps) {
+export function ProjectPage({ lang, project, name, tagline, prev, next, related, caseStudy }: ProjectPageProps) {
   const copy = projectCopy[lang];
   const base = `${lang === 'en' ? '/en' : ''}/projects`;
   const links = [
@@ -113,6 +114,8 @@ export function ProjectPage({ lang, project, name, tagline, prev, next, related 
           )}
         </aside>
       </div>
+
+      {caseStudy}
 
       <section className="mt-20 border-t border-white/10 pt-12 md:mt-32">
         <h2 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">{copy.related}</h2>

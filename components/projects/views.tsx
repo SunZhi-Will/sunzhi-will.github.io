@@ -1,7 +1,9 @@
 import { notFound } from 'next/navigation';
+import { getCaseStudy } from '@/data/translations/case-studies';
 import { coverOf, splitShowcaseTitle } from '@/components/home/showcase';
 import { getProjectPage, getProjects, jsonLdHtml, projectJsonLd } from '@/lib/projects';
 import type { Lang } from '@/types';
+import { CaseStudy } from './CaseStudy';
 import type { ProjectSummary } from './ProjectCard';
 import { ProjectPage } from './ProjectPage';
 import { ProjectsIndex } from './ProjectsIndex';
@@ -30,6 +32,7 @@ export function ProjectPageView({ lang, slug }: { lang: Lang; slug: string }) {
   const page = getProjectPage(slug, lang);
   if (!page) notFound();
   const { project, prev, next, related } = page;
+  const study = getCaseStudy(slug, lang);
   const toLink = (item: ProjectData) => ({ slug: item.slug, name: splitShowcaseTitle(item).name });
 
   return (
@@ -42,6 +45,7 @@ export function ProjectPageView({ lang, slug }: { lang: Lang; slug: string }) {
         prev={toLink(prev)}
         next={toLink(next)}
         related={related.map(summarize)}
+        caseStudy={study && <CaseStudy study={study} />}
       />
     </>
   );
