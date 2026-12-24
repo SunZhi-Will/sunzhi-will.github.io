@@ -6,6 +6,7 @@ const http = require('node:http');
 const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
+const vm = require('node:vm');
 const { findNewSlugs, waitUntilLive } = require('./send-newsletter-on-push');
 const { maskEmail, maskText } = require('./send-newsletter');
 
@@ -50,4 +51,33 @@ test('紀錄裡看不到完整信箱', () => {
     assert.equal(maskText('550 <reader@example.com> rejected'), '550 <re***@e***> rejected');
     const source = fs.readFileSync(path.join(__dirname, 'send-newsletter.js'), 'utf8');
     assert.doesNotMatch(source, /console\.\w+\([^\n]*\$\{subscription\.email\}/);
+});
+
+test('Apps Script 會記下寄到哪一篇，並擋掉漏傳或不正常的代號', () => {
+    const rows = [['Email', 'Types', 'Lang', 'SubscribedAt', 'Verified', 'VerifyToken', 'TokenExpiry', 'LastArticleSent'],
+        ['reader@example.com', 'all', 'zh-TW', '', true, '', '', '']];
+    const properties = new Map();
+    const sheet = {
+        getLastRow: () => rows.length,
+        getLastColumn: () => 8,
+        getDataRange: () => ({ getValues: () => rows }),
+        getRange: (row, column) => ({ setValue: (value) => { rows[row - 1][column - 1] = value; } }),
+    };
+    const context = vm.createContext({
+        Logger: { log() {} },
+        SpreadsheetApp: { getActiveSpreadsheet: () => ({ getActiveSheet: () => sheet }) },
+        PropertiesService: { getScriptProperties: () => ({ getProperty: (key) => properties.get(key) ?? null, setProperty: (key, value) => properties.set(key, value) }) },
+        ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (text) => ({ setMimeType: () => JSON.parse(text) }) },
+    });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, 'google-apps-script-example.js'), 'utf8'), context);
+    const post = (slug) => {
+        const parameter = { email: 'reader@example.com', action: 'update_last_article', lang: 'zh-TW', ...(slug === undefined ? {} : { article_slug: slug }) };
+        return context.doPost({ parameter, postData: { contents: new URLSearchParams(parameter).toString() } });
+    };
+    assert.equal(post('2026-12-23-first').success, true);
+    assert.equal(rows[1][7], '2026-12-23-first');
+    assert.equal(post('2026-12-23-second').success, true);
+    assert.equal(rows[1][7], '2026-12-23-second');
+    for (const bad of [undefined, '', '=IMPORTXML("https://example.com")']) assert.equal(post(bad).success, false);
+    assert.equal(rows[1][7], '2026-12-23-second');
 });

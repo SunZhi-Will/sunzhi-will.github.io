@@ -298,7 +298,8 @@ function doPost(e) {
                 email: e.parameter.email,
                 types: typesParam ? (typesParam.includes(',') ? typesParam.split(',') : [typesParam]) : [],
                 lang: e.parameter.lang || 'zh-TW',
-                action: action
+                action: action,
+                article_slug: e.parameter.article_slug
             };
         } else if (e.postData && e.postData.contents) {
             // 嘗試解析 JSON（支援 application/json 和 text/plain）
@@ -323,7 +324,8 @@ function doPost(e) {
                         email: formData.email,
                         types: formData.types ? (formData.types.includes(',') ? formData.types.split(',') : [formData.types]) : [],
                         lang: formData.lang || 'zh-TW',
-                        action: formData.action || 'subscribe'
+                        action: formData.action || 'subscribe',
+                        article_slug: formData.article_slug
                     };
                 } catch (formError) {
                     // 表單編碼解析也失敗，返回錯誤
@@ -729,6 +731,15 @@ function doGet(e) {
 function handleUpdateLastArticle(email, articleSlug, lang) {
     try {
         Logger.log('🔄 開始處理更新最後文章請求...');
+
+        // 代號漏傳時要報錯，不能寫入空白還回報成功。這個網址是公開的，
+        // 所以也擋掉不像文章代號的內容，避免有人把公式寫進試算表
+        if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,199}$/.test(String(articleSlug || ''))) {
+            return ContentService.createTextOutput(
+                JSON.stringify({ success: false, message: 'Invalid article_slug' })
+            ).setMimeType(ContentService.MimeType.JSON);
+        }
+
         const maskedEmail = email.substring(0, 3) + '***@' + email.split('@')[1];
         Logger.log('📧 Email: ' + maskedEmail);
         Logger.log('📄 Article Slug: ' + articleSlug);

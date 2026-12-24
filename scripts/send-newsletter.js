@@ -1095,32 +1095,7 @@ async function sendNewsletter(slug) {
         return;
     }
 
-    // 檢查今天是否已經發送過電子報（避免重複發送）
-    // 通過檢查訂閱者的 LastArticleSent 欄位來判斷
-    const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD 格式
-
-    console.log(`🔍 Checking if newsletter was already sent today (${today})...`);
-
-    // 提前讀取訂閱列表來檢查是否已經發送過
-    const subscriptionsForCheck = await getSubscriptionsFromGoogleSheets();
-    const verifiedSubscribers = subscriptionsForCheck.filter(sub => sub.verified);
-    const todayRecipients = verifiedSubscribers.filter(sub =>
-        sub.lastArticleSent && sub.lastArticleSent.startsWith(today)
-    );
-
-    console.log(`   Total verified subscribers: ${verifiedSubscribers.length}`);
-    console.log(`   Subscribers who received today's newsletter: ${todayRecipients.length}`);
-
-    // 如果今天已經發送給大部分訂閱者（>80%），則跳過發送
-    if (verifiedSubscribers.length > 0 && todayRecipients.length / verifiedSubscribers.length > 0.8) {
-        console.log(`⚠️  Newsletter appears to have been sent today (${today}). Skipping to prevent duplicates.`);
-        console.log(`   ${todayRecipients.length}/${verifiedSubscribers.length} subscribers already received today's newsletter.`);
-        console.log('   This prevents sending multiple newsletters per day.');
-        return;
-    }
-
-    console.log('✅ No previous newsletter detected for today. Proceeding with sending.');
-
+    // 重複寄送由下面逐人比對 LastArticleSent 來擋，同一天的第二篇文章照常寄
     console.log(`\n📧 Sending newsletter for article: ${slug}...`);
     console.log(`📡 Google Apps Script URL: ${process.env.GOOGLE_APPS_SCRIPT_URL ? '已設定' : '未設定'}`);
 
