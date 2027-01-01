@@ -152,6 +152,46 @@ export const projectStories: Record<string, Record<Lang, ProjectStory>> = {
             now: "It never launched, and the scheduling work continues in SmartShift AI.",
         },
     },
+    prism: {
+        'zh-TW': {
+            why: "想做一款戰鬥前動腦、戰鬥中不用一直點的手機戰術遊戲，讓顏色本身就是玩法。",
+            now: "停在設定階段，沒有做成遊戲。角色圖與設定文件都留著，之後的遊戲可以拿來用。",
+        },
+        en: {
+            why: "To design a mobile tactics game where you think before the fight instead of tapping through it, with color itself as the mechanic.",
+            now: "It stopped at the design stage and never became a game. The art and documents are kept for future games.",
+        },
+    },
+    'student-games': {
+        'zh-TW': {
+            why: "學校作業、GameJam 和畢業專題，都是剛開始學做遊戲時一款一款做出來的。",
+            now: "不再更新，也沒有提供試玩版。之後的遊戲都從這裡長出來，最新的可以看方界和異能破界。",
+        },
+        en: {
+            why: "A class assignment, a game jam, and a graduation project, each made while I was first learning to build games.",
+            now: "No longer updated, and there is no playable version. Later games grew from here, most recently Fangjie and ArcBreakers.",
+        },
+    },
+    geoseeker: {
+        'zh-TW': {
+            why: "想解決「現在要去哪」的選擇困難，把附近的地方變成可以收集的驚喜。",
+            now: "停止開發。網站首頁還打得開，但資料已經載入不了，所以先不放連結。",
+        },
+        en: {
+            why: "To take the indecision out of where to go by turning nearby places into something you collect.",
+            now: "No longer developed. The home page still opens but its data no longer loads, so there is no link for now.",
+        },
+    },
+    'website-to-markdown': {
+        'zh-TW': {
+            why: "讓 AI 讀網頁時，不必先處理一大堆和內容無關的東西。",
+            now: "2025 年 6 月發布 1.2.0 版之後沒有再更新，原始碼和 npm 套件都還在。",
+        },
+        en: {
+            why: "So an AI can read a web page without wading through everything around the content.",
+            now: "No updates since version 1.2.0 in June 2025. The source and the npm package are still available.",
+        },
+    },
     toolnest: {
         'zh-TW': {
             why: "想把常用的小工具放在同一個地方，打開就能用，內容也不必上傳到別人的伺服器。",

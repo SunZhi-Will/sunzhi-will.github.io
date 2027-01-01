@@ -45,6 +45,10 @@ import { vibeWorkshop } from './vibe-workshop';
 import { kapzoom } from './kapzoom';
 import { zettelify } from './zettelify';
 import { toolnest } from './toolnest';
+import { prism } from './prism';
+import { studentGames } from './student-games';
+import { geoseeker } from './geoseeker';
+import { websiteToMarkdown } from './website-to-markdown';
 import { carbon } from './carbon';
 import { specformula } from './specformula';
 import { bladeAppraiser } from './blade-appraiser';
@@ -147,6 +151,7 @@ const projectEntries: ProjectEntry[] = [
     { project: blendseek, slug: 'blendseek', status: 'archived', timelineOrder: 41.005, startYear: 2026 },
     { project: gcpBillingGuard, slug: 'gcp-billing-guard', status: 'maintained', source: 'https://github.com/SunZhi-Will/gcp-billing-guard-open', timelineOrder: 41.004, startYear: 2026 },
     { project: sunDevOrchestrator, slug: 'sun-dev-orchestrator', status: 'archived', source: 'https://github.com/SunZhi-Will/sun-dev-orchestrator-open', timelineOrder: 41.003, startYear: 2026 },
+    { project: prism, slug: 'prism', status: 'archived', timelineOrder: 41.002, startYear: 2026 },
     { project: nexusos, slug: 'nexusos', timelineOrder: 41, startYear: 2026 },
     { project: openring, slug: 'openring', status: 'maintained', timelineOrder: 40, startYear: 2026 },
     { project: broadvize, slug: 'broadvize', status: 'maintained', release: 'live', site: 'https://broadvize.synvize.com', timelineOrder: 39, startYear: 2025 },
@@ -171,6 +176,8 @@ const projectEntries: ProjectEntry[] = [
     { project: specformula, slug: 'specformula', timelineOrder: 19, startYear: 2025 },
     { project: zettelify, slug: 'zettelify', status: 'merged', mergedInto: NOTIVOYA, timelineOrder: 18, startYear: 2025 },
     { project: toolnest, slug: 'toolnest', status: 'merged', mergedInto: SITE_TOOLS, timelineOrder: 17, startYear: 2025 },
+    { project: websiteToMarkdown, slug: 'website-to-markdown', status: 'archived', timelineOrder: 16.9, startYear: 2025 },
+    { project: geoseeker, slug: 'geoseeker', status: 'archived', timelineOrder: 16.8, startYear: 2025 },
     { project: ithomeHelper, slug: 'ithome-helper', release: 'live', timelineOrder: 16, startYear: 2024 },
     { project: threadsSaver, slug: 'threads-saver', status: 'active', release: 'live', timelineOrder: 15, startYear: 2025 },
     { project: postly, slug: 'postly', status: 'archived', timelineOrder: 14, startYear: 2024 },
@@ -186,7 +193,8 @@ const projectEntries: ProjectEntry[] = [
     { project: carbon, slug: 'carbon', authored: false, timelineOrder: 4, startYear: 2017 },
     { project: arGame, slug: 'ar-garbage-truck', timelineOrder: 3, startYear: 2024 },
     { project: vrGame, slug: 'vr-dinosaur-shooting', timelineOrder: 2, startYear: 2024 },
-    { project: linebot, slug: 'line-bot-hr', timelineOrder: 1, startYear: 2024 }
+    { project: linebot, slug: 'line-bot-hr', timelineOrder: 1, startYear: 2024 },
+    { project: studentGames, slug: 'student-games', status: 'archived', timelineOrder: 0.5, startYear: 2021 }
 ];
 
 // 訪客打不開的連結不顯示，改用 sourcePrivate、demoOffline 說明原因
