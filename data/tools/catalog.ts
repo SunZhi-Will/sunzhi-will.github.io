@@ -27,6 +27,15 @@ export const tools: Record<ToolSlug, Record<Lang, { name: string; lead: string }
   },
 };
 
+// 每個工具一種底色，字色都在底色上清楚可讀
+export const toolColors: Record<ToolSlug, { bg: string; ink: string }> = {
+  'qr-code': { bg: '#FACC15', ink: '#111111' },
+  'flash-reader': { bg: '#111111', ink: '#FFFFFF' },
+  'unit-converter': { bg: '#DFE8FF', ink: '#14245C' },
+  'prompt-composer': { bg: '#FF7A59', ink: '#1F0A04' },
+  prompts: { bg: '#0F4C3A', ink: '#F4FFE8' },
+};
+
 export const toolsCopy = {
   'zh-TW': {
     title: '小工具',
@@ -35,6 +44,7 @@ export const toolsCopy = {
     originLink: '看它的故事',
     others: '其他工具',
     breadcrumb: '目前位置',
+    jump: '跳到工具',
     copy: '複製',
     copied: '已複製',
     copyFailed: '複製失敗，請手動選取',
@@ -46,6 +56,7 @@ export const toolsCopy = {
     originLink: 'Read its story',
     others: 'Other tools',
     breadcrumb: 'Breadcrumb',
+    jump: 'Jump to a tool',
     copy: 'Copy',
     copied: 'Copied',
     copyFailed: 'Copy failed, please select the text',
