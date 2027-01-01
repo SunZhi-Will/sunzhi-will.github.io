@@ -4,7 +4,7 @@
 // 訪客會看到 404 的 GitHub repo（私人或已改名）。公開之後把那一行刪掉，連結就會自動出現
 export const PRIVATE_REPOS = [
   'nexusos', 'broadvize', 'threado', 'skyvize', 'resumeai', 'codeltp', 'aidebtscanner', 'vibegame',
-  'allvibe', 'inboxcrm', 'threadsstoryrecap', 'cardflow', 'veyo-shop', 'promptly', 'filptok',
+  'allvibe', 'threadsstoryrecap', 'cardflow', 'veyo-shop', 'promptly', 'filptok',
   'vibeacademy', 'vibe-workshop', 'specformula-desktop-app', 'zettelify', 'toolnest',
 ];
 

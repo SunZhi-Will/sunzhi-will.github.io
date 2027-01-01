@@ -17,7 +17,7 @@ const PUBLIC = path.join(BASE, "public");
 // 格式: [ 圖片路徑[], GitHub owner, repo, demo URL (可選) ]
 const PROJECTS = [
   {
-    images: ["/projects/ai_debt_scanner/home.png", "/projects/ai_debt_scanner/dashboard.png"],
+    images: ["/projects/ai_debt_scanner/home.png"],
     owner: "sunzhi-will", repo: "AIDebtScanner",
     demo: null,
   },
@@ -99,11 +99,6 @@ const PROJECTS = [
   {
     images: ["/projects/threads_story_recap/home.png", "/projects/threads_story_recap/story.png"],
     owner: "sunzhi-will", repo: "ThreadsStoryRecap",
-    demo: null,
-  },
-  {
-    images: ["/projects/ticktive/home.png", "/projects/ticktive/dashboard.png"],
-    owner: "sunzhi-will", repo: "InboxCRM",
     demo: null,
   },
   {

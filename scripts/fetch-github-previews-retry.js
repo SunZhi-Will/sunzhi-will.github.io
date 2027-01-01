@@ -11,7 +11,7 @@ const BASE = path.resolve(__dirname, "..");
 const PUBLIC = path.join(BASE, "public");
 
 const RETRY = [
-  { images: ["/projects/ai_debt_scanner/home.png", "/projects/ai_debt_scanner/dashboard.png"], owner: "sunzhi-will", repo: "AIDebtScanner" },
+  { images: ["/projects/ai_debt_scanner/home.png"], owner: "sunzhi-will", repo: "AIDebtScanner" },
   { images: ["/projects/broadvize/home.png", "/projects/broadvize/editor.png"], owner: "sunzhi-will", repo: "broadvize" },
   { images: ["/projects/carbon/home.png"], owner: "carbon-app", repo: "carbon" },
   { images: ["/projects/codeltp/home.png", "/projects/codeltp/learning.png"], owner: "sunzhi-will", repo: "CodeLTP" },
@@ -20,7 +20,6 @@ const RETRY = [
   { images: ["/projects/openring/home.png", "/projects/openring/agent.png"], owner: "SunZhi-Will", repo: "OpenRing" },
   { images: ["/projects/promptly/popup.png", "/projects/promptly/suggest.png"], owner: "sunzhi-will", repo: "promptly" },
   { images: ["/projects/specformula/home.png"], owner: "SunZhi-Will", repo: "specformula-desktop-app" },
-  { images: ["/projects/ticktive/home.png", "/projects/ticktive/dashboard.png"], owner: "sunzhi-will", repo: "InboxCRM" },
   { images: ["/projects/vibe_workshop/home.png", "/projects/vibe_workshop/dashboard.png"], owner: "SunZhi-Will", repo: "vibe-workshop" },
 ];
 

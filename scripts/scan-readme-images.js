@@ -14,7 +14,7 @@ const PUBLIC = path.join(BASE, "public");
 
 // 每個專案要抓幾張圖
 const PROJECTS = [
-  { key: "ai_debt_scanner",     owner: "sunzhi-will",  repo: "AIDebtScanner",           images: ["home.png", "dashboard.png"] },
+  { key: "ai_debt_scanner",     owner: "sunzhi-will",  repo: "AIDebtScanner",           images: ["home.png"] },
   { key: "allvibe",             owner: "sunzhi-will",  repo: "allvibe",                 images: ["home.png", "explore.png"] },
   { key: "autolens",            owner: "SunZhi-Will",  repo: "autolens",                images: ["home.png"] },
   { key: "broadvize",           owner: "sunzhi-will",  repo: "broadvize",               images: ["home.png", "editor.png"] },
@@ -31,7 +31,6 @@ const PROJECTS = [
   { key: "specformula",         owner: "SunZhi-Will",  repo: "specformula-desktop-app", images: ["home.png"] },
   { key: "taipei_dashboard",    owner: "SunZhi-Will",  repo: "Taipei-City-Dashboard",   images: ["home.png"] },
   { key: "threads_story_recap", owner: "sunzhi-will",  repo: "ThreadsStoryRecap",       images: ["home.png", "story.png"] },
-  { key: "ticktive",            owner: "sunzhi-will",  repo: "InboxCRM",                images: ["home.png", "dashboard.png"] },
   { key: "toolnest",            owner: "SunZhi-Will",  repo: "toolnest",                images: ["home.png"] },
   { key: "veyo_shop",           owner: "sunzhi-will",  repo: "veyo-shop",               images: ["home.png", "cart.png"] },
   { key: "vibe_workshop",       owner: "SunZhi-Will",  repo: "vibe-workshop",           images: ["home.png", "dashboard.png"] },

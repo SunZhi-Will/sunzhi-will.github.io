@@ -48,7 +48,6 @@ const SKIPPED = new Set([
   '/projects/games/hqdefault.jpg',
   '/projects/threado/home.png',
   '/projects/veyo_shop/cart.png',
-  '/projects/ai_debt_scanner/dashboard.png',
 ]);
 
 const sizeOf = sizes as unknown as Record<string, [number, number]>;

@@ -24,8 +24,7 @@ export const ticktive = {
             "Prisma",
             "Docker",
             "AI/LLM"
-        ],
-        link: "https://github.com/sunzhi-will/InboxCRM"
+        ]
     },
     'en': {
         title: "Ticktive - AI Email ERP Integration Tool",
@@ -52,7 +51,6 @@ export const ticktive = {
             "Prisma",
             "Docker",
             "AI/LLM"
-        ],
-        link: "https://github.com/sunzhi-will/InboxCRM"
+        ]
     }
 };
