@@ -1,14 +1,55 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react';
-import { toolsCopy } from '@/data/tools/catalog';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { WRAP } from '@/components/projects/wrap';
+import { toolColors, toolsCopy, type ToolSlug } from '@/data/tools/catalog';
 import type { Lang } from '@/types';
 
-// 小工具共用的表單外觀，和作品頁的搜尋框、頁籤同一套
-export const FIELD = 'w-full rounded-2xl border border-white/20 bg-[#111113] px-4 text-base text-white placeholder:text-zinc-300 focus:border-yellow-400 focus:outline-none focus-visible:!rounded-2xl';
-export const LABEL = 'block text-sm font-medium text-zinc-200';
-export const PRIMARY = 'inline-flex min-h-11 items-center justify-center rounded-full bg-yellow-400 px-6 py-2.5 text-sm font-semibold text-zinc-950 transition-colors duration-200 hover:bg-white disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-zinc-300';
-export const SECONDARY = 'inline-flex min-h-11 items-center justify-center rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:border-yellow-400 hover:text-yellow-400 disabled:cursor-not-allowed disabled:border-white/10 disabled:text-zinc-400';
+// 每條色帶自己帶底色與字色，裡面的元件只認這兩個變數
+export const FIELD = 'w-full rounded-none border-0 border-b-[3px] border-current bg-transparent px-0 text-current placeholder:text-current placeholder:opacity-70 focus:outline-none';
+export const LABEL = 'block text-base font-semibold';
+export const RANGE = 'h-8 w-full accent-[var(--ink)]';
+export const PRIMARY = 'inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--ink)] px-7 py-3 text-base font-semibold text-[var(--band)] transition-opacity duration-200 hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40';
+export const SECONDARY = 'inline-flex min-h-12 items-center gap-2 text-base font-semibold underline decoration-2 underline-offset-[6px] transition-opacity duration-200 hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-40';
+
+export interface ToolProps {
+  lang: Lang;
+  // 單一工具頁：標題用 h1，進階設定直接打開
+  solo?: boolean;
+  // 色帶最上面那排：目錄或回上一頁
+  top?: ReactNode;
+}
+
+interface BandProps {
+  slug: ToolSlug;
+  bg?: string;
+  ink?: string;
+  solo?: boolean;
+  top?: ReactNode;
+  children: ReactNode;
+}
+
+// 一個工具就是一整條滿版色塊
+export function Band({ slug, bg = toolColors[slug].bg, ink = toolColors[slug].ink, solo, top, children }: BandProps) {
+  return (
+    <section
+      id={slug}
+      aria-labelledby={`${slug}-title`}
+      style={{ '--band': bg, '--ink': ink, '--site-accent': ink } as CSSProperties}
+      className={`relative bg-[var(--band)] text-[var(--ink)] transition-colors duration-300 ${solo ? 'md:min-h-[85vh]' : ''}`}
+    >
+      <div className={`${WRAP} ${top ? 'pb-16 pt-6 md:pb-24 md:pt-24' : 'py-16 md:py-24'}`}>
+        {top}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export function BandTitle({ slug, solo, className, children }: { slug: ToolSlug; solo?: boolean; className: string; children: ReactNode }) {
+  const Tag = solo ? 'h1' : 'h2';
+  return <Tag id={`${slug}-title`} className={className}>{children}</Tag>;
+}
 
 interface ChoiceProps<T extends string> {
   label: string;
@@ -27,13 +68,18 @@ export function Choice<T extends string>({ label, options, value, onChange }: Ch
           type="button"
           aria-pressed={option.id === value}
           onClick={() => onChange(option.id)}
-          className={`min-h-11 border-b-2 text-sm font-medium transition-colors duration-200 ${option.id === value ? 'border-yellow-400 text-white' : 'border-transparent text-zinc-200 hover:text-yellow-400'}`}
+          className={`min-h-11 border-b-[3px] text-base font-semibold transition-colors duration-200 md:text-lg ${option.id === value ? 'border-current' : 'border-transparent hover:border-current'}`}
         >
           {option.label}
         </button>
       ))}
     </div>
   );
+}
+
+// 中文標題只在逗號後換行，不會斷在詞中間
+export function Phrases({ text }: { text: string }) {
+  return text.split(/(?<=，)/).map((part) => <span key={part} className="inline-block">{part}</span>);
 }
 
 export function CopyButton({ text, lang, className = PRIMARY, disabled = false }: { text: string; lang: Lang; className?: string; disabled?: boolean }) {

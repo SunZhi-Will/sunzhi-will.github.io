@@ -207,6 +207,14 @@
     1280,
     800
   ],
+  "/projects/prism/kuzuha-walk.png": [
+    768,
+    512
+  ],
+  "/projects/prism/lineup.png": [
+    1920,
+    799
+  ],
   "/projects/promptly/popup.png": [
     1188,
     1188
@@ -246,6 +254,10 @@
   "/projects/specformula/home.png": [
     2560,
     1600
+  ],
+  "/projects/student_games/tree-or-trick.png": [
+    1600,
+    1000
   ],
   "/projects/sunkoro/courses.jpg": [
     1600,
