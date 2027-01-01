@@ -17,6 +17,7 @@ const summarize = (project: ProjectData): ProjectSummary => ({
   category: project.category,
   startYear: project.startYear,
   release: project.release,
+  status: project.status,
   cover: coverOf(project)?.src,
 });
 

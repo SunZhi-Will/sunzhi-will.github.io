@@ -1,12 +1,17 @@
 {
   "/projects/ai_debt_scanner/dashboard.png": "/projects/ai_debt_scanner/dashboard.png.webp",
   "/projects/ai_debt_scanner/home.png": "/projects/ai_debt_scanner/home.png.webp",
+  "/projects/ai_mixer_talk/method.jpg": "/projects/ai_mixer_talk/method.jpg.webp",
+  "/projects/ai_mixer_talk/skills.jpg": "/projects/ai_mixer_talk/skills.jpg.webp",
+  "/projects/ai_mixer_talk/title.jpg": "/projects/ai_mixer_talk/title.jpg.webp",
   "/projects/allvibe/home.png": "/projects/allvibe/home.png.webp",
+  "/projects/arcbreakers/cover.jpg": "/projects/arcbreakers/cover.jpg.webp",
   "/projects/broadvize/editor.png": "/projects/broadvize/editor.png.webp",
   "/projects/broadvize/home.png": "/projects/broadvize/home.png.webp",
   "/projects/carbon/home.png": "/projects/carbon/home.png.webp",
   "/projects/cardflow/card.png": "/projects/cardflow/card.png.webp",
   "/projects/cardflow/home.png": "/projects/cardflow/home.png.webp",
+  "/projects/chronicle_realms/cover.jpg": "/projects/chronicle_realms/cover.jpg.webp",
   "/projects/codeltp/home.png": "/projects/codeltp/home.png.webp",
   "/projects/codeltp/learning.png": "/projects/codeltp/learning.png.webp",
   "/projects/coinhub/logo.png": "/projects/coinhub/logo.png.webp",
@@ -29,6 +34,7 @@
   "/projects/linebot/hr-bot.jpg": "/projects/linebot/hr-bot.jpg.webp",
   "/projects/memory_lane/home.png": "/projects/memory_lane/home.png.webp",
   "/projects/memory_lane/preview.png": "/projects/memory_lane/preview.png.webp",
+  "/projects/mending_isles/cover.jpg": "/projects/mending_isles/cover.jpg.webp",
   "/projects/morphline/examples.jpg": "/projects/morphline/examples.jpg.webp",
   "/projects/morphline/home.jpg": "/projects/morphline/home.jpg.webp",
   "/projects/mountains_unreturned/home.jpg": "/projects/mountains_unreturned/home.jpg.webp",
@@ -60,6 +66,7 @@
   "/projects/threads_saver/image3.png": "/projects/threads_saver/image3.png.webp",
   "/projects/ticktive/dashboard.png": "/projects/ticktive/dashboard.png.webp",
   "/projects/toolnest/home.png": "/projects/toolnest/home.png.webp",
+  "/projects/tozmi8/cover.jpg": "/projects/tozmi8/cover.jpg.webp",
   "/projects/usermeld/features.jpg": "/projects/usermeld/features.jpg.webp",
   "/projects/usermeld/home.jpg": "/projects/usermeld/home.jpg.webp",
   "/projects/veyo_shop/home.png": "/projects/veyo_shop/home.png.webp",
@@ -68,5 +75,6 @@
   "/projects/vozmira/home.jpg": "/projects/vozmira/home.jpg.webp",
   "/projects/vwonest/character-sheet.jpg": "/projects/vwonest/character-sheet.jpg.webp",
   "/projects/vwonest/debut.jpg": "/projects/vwonest/debut.jpg.webp",
-  "/projects/vwonest/guide.jpg": "/projects/vwonest/guide.jpg.webp"
+  "/projects/vwonest/guide.jpg": "/projects/vwonest/guide.jpg.webp",
+  "/projects/white_glove/map.jpg": "/projects/white_glove/map.jpg.webp"
 }

@@ -16,7 +16,7 @@ const offlineHosts = listOf('OFFLINE_HOSTS');
 const urls = new Set();
 for (const file of fs.readdirSync(projectsDir)) {
   const source = fs.readFileSync(path.join(projectsDir, file), 'utf8');
-  for (const match of source.matchAll(/(?:link|demo|ios|android): ["'](https?:[^"']+)["']/g)) urls.add(match[1]);
+  for (const match of source.matchAll(/(?:link|demo|ios|android|site|source|href): ["'](https?:[^"']+)["']/g)) urls.add(match[1]);
 }
 
 const isHidden = (href) => {

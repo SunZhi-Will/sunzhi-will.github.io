@@ -8,11 +8,14 @@ import { projectCopy } from '@/data/translations/project-pages';
 import type { Lang } from '@/types';
 import { ProjectCard, type ProjectSummary } from './ProjectCard';
 import { ProjectShell } from './ProjectShell';
+import { MergeLink, ProjectStory } from './ProjectStory';
 import { ReleaseBadge } from './ReleaseBadge';
+import { StatusBadge, STATUS_LABELS } from './StatusBadge';
+import type { ProjectStatus, ProjectStory as Story, ResolvedMerge } from '@/types/project-status';
 
 interface ProjectPageProps {
   lang: Lang;
-  project: ShowcaseItem & { slug: string };
+  project: ShowcaseItem & { slug: string; status?: ProjectStatus; mergedInto?: ResolvedMerge; story?: Story; source?: string };
   name: string;
   tagline: string;
   prev: { slug: string; name: string };
@@ -47,9 +50,19 @@ export function ProjectPage({ lang, project, name, tagline, prev, next, related,
       </nav>
 
       <header className="mt-8 md:mt-12">
-        <ReleaseBadge release={project.release} lang={lang} className="mb-5" />
+        {(project.status || project.release) && (
+          <div className="mb-5 flex flex-wrap gap-2">
+            <StatusBadge status={project.status} lang={lang} />
+            <ReleaseBadge release={project.release} lang={lang} />
+          </div>
+        )}
         <h1 className="max-w-4xl text-4xl font-semibold leading-[1.1] tracking-tight text-white [text-wrap:balance] md:text-6xl">{name}</h1>
         {tagline !== project.category && <p className="mt-4 text-xl text-zinc-200 md:text-2xl">{tagline}</p>}
+        {project.mergedInto && (
+          <p className="mt-5 text-base leading-relaxed text-zinc-200">
+            {copy.mergedInto} <MergeLink target={project.mergedInto} base={base} />
+          </p>
+        )}
         {links.length > 0 && (
           <div className="mt-8 flex flex-wrap gap-3">
             {links.map((link, i) => (
@@ -69,9 +82,11 @@ export function ProjectPage({ lang, project, name, tagline, prev, next, related,
         )}
       </header>
 
-      <div className="mt-10 overflow-hidden rounded-[20px] border border-white/10 md:mt-14 md:rounded-[28px]">
-        <MediaCarousel media={project.media} title={name} labels={{ play: copy.play, prev: copy.prevImage, next: copy.nextImage }} />
-      </div>
+      {project.media && project.media.length > 0 && (
+        <div className="mt-10 overflow-hidden rounded-[20px] border border-white/10 md:mt-14 md:rounded-[28px]">
+          <MediaCarousel media={project.media} title={name} labels={{ play: copy.play, prev: copy.prevImage, next: copy.nextImage }} />
+        </div>
+      )}
 
       <div className="mt-12 grid gap-12 md:mt-20 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-20">
         <div>
@@ -98,8 +113,18 @@ export function ProjectPage({ lang, project, name, tagline, prev, next, related,
             <Fact label={copy.category}>
               <Link href={`${base}?category=${encodeURIComponent(project.category)}`} className="link-draw hover:text-yellow-400">{project.category}</Link>
             </Fact>
+            {project.status && (
+              <Fact label={copy.status}>
+                <Link href={`${base}?status=${project.status}`} className="link-draw hover:text-yellow-400">{STATUS_LABELS[project.status][lang]}</Link>
+              </Fact>
+            )}
             {project.startYear && <Fact label={copy.year}>{project.startYear}</Fact>}
-            {project.sourcePrivate && <Fact label={copy.source}>{copy.sourcePrivate}</Fact>}
+            {project.source && (
+              <Fact label={copy.source}>
+                <a href={project.source} target="_blank" rel="noopener noreferrer" className="link-draw hover:text-yellow-400">{copy.sourceOpen} <span aria-hidden="true">↗</span></a>
+              </Fact>
+            )}
+            {!project.source && project.sourcePrivate && <Fact label={copy.source}>{copy.sourcePrivate}</Fact>}
             {project.siteOffline && <Fact label={copy.site}>{copy.siteOffline}</Fact>}
           </dl>
           {project.technologies && project.technologies.length > 0 && (
@@ -115,11 +140,13 @@ export function ProjectPage({ lang, project, name, tagline, prev, next, related,
         </aside>
       </div>
 
+      {project.story && <ProjectStory story={project.story} lang={lang} />}
+
       {caseStudy}
 
       <section className="mt-20 border-t border-white/10 pt-12 md:mt-32">
         <h2 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">{copy.related}</h2>
-        <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((item) => (
             <li key={item.slug}>
               <ProjectCard item={item} href={`${base}/${item.slug}`} lang={lang} />
