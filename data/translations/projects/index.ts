@@ -120,6 +120,9 @@ const NOTIVOYA: MergeTarget = { name: { 'zh-TW': 'Notivoya 無邊界筆記', en:
 // 還沒有公開網站，只顯示名稱
 const LOCAL_COMMERCE: MergeTarget = { name: { 'zh-TW': 'LocalCommerce', en: 'LocalCommerce' } };
 
+// 搬進本站的小工具，站內網址不含語言前綴
+const SITE_TOOLS: MergeTarget = { name: { 'zh-TW': '本站的小工具', en: 'the tools on this site' }, href: '/tools' };
+
 const projectEntries: ProjectEntry[] = [
     { project: vozmira, slug: 'vozmira', status: 'maintained', timelineOrder: 45, startYear: 2026 },
     { project: mountainsUnreturned, slug: 'where-the-mountains-await', status: 'maintained', timelineOrder: 44, startYear: 2026 },
@@ -167,7 +170,7 @@ const projectEntries: ProjectEntry[] = [
     { project: kapzoom, slug: 'kapzoom', status: 'maintained', timelineOrder: 20, startYear: 2025 },
     { project: specformula, slug: 'specformula', timelineOrder: 19, startYear: 2025 },
     { project: zettelify, slug: 'zettelify', status: 'merged', mergedInto: NOTIVOYA, timelineOrder: 18, startYear: 2025 },
-    { project: toolnest, slug: 'toolnest', timelineOrder: 17, startYear: 2025 },
+    { project: toolnest, slug: 'toolnest', status: 'merged', mergedInto: SITE_TOOLS, timelineOrder: 17, startYear: 2025 },
     { project: ithomeHelper, slug: 'ithome-helper', release: 'live', timelineOrder: 16, startYear: 2024 },
     { project: threadsSaver, slug: 'threads-saver', status: 'active', release: 'live', timelineOrder: 15, startYear: 2025 },
     { project: postly, slug: 'postly', status: 'archived', timelineOrder: 14, startYear: 2024 },

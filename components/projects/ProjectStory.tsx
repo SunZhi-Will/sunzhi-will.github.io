@@ -8,6 +8,8 @@ import type { ProjectStory as Story, ResolvedMerge } from '@/types/project-statu
 export function MergeLink({ target, base }: { target: ResolvedMerge; base: string }) {
   const className = 'font-semibold text-yellow-400 underline decoration-yellow-400/40 underline-offset-4 hover:text-white';
   if (target.slug) return <Link href={`${base}/${target.slug}`} className={className}>{target.name}</Link>;
+  // 併到本站其他頁面：跟著目前的語言走
+  if (target.href?.startsWith('/')) return <Link href={`${base.replace(/\/projects$/, '')}${target.href}`} className={className}>{target.name}</Link>;
   if (target.href) return <a href={target.href} target="_blank" rel="noopener noreferrer" className={className}>{target.name} <span aria-hidden="true">↗</span></a>;
   return <span className="font-semibold text-white">{target.name}</span>;
 }

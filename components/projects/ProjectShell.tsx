@@ -7,6 +7,7 @@ import { Backdrop } from '@/components/home/Backdrop';
 import { LangToggle } from '@/components/LangToggle';
 import { PageNav } from '@/components/PageNav';
 import { TabBar } from '@/components/TabBar';
+import { toolsCopy } from '@/data/tools/catalog';
 import { projectCopy } from '@/data/translations/project-pages';
 import type { Lang } from '@/types';
 
@@ -83,6 +84,7 @@ export function ProjectShell({ lang, path, children }: ProjectShellProps) {
               <nav aria-label={copy.footerNav} className="flex flex-wrap gap-x-6 gap-y-2">
                 <Link href={prefix || '/'} className="link-draw hover:text-white">{copy.home}</Link>
                 <Link href={`${prefix}/projects`} className="link-draw hover:text-white">{copy.allProjects}</Link>
+                <Link href={`${prefix}/tools`} className="link-draw hover:text-white">{toolsCopy[lang].title}</Link>
                 <Link href="/blog" className="link-draw hover:text-white">{copy.blog}</Link>
               </nav>
             </div>

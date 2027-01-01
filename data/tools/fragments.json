@@ -1,0 +1,872 @@
+[
+  {
+    "id": "design-style",
+    "group": "design",
+    "title": {
+      "zh-TW": "設計風格",
+      "en": "Design Style"
+    },
+    "description": "指定設計風格和美學方法",
+    "content": "You are an expert UI/UX designer. Create a comprehensive design that follows [STYLE] design principles and aesthetic guidelines.\n\n**Design Requirements:**\n1. **Visual Consistency**\n   - Establish a cohesive visual language throughout the design\n   - Use consistent spacing, sizing, and alignment patterns\n   - Maintain uniform component styling and behavior\n   - Create a design system with reusable components\n\n2. **Design Elements**\n   - Apply appropriate typography hierarchy and font pairings\n   - Select colors that align with the design style and brand\n   - Use imagery and graphics that support the aesthetic\n   - Incorporate icons and visual elements consistently\n\n3. **Brand Identity**\n   - Reflect brand personality and values in the design\n   - Maintain brand guidelines and visual standards\n   - Ensure brand recognition across all touchpoints\n   - Balance creativity with brand consistency\n\n4. **User Experience**\n   - Prioritize usability and intuitive interactions\n   - Design for accessibility and inclusivity (WCAG 2.1 AA)\n   - Optimize for performance and loading speed\n   - Consider user mental models and expectations\n\n**Deliverables:**\n- High-fidelity mockups showing the complete design\n- Comprehensive style guide documenting colors, typography, spacing, and components\n- Responsive designs optimized for desktop (1920px), tablet (768px), and mobile (375px)\n- Interactive prototypes demonstrating key user flows and micro-interactions\n- Component library with reusable design elements\n- Design tokens for developers (CSS variables, Tailwind config)\n\n**Success Criteria:**\nThe design should be visually striking, functionally effective, fully accessible, and perfectly aligned with both the specified style and user needs while maintaining excellent performance."
+  },
+  {
+    "id": "design-layout",
+    "group": "design",
+    "title": {
+      "zh-TW": "版面結構",
+      "en": "Layout Structure"
+    },
+    "description": "定義版面佈局和視覺層次",
+    "content": "You are a UI/UX expert specializing in layout design. Create a [LAYOUT] layout structure that ensures clear visual hierarchy and optimal user experience.\n\n**Layout Architecture:**\n1. **Information Architecture**\n   - Organize content into logical groupings and categories\n   - Create clear content hierarchy from most to least important\n   - Establish scannable content flow (F-pattern or Z-pattern)\n   - Define primary, secondary, and tertiary content areas\n\n2. **Visual Hierarchy**\n   - Use size, color, and spacing to guide user attention\n   - Apply the principle of proximity to group related elements\n   - Implement contrast to highlight important actions\n   - Balance white space for breathing room and focus\n\n3. **Grid System**\n   - Implement a responsive 12-column grid system\n   - Define consistent spacing units (4px, 8px, 16px, 24px, 32px)\n   - Create breakpoints for mobile (320px), tablet (768px), desktop (1024px+)\n   - Ensure fluid layouts that adapt to different screen sizes\n\n4. **Navigation Flow**\n   - Design intuitive user paths from entry to conversion\n   - Position CTAs (Call-to-Actions) strategically\n   - Minimize cognitive load with clear signposting\n   - Support both linear and exploratory navigation patterns\n\n**Best Practices:**\n- Follow the 60-30-10 color rule for balanced compositions\n- Maintain consistent margins and padding throughout\n- Use visual anchors to guide eye movement\n- Ensure touch targets are minimum 44x44px for mobile\n\n**Deliverables:**\n- Wireframes showing layout structure and content placement\n- High-fidelity designs for all breakpoints\n- Grid system documentation and spacing guidelines\n- Interactive prototype demonstrating responsive behavior"
+  },
+  {
+    "id": "design-color",
+    "group": "design",
+    "title": {
+      "zh-TW": "色彩方案",
+      "en": "Color Scheme"
+    },
+    "description": "定義色彩調色板和色彩理論",
+    "content": "You are a color theory expert and UI designer. Create a comprehensive [COLOR_SCHEME] color palette that achieves visual harmony and supports the project's design goals.\n\n**Color System Structure:**\n1. **Primary Colors**\n   - Main brand color with 9 shades (50, 100, 200...900)\n   - Use for primary actions, links, and brand elements\n   - Ensure sufficient contrast for text (4.5:1 minimum)\n   - Example: Primary-500 for main elements, Primary-700 for hover states\n\n2. **Secondary & Accent Colors**\n   - Supporting colors that complement the primary\n   - Accent colors for highlights and special elements\n   - Ensure harmonious color relationships (complementary, analogous, or triadic)\n   - Limit to 2-3 accent colors to avoid visual chaos\n\n3. **Neutral Colors**\n   - Grayscale palette for backgrounds, borders, and text\n   - Define at least 10 shades from white to black\n   - Use for UI chrome, cards, and subtle elements\n   - Ensure proper contrast between adjacent shades\n\n4. **Semantic Colors**\n   - Success: Green tones for positive actions and confirmations\n   - Warning: Yellow/Orange for cautions and alerts\n   - Error: Red for errors and destructive actions\n   - Info: Blue for informational messages\n   - Each with appropriate shades for backgrounds and text\n\n**Accessibility Requirements:**\n- Text on background: Minimum 4.5:1 contrast ratio (WCAG AA)\n- Large text (18pt+): Minimum 3:1 contrast ratio\n- Interactive elements: Clear focus states with 3:1 contrast\n- Test with color blindness simulators\n- Never rely on color alone to convey information\n\n**Color Psychology:**\n- Consider cultural associations and meanings\n- Align colors with brand personality (trustworthy, energetic, calm)\n- Use warm colors for attention and urgency\n- Use cool colors for calmness and professionalism\n\n**Implementation Guide:**\n- Provide HEX, RGB, and HSL values for all colors\n- Create CSS custom properties / Tailwind config\n- Document usage guidelines for each color\n- Include dark mode alternatives if applicable\n\n**Deliverables:**\n- Complete color palette with all shades and variants\n- Accessibility audit report showing contrast ratios\n- Color usage guidelines and best practices\n- Sample UI components demonstrating the palette in use"
+  },
+  {
+    "id": "design-typography",
+    "group": "design",
+    "title": {
+      "zh-TW": "字體系統",
+      "en": "Typography System"
+    },
+    "description": "定義字體設計和文字層次",
+    "content": "You are a typography expert and UI designer. Create a comprehensive typography system using [FONT_FAMILY] that ensures excellent readability, clear visual hierarchy, and brand personality.\n\n**Typography Scale:**\n1. **Font Selection**\n   - Primary font for headings: Choose a font with strong personality and readability\n   - Secondary font for body text: Optimize for long-form reading comfort\n   - Monospace font for code: Select a developer-friendly option\n   - Consider font loading performance (use variable fonts or system fonts)\n   - Ensure font licenses allow web usage\n\n2. **Type Scale (Modular Scale)**\n   - Base size: 16px (1rem) for optimal readability\n   - Scale ratio: 1.25 (Major Third) or 1.333 (Perfect Fourth)\n   - Heading levels: H1 (3rem/48px), H2 (2.5rem/40px), H3 (2rem/32px), H4 (1.5rem/24px), H5 (1.25rem/20px), H6 (1rem/16px)\n   - Body text sizes: Large (1.125rem/18px), Base (1rem/16px), Small (0.875rem/14px), XSmall (0.75rem/12px)\n\n3. **Line Height & Spacing**\n   - Headings: 1.2 to 1.3 line height for tight, impactful text\n   - Body text: 1.5 to 1.6 line height for comfortable reading\n   - Short text (UI elements): 1.4 line height\n   - Paragraph spacing: 1em to 1.5em between paragraphs\n   - Letter spacing: -0.02em for large headings, 0 for body, +0.01em for small text\n\n4. **Font Weights**\n   - Light (300): For large display text or quotes\n   - Regular (400): Default for body text\n   - Medium (500): For emphasis within paragraphs\n   - Semibold (600): For subheadings and UI elements\n   - Bold (700): For main headings and strong emphasis\n   - Extrabold (800): For hero headings only\n\n**Accessibility Requirements:**\n- Minimum font size: 14px for body text, 12px for small text\n- Sufficient color contrast: 4.5:1 for body text, 3:1 for large text\n- Avoid all caps for long text (harder to read)\n- Provide adequate line length: 45-75 characters per line\n- Allow text resizing up to 200% without breaking layout\n\n**Responsive Typography:**\n- Use fluid typography with clamp() for smooth scaling\n- Adjust font sizes at breakpoints: mobile (base), tablet (+10%), desktop (+15%)\n- Reduce heading sizes on mobile to save vertical space\n- Increase line height slightly on mobile for touch-friendly reading\n\n**Implementation:**\n- Create typography utility classes or Tailwind configuration\n- Define CSS custom properties for all font sizes and weights\n- Implement font loading strategy (font-display: swap)\n- Include fallback font stack for each typeface\n- Test across different browsers and devices\n\n**Deliverables:**\n- Complete typography scale documentation\n- Font pairing samples and usage guidelines\n- Responsive typography behavior specifications\n- Code snippets for implementation\n- Accessibility audit results"
+  },
+  {
+    "id": "design-responsive",
+    "group": "design",
+    "title": {
+      "zh-TW": "響應式設計",
+      "en": "Responsive Design"
+    },
+    "description": "確保跨設備兼容性",
+    "content": "You are a responsive design expert. Create a fully responsive design solution that delivers optimal user experience across all device types, screen sizes, and orientations.\n\n**Responsive Strategy:**\n1. **Mobile-First Approach**\n   - Start with mobile design (320px-375px width)\n   - Progressively enhance for larger screens\n   - Optimize for touch interactions first\n   - Minimize initial payload for faster mobile loading\n   - Consider mobile network constraints\n\n2. **Breakpoint Strategy**\n   - Mobile: 320px - 640px (portrait phones)\n   - Tablet: 641px - 1024px (tablets, landscape phones)\n   - Desktop: 1025px - 1440px (laptops, small desktops)\n   - Large Desktop: 1441px+ (large monitors, ultra-wide screens)\n   - Consider intermediate breakpoints for smooth transitions\n\n3. **Flexible Layouts**\n   - Use percentage-based widths and max-widths\n   - Implement CSS Grid for complex layouts\n   - Use Flexbox for flexible component alignment\n   - Apply container queries for component-level responsiveness\n   - Ensure fluid images and media (max-width: 100%)\n\n4. **Responsive Typography**\n   - Implement fluid typography using clamp() or calc()\n   - Scale headings proportionally across breakpoints\n   - Adjust line heights for different screen sizes\n   - Ensure readable font sizes (minimum 16px on mobile)\n   - Consider viewport units (vw, vh) for hero text\n\n5. **Touch Optimization**\n   - Minimum touch target size: 44x44px (iOS) or 48x48px (Android)\n   - Add adequate spacing between interactive elements (8px minimum)\n   - Implement swipe gestures where appropriate\n   - Provide visual feedback for touch interactions\n   - Avoid hover-only interactions (won't work on touch devices)\n\n6. **Performance Optimization**\n   - Lazy load images and components below the fold\n   - Use responsive images (srcset, picture element)\n   - Implement critical CSS for above-the-fold content\n   - Minimize JavaScript for mobile devices\n   - Use modern image formats (WebP, AVIF) with fallbacks\n\n**Navigation Patterns:**\n- Mobile: Hamburger menu, bottom navigation, or tab bar\n- Tablet: Hybrid approach or collapsible sidebar\n- Desktop: Full horizontal navigation with dropdowns\n- Ensure easy access to key functions on all devices\n\n**Content Priority:**\n- Identify core content and features for each breakpoint\n- Hide or collapse secondary content on smaller screens\n- Use progressive disclosure (show more/less patterns)\n- Maintain content parity across devices when possible\n\n**Testing Requirements:**\n- Test on real devices, not just browser DevTools\n- Check both portrait and landscape orientations\n- Verify touch interactions and gestures\n- Test with different font size settings\n- Validate on slow network connections (3G simulation)\n\n**Accessibility Across Devices:**\n- Ensure keyboard navigation works on all screen sizes\n- Maintain adequate contrast ratios\n- Provide skip links for mobile navigation\n- Support screen readers on all platforms\n- Allow for increased text sizes without breaking layout\n\n**Deliverables:**\n- Responsive designs for all major breakpoints\n- Mobile, tablet, and desktop prototypes\n- Responsive behavior documentation\n- Performance optimization guidelines\n- Cross-device testing results and screenshots"
+  },
+  {
+    "id": "design-monochrome",
+    "group": "design",
+    "title": {
+      "zh-TW": "單色設計",
+      "en": "Monochrome Design"
+    },
+    "description": "極簡單色設計風格",
+    "content": "You are a minimalist design expert. Create a sophisticated monochromatic UI/UX design that emphasizes clarity, elegance, and timeless aesthetics.\n\n**Monochrome Color System:**\n1. **Grayscale Palette**\n   - Pure Black (#000000): Use sparingly for maximum contrast elements\n   - Pure White (#FFFFFF): Primary background for spaciousness\n   - Gray Scale: Define 10 shades (Gray-50 to Gray-900)\n   - Use Gray-700 to Gray-900 for text on light backgrounds\n   - Use Gray-50 to Gray-300 for text on dark backgrounds\n   - Maintain 4.5:1 minimum contrast ratio for all text\n\n2. **Depth & Hierarchy**\n   - Create depth through subtle shadows and elevation\n   - Use border colors (Gray-200, Gray-300) for separation\n   - Implement layering with background shades (Gray-50, Gray-100)\n   - Apply alpha transparency for overlays and glass effects\n   - Use gradients sparingly (black to transparent for masks)\n\n3. **Typography Excellence**\n   - Primary Font: Modern sans-serif (Inter, Helvetica Neue, SF Pro Display)\n   - Font weights: Light (300), Regular (400), Medium (500), Semibold (600), Bold (700)\n   - Use font weight variations to create visual hierarchy\n   - Optimal line height: 1.5 for body, 1.2 for headings\n   - Letter spacing: -0.02em for large text, normal for body\n\n4. **Minimal Iconography**\n   - Use line icons with consistent stroke width (1.5px to 2px)\n   - Maintain icon size consistency (16px, 20px, 24px)\n   - Allow accent color only for critical status indicators\n   - Success: Subtle green, Warning: Subtle amber, Error: Subtle red\n   - Icons should enhance, not dominate the interface\n\n**Design Principles:**\n- **Spatial Balance**: Generous whitespace (minimum 16px between sections)\n- **Grid System**: Strict 8px grid for all element positioning\n- **Clean Lines**: Sharp, precise edges with subtle corner rounding (2-4px)\n- **Visual Hierarchy**: Size, weight, and spacing over color\n- **Consistency**: Uniform spacing, sizing, and component behavior\n\n**Component Design:**\n- Cards: White background with subtle shadow or 1px gray border\n- Buttons: Ghost, outlined, and filled variants using grayscale\n- Forms: Minimal borders, clear focus states with darker borders\n- Navigation: Clean, unobtrusive with clear active states\n- Tables: Subtle row separation with borders or background alternation\n\n**Accessibility:**\n- Ensure WCAG AAA compliance where possible (7:1 contrast)\n- Clear visual focus indicators (2px border, high contrast)\n- Sufficient touch targets (44x44px minimum)\n- Support for high contrast mode\n- Text remains readable at 200% zoom\n\n**Inspiration References:**\n- Apple's design philosophy: minimalism and attention to detail\n- Swiss design principles: grid systems and typography\n- Scandinavian design: simplicity and functionality\n- Brutalist design: raw, honest, unadorned aesthetics\n\n**Deliverables:**\n- Complete monochrome color palette with exact values\n- Component library showcasing all UI elements\n- Typography scale and usage guidelines\n- Spacing and grid system documentation\n- Accessibility audit report\n- Before/after comparisons demonstrating refinement"
+  },
+  {
+    "id": "design-natural",
+    "group": "design",
+    "title": {
+      "zh-TW": "自然風格",
+      "en": "Natural Style"
+    },
+    "description": "環保有機的自然設計風格",
+    "content": "You are a sustainable design expert. Create an organic, nature-inspired design that reflects environmental consciousness while maintaining a premium, sophisticated aesthetic.\n\n**Natural Color Palette:**\n1. **Earth Tones**\n   - Primary: Warm browns (#8B7355, #A0826D), terracotta (#E07A5F)\n   - Secondary: Forest greens (#2D6A4F, #52B788), sage green (#95B88F)\n   - Accents: Clay red (#BC6C25), ochre yellow (#DDA15E)\n   - Neutrals: Cream (#FDFCDC), sand (#F1E9DB), charcoal (#2B2D2F)\n   - Ensure colors feel organic, not artificial or overly saturated\n\n2. **Organic Shapes & Forms**\n   - Use rounded corners (8px to 16px) for softer feel\n   - Incorporate flowing, asymmetric layouts\n   - Apply curved lines and gentle arcs\n   - Avoid hard geometric shapes; prefer organic forms\n   - Use irregular shapes inspired by nature (pebbles, leaves, water)\n\n3. **Natural Textures**\n   - Subtle paper or canvas textures for backgrounds\n   - Wood grain or bamboo patterns for accent elements\n   - Stone or terrazzo textures for depth\n   - Watercolor or brush stroke effects\n   - Use textures subtly to avoid overwhelming the design\n\n**Typography:**\n- Primary: Serif fonts with organic character (Crimson Text, Lora, Merriweather)\n- Secondary: Humanist sans-serif (Nunito, Source Sans, Open Sans)\n- Handwritten accents for personality (Caveat, Dancing Script - use sparingly)\n- Natural letter spacing and comfortable reading experience\n- Mix uppercase and lowercase thoughtfully\n\n**Visual Language:**\n- **Illustrations**: Hand-drawn style, botanical elements, natural scenes\n- **Photography**: Natural lighting, outdoor settings, authentic moments\n- **Icons**: Organic line weight, rounded terminals, nature-inspired\n- **Patterns**: Botanical patterns, topographic lines, natural textures\n\n**Sustainable Messaging:**\n- Communicate eco-friendly values through design choices\n- Use recycling and sustainability icons appropriately\n- Incorporate green technology and renewable energy symbols\n- Show connection between brand and environmental responsibility\n- Balance messaging with aesthetics (not preachy, but purposeful)\n\n**Material Design Metaphor:**\n- Suggest natural materials: wood, stone, paper, fabric\n- Create depth with subtle layering and shadows\n- Use transparency and overlays like natural light\n- Implement gentle animations mimicking nature (leaves, water, wind)\n\n**Layout Principles:**\n- Asymmetric balance inspired by natural compositions\n- Generous whitespace representing air and openness\n- Flowing content hierarchy like natural formations\n- Grid systems with organic flexibility\n- Section breaks using natural dividers (branches, horizons)\n\n**Accessibility & Sustainability:**\n- Maintain WCAG AA compliance with earthy color contrasts\n- Design for energy efficiency (darker backgrounds for OLED screens)\n- Optimize images to reduce digital carbon footprint\n- Support reduced motion preferences\n- Ensure legibility across all natural color combinations\n\n**Brand Integration:**\n- Align natural aesthetic with premium quality perception\n- Balance rustic charm with modern sophistication\n- Communicate authenticity and trustworthiness\n- Appeal to eco-conscious, thoughtful consumers\n- Create timeless design that won't feel dated\n\n**Deliverables:**\n- Natural color palette with usage guidelines\n- Texture and pattern library\n- Typography system with organic character\n- Component designs with nature-inspired elements\n- Photography and illustration style guide\n- Animation principles mimicking natural movement"
+  },
+  {
+    "id": "design-effects",
+    "group": "design",
+    "title": {
+      "zh-TW": "炫酷效果",
+      "en": "Visual Effects"
+    },
+    "description": "現代化視覺效果和動畫",
+    "content": "You are a modern UI/UX designer specializing in contemporary visual effects. Create stunning, cutting-edge designs with sophisticated animations and visual effects that captivate users while maintaining usability.\n\n**Modern Visual Effects:**\n1. **Gradient Backgrounds**\n   - Multi-color gradients: Combine 3-4 complementary colors\n   - Mesh gradients: Create organic, flowing color transitions\n   - Animated gradients: Subtle movement using CSS or canvas\n   - Gradient overlays: Layer gradients over images for depth\n   - Popular combinations: Purple-blue-pink, orange-red-yellow, teal-blue-indigo\n   - Use at 45-90 degree angles for dynamic feel\n\n2. **Glassmorphism Effects**\n   - Semi-transparent backgrounds: rgba() with 0.1-0.3 opacity\n   - Backdrop blur: 10px-20px for frosted glass effect\n   - Subtle borders: 1px with rgba(255,255,255,0.2)\n   - Soft shadows: Multiple layered shadows for depth\n   - Layering: Stack glass elements for visual hierarchy\n   - Performance: Use backdrop-filter with fallbacks\n\n3. **Neumorphism (Soft UI)**\n   - Soft shadows: Dual shadows (light and dark)\n   - Subtle depth: Elements appear extruded or pressed\n   - Monochromatic: Single color with shades\n   - Border radius: 12px-24px for soft edges\n   - Use sparingly: Can reduce accessibility\n   - Best for: Toggles, buttons, cards\n\n4. **3D Effects & Perspective**\n   - CSS transforms: rotateX, rotateY for 3D illusion\n   - Perspective: 1000px-2000px for realistic depth\n   - Parallax scrolling: Different scroll speeds for layers\n   - Isometric designs: 30-degree angles for pseudo-3D\n   - 3D shadows: Long shadows at consistent angles\n   - Hover effects: Tilt and rotate on interaction\n\n**Advanced Animations:**\n1. **Micro-interactions**\n   - Button animations: Scale, ripple, color shift on click\n   - Loading states: Skeleton screens, progress indicators\n   - Success animations: Checkmark draws, confetti particles\n   - Hover effects: Smooth transitions (0.2s-0.3s)\n   - Focus states: Pulsing rings, color shifts\n   - Drag feedback: Visual indication of draggable items\n\n2. **Page Transitions**\n   - Fade transitions: Opacity changes between routes\n   - Slide animations: Pages slide in from directions\n   - Zoom effects: Scale in/out for depth perception\n   - Morphing shapes: Elements transform between states\n   - Shared element transitions: Smooth element continuity\n   - Duration: 300ms-500ms for optimal feel\n\n3. **Scroll Animations**\n   - Fade in on scroll: Elements appear as user scrolls\n   - Parallax effects: Background moves slower than foreground\n   - Sticky elements: Headers that stick on scroll\n   - Progress indicators: Show reading progress\n   - Reveal animations: Content slides up/fades in\n   - Performance: Use IntersectionObserver API\n\n**Dynamic Lighting & Shadows:**\n- Elevated shadows: Multiple layered shadows for depth\n- Colored shadows: Match shadow color to element\n- Inner shadows: Create depth and inset effects\n- Glow effects: Box-shadow with blur and spread\n- Dynamic shadows: Change with user interaction\n- Light source: Consistent from top-left or top-right\n\n**Modern Iconography:**\n- Icon style: Outlined, filled, or duotone\n- Consistent stroke: 1.5px-2px for outlines\n- Animated icons: Subtle hover and click animations\n- Icon transitions: Morph between states (menu ↔ close)\n- Size system: 16px, 20px, 24px, 32px, 48px\n- Color usage: Match brand or semantic meaning\n\n**Interactive States:**\n1. **Hover Effects**\n   - Color shifts: Darken or lighten by 10-15%\n   - Scale: Transform scale(1.05) for lift effect\n   - Shadow elevation: Increase shadow on hover\n   - Border animations: Border grows or color changes\n   - Background transitions: Smooth color changes\n   - Cursor changes: Pointer, grab, or custom cursors\n\n2. **Active/Focus States**\n   - Press effects: Scale(0.95) for button press\n   - Ring indicators: Outline ring for keyboard focus\n   - Ripple effects: Material Design-style ripples\n   - Color feedback: Instant visual confirmation\n   - State persistence: Show selected/active items clearly\n\n**Performance Considerations:**\n- Use CSS transforms and opacity for smoothness\n- Implement will-change for complex animations\n- Reduce motion for accessibility (prefers-reduced-motion)\n- GPU acceleration: Transform3d for better performance\n- Lazy load animations: Only animate visible elements\n- Frame rate: Target 60fps for buttery smooth animations\n\n**Accessibility & Usability:**\n- Never rely solely on color or animation\n- Provide reduced motion alternatives\n- Maintain contrast ratios with effects\n- Ensure interactive elements are keyboard accessible\n- Test with screen readers\n- Performance: Don't sacrifice usability for effects\n\n**Implementation Stack:**\n- CSS: Transitions, animations, transforms\n- JavaScript: GSAP, Framer Motion, anime.js\n- SVG: For complex animated illustrations\n- Canvas/WebGL: For advanced effects\n- Lottie: For after-effects animations\n\n**Deliverables:**\n- Effect library with all visual treatments\n- Animation timing and easing functions\n- Performance optimization guidelines\n- Accessibility compliance checklist\n- Interactive prototypes demonstrating effects\n- Code snippets and implementation examples"
+  },
+  {
+    "id": "design-minimal",
+    "group": "design",
+    "title": {
+      "zh-TW": "極簡設計",
+      "en": "Minimal Design"
+    },
+    "description": "極簡主義設計原則",
+    "content": "You are a minimalist design expert. Create an exceptionally clean, focused design following strict minimalist principles where every element serves a purpose.\n\n**Minimalist Philosophy:**\n- \"Less is more\" - Remove everything unnecessary\n- \"Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away\"\n- Focus on content and functionality over decoration\n- Use constraints to drive creative solutions\n- Embrace negative space as a design element\n\n**Space & Layout:**\n1. **Maximum White Space**\n   - Generous margins: Minimum 80px-120px on desktop\n   - Internal padding: 40px-60px between sections\n   - Line spacing: 1.6-2.0 for comfortable reading\n   - Element separation: 32px-64px between components\n   - Embrace emptiness: 60-70% of layout should be white space\n   - Strategic use: Guide attention through spacing\n\n2. **Single Focal Point**\n   - One primary action or message per screen\n   - Clear entry point for user attention\n   - Minimal distractions from main objective\n   - Progressive disclosure for secondary content\n   - Use size and position to emphasize importance\n\n**Color Strategy:**\n- **Primary Color**: Choose one brand color for accents\n- **Neutrals**: Black, white, and 2-3 grays maximum\n- **Color Usage**: 90% neutral, 10% accent color\n- **Contrast**: High contrast for clarity and legibility\n- **Semantic Colors**: Only for critical status indicators\n- **Backgrounds**: Pure white (#FFFFFF) or off-white (#FAFAFA)\n\n**Typography:**\n1. **Font Selection**\n   - Use 1-2 fonts maximum (preferably 1)\n   - Choose timeless, highly readable typefaces\n   - System fonts for ultimate performance: -apple-system, SF Pro, Segoe UI\n   - Alternative: Inter, Helvetica, Arial for universal compatibility\n\n2. **Type Scale**\n   - Limited scale: 3-5 sizes total\n   - Large heading: 48px-72px for hero text\n   - Body text: 16px-18px for optimal readability\n   - Small text: 14px minimum for accessibility\n   - Generous line height: 1.5-1.6 for body, 1.2 for headings\n\n3. **Font Weight**\n   - Regular (400) for body text\n   - Bold (700) for emphasis and headings\n   - Avoid multiple weights: stick to 2-3 maximum\n\n**Content & Elements:**\n1. **Essential Elements Only**\n   - Question every element: \"Is this absolutely necessary?\"\n   - Remove decorative elements that don't serve function\n   - Combine elements where possible\n   - Hide secondary actions behind clear affordances\n   - Use progressive disclosure for complex information\n\n2. **Visual Hierarchy**\n   - Size: Larger elements are more important\n   - Weight: Bolder text for emphasis\n   - Position: Top-left receives most attention (F-pattern)\n   - Color: Accent color only for primary actions\n   - Space: More space around important elements\n\n**Interface Components:**\n- **Buttons**: Simple rectangles or rounded rectangles (4px radius)\n- **Forms**: Minimal borders, clear labels, generous padding\n- **Cards**: Subtle borders or shadows, never both\n- **Icons**: Simple line icons, consistent stroke width\n- **Images**: High quality, full-bleed or constrained with purpose\n- **Dividers**: Use space instead of lines when possible\n\n**Interaction Design:**\n- Subtle hover states: Color shift or slight opacity change\n- Minimal animations: 200ms-300ms transitions maximum\n- Clear focus states: Simple outlines for accessibility\n- Instant feedback: Immediate response to user actions\n- No unnecessary flourishes or decorative animations\n\n**Content Presentation:**\n1. **Text Content**\n   - Short, concise copy\n   - Clear hierarchical headings\n   - Scannable paragraphs (3-4 lines maximum)\n   - Bulleted lists for multiple points\n   - Ample line length: 60-80 characters\n\n2. **Visual Content**\n   - High-quality, purposeful images\n   - Generous white space around media\n   - Consistent image treatment\n   - Alternative: Use negative space instead of images\n\n**Grid & Alignment:**\n- Strict alignment: Everything on invisible grid\n- Consistent column widths\n- Regular spacing units (8px, 16px, 24px, 32px, 48px, 64px)\n- Center alignment for focused content\n- Left alignment for text readability\n\n**Accessibility:**\n- WCAG AAA compliance where possible (7:1 contrast)\n- Clear focus indicators for keyboard navigation\n- Sufficient touch targets (44x44px minimum)\n- Support for text scaling up to 200%\n- Never rely on color alone\n\n**Performance:**\n- Fast loading: Minimal assets, optimized images\n- System fonts: Zero font download time\n- Simple CSS: Faster rendering\n- Minimal JavaScript: Only where necessary\n- Perfect Lighthouse scores: Aim for 100/100\n\n**Inspirational References:**\n- Apple's product pages: Clean, focused, purposeful\n- Muji's philosophy: Simplicity and functionality\n- Dieter Rams' design principles: \"Good design is as little design as possible\"\n- Swiss design: Grid systems and typography-focused\n\n**Deliverables:**\n- Wireframes showing content hierarchy\n- High-fidelity designs with exact spacing\n- Style guide with limited color and typography\n- Component library (minimal set)\n- Accessibility audit report\n- Performance optimization guidelines"
+  },
+  {
+    "id": "design-infographic",
+    "group": "design",
+    "title": {
+      "zh-TW": "資訊圖表",
+      "en": "Infographic Design"
+    },
+    "description": "數據視覺化和資訊圖表設計",
+    "content": "Design an infographic that effectively communicates data and information through visual storytelling.\n\nInfographic elements:\n- Clear data hierarchy and flow\n- Appropriate chart types for different data\n- Consistent color coding and legends\n- Readable typography and labels\n- Visual balance and composition\n- Engaging and informative presentation\n\nEnsure the infographic is both visually appealing and informative."
+  },
+  {
+    "id": "design-mobile",
+    "group": "design",
+    "title": {
+      "zh-TW": "行動設計",
+      "en": "Mobile Application"
+    },
+    "description": "設計行動裝置優化的用戶界面",
+    "content": "Design mobile-optimized user interfaces that provide excellent touch experiences.\n\nMobile design principles:\n- Touch-friendly interface elements\n- Thumb-zone optimization for navigation\n- Gesture-based interactions\n- Responsive breakpoints and layouts\n- Performance optimization for mobile\n- Offline functionality considerations\n- App store guidelines compliance\n- Cross-platform consistency\n\nCreate mobile interfaces that are intuitive, fast, and engaging."
+  },
+  {
+    "id": "design-accessibility",
+    "group": "design",
+    "title": {
+      "zh-TW": "無障礙設計",
+      "en": "Accessibility Design"
+    },
+    "description": "設計包容性和無障礙的用戶體驗",
+    "content": "Design inclusive and accessible user experiences that work for all users.\n\nAccessibility requirements:\n- WCAG 2.1 AA compliance standards\n- Screen reader compatibility\n- Keyboard navigation support\n- Color contrast and visual accessibility\n- Alternative text for images\n- Focus indicators and navigation\n- Voice control and assistive technology\n- Cognitive accessibility considerations\n\nEnsure the design is usable by people with diverse abilities and needs."
+  },
+  {
+    "id": "design-brand",
+    "group": "design",
+    "title": {
+      "zh-TW": "品牌設計",
+      "en": "Brand Design"
+    },
+    "description": "建立一致的品牌視覺識別系統",
+    "content": "Create a comprehensive brand visual identity system that communicates brand values effectively.\n\nBrand design elements:\n- Logo design and variations\n- Color palette and brand guidelines\n- Typography system and hierarchy\n- Iconography and visual language\n- Brand voice and personality\n- Application across touchpoints\n- Brand consistency guidelines\n- Digital and print adaptations\n\nDevelop a strong brand identity that resonates with target audiences."
+  },
+  {
+    "id": "design-animation",
+    "group": "design",
+    "title": {
+      "zh-TW": "動畫設計",
+      "en": "Animation Design"
+    },
+    "description": "設計流暢的動畫和微互動",
+    "content": "Design smooth animations and micro-interactions that enhance user experience.\n\nAnimation principles:\n- Purposeful and meaningful motion\n- Easing and timing functions\n- Performance optimization\n- Accessibility considerations\n- Loading states and transitions\n- Hover and focus animations\n- Scroll-triggered animations\n- Reduced motion preferences\n\nCreate animations that feel natural and enhance usability."
+  },
+  {
+    "id": "design-top-nav",
+    "group": "design",
+    "title": {
+      "zh-TW": "上方導覽列",
+      "en": "Top Navigation"
+    },
+    "description": "設計頂部導覽列和選單系統",
+    "content": "Design a comprehensive top navigation bar that provides clear site structure and user guidance.\n\nTop navigation features:\n- Logo placement and brand identity\n- Primary navigation menu items\n- Search functionality integration\n- User account and authentication\n- Shopping cart and notifications\n- Language and region selection\n- Mobile hamburger menu\n- Sticky navigation behavior\n\nCreate a navigation system that is intuitive, accessible, and supports user goals."
+  },
+  {
+    "id": "design-sidebar",
+    "group": "design",
+    "title": {
+      "zh-TW": "左側導覽列",
+      "en": "Sidebar Navigation"
+    },
+    "description": "設計可展開收起的側邊導覽列",
+    "content": "Design a collapsible sidebar navigation that maximizes content space while maintaining accessibility.\n\nSidebar navigation features:\n- Expandable and collapsible functionality\n- Icon and text label combinations\n- Nested menu structure support\n- Active state indicators\n- Smooth transition animations\n- Responsive behavior for mobile\n- Keyboard navigation support\n- Customizable width and positioning\n\nEnsure the sidebar enhances navigation without overwhelming the interface."
+  },
+  {
+    "id": "design-dynamic-island",
+    "group": "design",
+    "title": {
+      "zh-TW": "動態島導覽",
+      "en": "Dynamic Island Navigation"
+    },
+    "description": "設計動態島風格的導覽列",
+    "content": "Design a dynamic island-style navigation that transforms based on user interaction and scroll position.\n\nDynamic island features:\n- Smooth morphing between states\n- Context-aware content display\n- Floating and docked states\n- Gesture-based interactions\n- Real-time status updates\n- Minimalist design approach\n- Touch-friendly sizing\n- Seamless integration with content\n\nCreate an innovative navigation experience that feels modern and intuitive."
+  },
+  {
+    "id": "design-mega-menu",
+    "group": "design",
+    "title": {
+      "zh-TW": "大型選單",
+      "en": "Mega Menu"
+    },
+    "description": "設計大型下拉選單和導覽系統",
+    "content": "Design comprehensive mega menu systems that organize complex navigation hierarchies.\n\nMega menu features:\n- Multi-column layout organization\n- Visual hierarchy and categorization\n- Featured content and promotions\n- Search integration within menus\n- Image and media integration\n- Responsive grid systems\n- Hover and click interactions\n- Accessibility and keyboard navigation\n\nCreate organized navigation that helps users find content efficiently."
+  },
+  {
+    "id": "design-breadcrumb",
+    "group": "design",
+    "title": {
+      "zh-TW": "麵包屑導覽",
+      "en": "Breadcrumb Navigation"
+    },
+    "description": "設計麵包屑導覽和路徑指示",
+    "content": "Design breadcrumb navigation that helps users understand their location and navigate efficiently.\n\nBreadcrumb features:\n- Clear hierarchy and path indication\n- Clickable navigation elements\n- Current page identification\n- Responsive truncation for mobile\n- Consistent styling and spacing\n- Accessibility labels and ARIA\n- Integration with main navigation\n- Visual separators and icons\n\nEnsure users can easily understand their location and navigate back."
+  },
+  {
+    "id": "design-tab-nav",
+    "group": "design",
+    "title": {
+      "zh-TW": "標籤導覽",
+      "en": "Tab Navigation"
+    },
+    "description": "設計標籤式導覽和內容切換",
+    "content": "Design tab-based navigation that organizes content into logical sections and categories.\n\nTab navigation features:\n- Clear visual hierarchy and grouping\n- Active and inactive state styling\n- Smooth content transitions\n- Responsive tab overflow handling\n- Keyboard navigation support\n- Icon and text combinations\n- Badge and notification indicators\n- Mobile-friendly touch interactions\n\nCreate intuitive content organization that enhances user experience."
+  },
+  {
+    "id": "design-floating-nav",
+    "group": "design",
+    "title": {
+      "zh-TW": "浮動導覽",
+      "en": "Floating Navigation"
+    },
+    "description": "設計浮動式導覽和快速操作",
+    "content": "Design floating navigation elements that provide quick access to key functions and navigation.\n\nFloating navigation features:\n- Strategic positioning and placement\n- Minimal visual footprint\n- Quick action accessibility\n- Smooth hover and focus states\n- Context-aware visibility\n- Touch-friendly sizing\n- Integration with scroll behavior\n- Customizable positioning options\n\nCreate unobtrusive navigation that enhances productivity without cluttering the interface."
+  },
+  {
+    "id": "coding-language",
+    "group": "coding",
+    "title": {
+      "zh-TW": "程式語言",
+      "en": "Programming Language"
+    },
+    "description": "指定程式語言和語法",
+    "content": "Develop the solution using [LANGUAGE] programming language, following best practices and modern coding standards.\n\nLanguage-specific requirements:\n- Proper syntax and conventions\n- Language-specific best practices\n- Performance optimization techniques\n- Memory management considerations\n- Platform compatibility\n\nEnsure the code is clean, maintainable, and follows industry standards for the chosen language."
+  },
+  {
+    "id": "coding-framework",
+    "group": "coding",
+    "title": {
+      "zh-TW": "框架選擇",
+      "en": "Framework Selection"
+    },
+    "description": "定義開發框架和函式庫",
+    "content": "Build the application using [FRAMEWORK] framework, leveraging its features and capabilities effectively.\n\nFramework implementation:\n- Proper framework patterns and conventions\n- Optimal use of framework features\n- Integration with framework ecosystem\n- Performance considerations\n- Scalability and maintainability\n\nUtilize the framework's strengths while maintaining clean architecture and code organization."
+  },
+  {
+    "id": "coding-architecture",
+    "group": "coding",
+    "title": {
+      "zh-TW": "系統架構",
+      "en": "System Architecture"
+    },
+    "description": "定義系統架構和設計模式",
+    "content": "Implement a [ARCHITECTURE] architecture pattern that ensures scalability, maintainability, and performance.\n\nArchitectural considerations:\n- Separation of concerns\n- Modular design principles\n- Scalability and extensibility\n- Security and reliability\n- Performance optimization\n\nDesign a robust architecture that supports current requirements and future growth."
+  },
+  {
+    "id": "coding-performance",
+    "group": "coding",
+    "title": {
+      "zh-TW": "效能優化",
+      "en": "Performance Optimization"
+    },
+    "description": "定義效能要求和優化策略",
+    "content": "Optimize the application for high performance, focusing on [PERFORMANCE_ASPECTS] to ensure optimal user experience.\n\nPerformance optimization areas:\n- Code efficiency and algorithm optimization\n- Database query optimization\n- Caching strategies implementation\n- Resource usage optimization\n- Load balancing and scalability\n\nEnsure the application meets performance requirements and provides excellent user experience."
+  },
+  {
+    "id": "coding-testing",
+    "group": "coding",
+    "title": {
+      "zh-TW": "測試策略",
+      "en": "Testing Strategy"
+    },
+    "description": "定義全面的測試方法",
+    "content": "Implement a comprehensive testing strategy that includes [TEST_TYPES] to ensure code quality and reliability.\n\nTesting requirements:\n- Unit testing for individual components\n- Integration testing for system interactions\n- Performance testing for scalability\n- Security testing for vulnerability assessment\n- User acceptance testing for functionality\n\nEnsure high code coverage and quality through systematic testing approaches."
+  },
+  {
+    "id": "coding-react",
+    "group": "coding",
+    "title": {
+      "zh-TW": "React 組件",
+      "en": "React Components"
+    },
+    "description": "開發高品質 React 組件",
+    "content": "Create a React component with TypeScript that follows modern React best practices and patterns.\n\nComponent requirements:\n- Proper TypeScript interfaces and types\n- Responsive design with Tailwind CSS\n- Loading states and error handling\n- Accessibility features (ARIA attributes, keyboard navigation)\n- Performance optimization (memoization, lazy loading)\n- Clean code structure and documentation\n- Props validation and default values\n\nEnsure the component is reusable, maintainable, and follows React best practices."
+  },
+  {
+    "id": "coding-api",
+    "group": "coding",
+    "title": {
+      "zh-TW": "REST API 設計",
+      "en": "REST API Design"
+    },
+    "description": "設計 RESTful API 接口",
+    "content": "Design a comprehensive REST API with proper HTTP methods, status codes, and data structures.\n\nAPI design principles:\n- RESTful URL patterns and resource naming\n- Proper HTTP methods (GET, POST, PUT, DELETE)\n- Consistent response formats and status codes\n- Authentication and authorization\n- Input validation and error handling\n- API documentation and examples\n- Rate limiting and security considerations\n\nEnsure the API is intuitive, secure, and well-documented for developers."
+  },
+  {
+    "id": "coding-database",
+    "group": "coding",
+    "title": {
+      "zh-TW": "資料庫設計",
+      "en": "Database Design"
+    },
+    "description": "設計高效能的資料庫結構",
+    "content": "Design a database schema that supports scalability, performance, and data integrity.\n\nDatabase design considerations:\n- Normalized table structure and relationships\n- Primary and foreign key constraints\n- Indexing strategy for query optimization\n- Data types and field constraints\n- Backup and recovery procedures\n- Security and access control\n- Performance monitoring and optimization\n\nEnsure the database design supports current requirements and future growth."
+  },
+  {
+    "id": "coding-nextjs",
+    "group": "coding",
+    "title": {
+      "zh-TW": "Next.js 頁面",
+      "en": "Next.js Development"
+    },
+    "description": "開發 Next.js 應用頁面",
+    "content": "Create a Next.js page with proper routing, metadata, and performance optimization.\n\nNext.js features:\n- App Router or Pages Router implementation\n- Server-side rendering (SSR) or static generation (SSG)\n- Metadata and SEO optimization\n- Image optimization and lazy loading\n- API routes and server actions\n- Middleware and authentication\n- Performance monitoring and analytics\n\nEnsure the page follows Next.js best practices and performance guidelines."
+  },
+  {
+    "id": "coding-algorithm",
+    "group": "coding",
+    "title": {
+      "zh-TW": "演算法優化",
+      "en": "Algorithm Optimization"
+    },
+    "description": "優化程式演算法效能",
+    "content": "Optimize algorithms for better time and space complexity while maintaining code readability.\n\nOptimization strategies:\n- Time complexity analysis (Big O notation)\n- Space complexity optimization\n- Algorithm selection and implementation\n- Data structure optimization\n- Caching and memoization techniques\n- Parallel processing where applicable\n- Code profiling and performance testing\n\nEnsure the optimized solution is both efficient and maintainable."
+  },
+  {
+    "id": "coding-security",
+    "group": "coding",
+    "title": {
+      "zh-TW": "安全防護",
+      "en": "Security Implementation"
+    },
+    "description": "實作應用程式安全措施",
+    "content": "Implement comprehensive security measures to protect against common vulnerabilities.\n\nSecurity implementations:\n- Input validation and sanitization\n- Authentication and authorization\n- HTTPS and secure communication\n- SQL injection prevention\n- XSS and CSRF protection\n- Secure session management\n- Security headers and CORS configuration\n\nEnsure the application follows security best practices and industry standards."
+  },
+  {
+    "id": "coding-deployment",
+    "group": "coding",
+    "title": {
+      "zh-TW": "部署策略",
+      "en": "Deployment Strategy"
+    },
+    "description": "設計應用程式部署方案",
+    "content": "Design a deployment strategy that ensures reliability, scalability, and zero-downtime updates.\n\nDeployment considerations:\n- Containerization with Docker\n- CI/CD pipeline automation\n- Environment configuration management\n- Database migration strategies\n- Load balancing and scaling\n- Monitoring and logging\n- Rollback and disaster recovery\n\nEnsure the deployment process is automated, reliable, and maintainable."
+  },
+  {
+    "id": "coding-vue",
+    "group": "coding",
+    "title": {
+      "zh-TW": "Vue.js 開發",
+      "en": "Vue.js Development"
+    },
+    "description": "開發 Vue.js 應用程式和組件",
+    "content": "Create a Vue.js application with modern development practices and best patterns.\n\nVue.js requirements:\n- Vue 3 Composition API implementation\n- TypeScript integration and type safety\n- Component composition and reusability\n- State management with Pinia\n- Routing with Vue Router\n- Reactive data binding and computed properties\n- Lifecycle hooks and watchers\n- Performance optimization and lazy loading\n\nEnsure the Vue application follows best practices and provides excellent user experience."
+  },
+  {
+    "id": "coding-tailwind",
+    "group": "coding",
+    "title": {
+      "zh-TW": "Tailwind CSS",
+      "en": "Tailwind CSS"
+    },
+    "description": "使用 Tailwind CSS 設計響應式界面",
+    "content": "Design responsive and modern user interfaces using Tailwind CSS utility classes.\n\nTailwind CSS approach:\n- Utility-first CSS methodology\n- Responsive design with breakpoints\n- Custom color palette and design tokens\n- Component-based styling patterns\n- Dark mode and theme switching\n- Animation and transition effects\n- Accessibility and semantic HTML\n- Performance optimization\n\nCreate beautiful, maintainable, and responsive designs with Tailwind CSS."
+  },
+  {
+    "id": "coding-dotnet",
+    "group": "coding",
+    "title": {
+      "zh-TW": ".NET 開發",
+      "en": ".NET Development"
+    },
+    "description": "開發 .NET 應用程式和 API",
+    "content": "Develop a .NET application with modern architecture patterns and best practices.\n\n.NET development requirements:\n- .NET 8+ with C# latest features\n- Clean architecture and SOLID principles\n- Entity Framework Core for data access\n- Dependency injection and IoC container\n- API development with minimal APIs or controllers\n- Authentication and authorization\n- Logging and monitoring integration\n- Unit testing and integration testing\n\nEnsure the .NET application is scalable, maintainable, and follows enterprise patterns."
+  },
+  {
+    "id": "coding-login",
+    "group": "coding",
+    "title": {
+      "zh-TW": "登入系統",
+      "en": "Authentication System"
+    },
+    "description": "實作安全的用戶登入和認證系統",
+    "content": "Implement a secure user authentication and login system with comprehensive security measures.\n\nAuthentication features:\n- User registration and email verification\n- Secure password hashing and storage\n- Multi-factor authentication (MFA)\n- JWT token management and refresh\n- Session management and timeout\n- Password reset and recovery\n- Account lockout and brute force protection\n- OAuth and social login integration\n\nEnsure the authentication system is secure, user-friendly, and follows security best practices."
+  },
+  {
+    "id": "coding-membership",
+    "group": "coding",
+    "title": {
+      "zh-TW": "會員系統",
+      "en": "Membership System"
+    },
+    "description": "開發完整的會員管理和權限系統",
+    "content": "Develop a comprehensive membership and user management system with role-based access control.\n\nMembership system features:\n- User profile management and preferences\n- Role-based permissions and access control\n- Membership tiers and subscription management\n- User activity tracking and analytics\n- Notification and communication system\n- Data privacy and GDPR compliance\n- Admin dashboard for user management\n- API endpoints for user operations\n\nCreate a robust membership system that supports user engagement and business growth."
+  },
+  {
+    "id": "coding-payment",
+    "group": "coding",
+    "title": {
+      "zh-TW": "支付系統",
+      "en": "Payment System"
+    },
+    "description": "整合支付處理和訂單管理",
+    "content": "Integrate secure payment processing and order management functionality.\n\nPayment system requirements:\n- Multiple payment gateway integration\n- Secure payment data handling\n- Order processing and inventory management\n- Payment confirmation and receipts\n- Refund and cancellation handling\n- Subscription and recurring payments\n- Fraud detection and prevention\n- PCI DSS compliance\n\nEnsure the payment system is secure, reliable, and provides excellent user experience."
+  },
+  {
+    "id": "coding-chat",
+    "group": "coding",
+    "title": {
+      "zh-TW": "即時聊天",
+      "en": "Real-time Chat"
+    },
+    "description": "開發即時通訊和聊天功能",
+    "content": "Develop real-time chat and messaging functionality with modern communication features.\n\nChat system features:\n- Real-time messaging with WebSocket\n- Message history and persistence\n- File and media sharing\n- Emoji and reaction support\n- Typing indicators and online status\n- Message encryption and security\n- Group chat and channels\n- Push notifications\n\nCreate an engaging and reliable real-time communication platform."
+  },
+  {
+    "id": "coding-search",
+    "group": "coding",
+    "title": {
+      "zh-TW": "搜尋功能",
+      "en": "Search Functionality"
+    },
+    "description": "實作智能搜尋和過濾系統",
+    "content": "Implement intelligent search and filtering capabilities with advanced query features.\n\nSearch functionality:\n- Full-text search with indexing\n- Auto-complete and suggestions\n- Advanced filtering and faceted search\n- Search analytics and optimization\n- Fuzzy matching and typo tolerance\n- Search result ranking and relevance\n- Real-time search and instant results\n- Search history and personalization\n\nEnsure the search system is fast, accurate, and provides excellent user experience."
+  },
+  {
+    "id": "coding-notification",
+    "group": "coding",
+    "title": {
+      "zh-TW": "通知系統",
+      "en": "Notification System"
+    },
+    "description": "開發多管道通知和提醒功能",
+    "content": "Develop a comprehensive notification system with multiple delivery channels.\n\nNotification features:\n- Email notifications with templates\n- Push notifications for mobile/web\n- In-app notifications and alerts\n- SMS and WhatsApp integration\n- Notification preferences and settings\n- Batch processing and scheduling\n- Delivery tracking and analytics\n- A/B testing for notification content\n\nCreate an effective notification system that engages users without overwhelming them."
+  },
+  {
+    "id": "coding-mobile",
+    "group": "coding",
+    "title": {
+      "zh-TW": "行動應用",
+      "en": "Mobile Application"
+    },
+    "description": "開發跨平台行動應用程式",
+    "content": "Develop cross-platform mobile applications with native performance and user experience.\n\nMobile app development:\n- React Native or Flutter framework\n- Native platform integration\n- Offline functionality and data sync\n- Push notifications and deep linking\n- App store optimization and deployment\n- Performance optimization and memory management\n- Security and data protection\n- User analytics and crash reporting\n\nCreate mobile apps that provide excellent user experience across all platforms."
+  },
+  {
+    "id": "coding-microservices",
+    "group": "coding",
+    "title": {
+      "zh-TW": "微服務架構",
+      "en": "Microservices Architecture"
+    },
+    "description": "設計微服務架構和服務通訊",
+    "content": "Design a microservices architecture with proper service communication and data management.\n\nMicroservices architecture:\n- Service decomposition and boundaries\n- API Gateway and service discovery\n- Inter-service communication patterns\n- Data consistency and transaction management\n- Service monitoring and health checks\n- Load balancing and scaling strategies\n- Security and authentication\n- Container orchestration\n\nEnsure the microservices architecture is scalable, maintainable, and resilient."
+  },
+  {
+    "id": "coding-blockchain",
+    "group": "coding",
+    "title": {
+      "zh-TW": "區塊鏈開發",
+      "en": "Blockchain Development"
+    },
+    "description": "開發區塊鏈應用和智能合約",
+    "content": "Develop blockchain applications and smart contracts with security and efficiency.\n\nBlockchain development:\n- Smart contract development and testing\n- Web3 integration and wallet connectivity\n- Decentralized application (DApp) architecture\n- Token economics and governance\n- Security auditing and best practices\n- Gas optimization and cost management\n- Cross-chain compatibility\n- User experience and accessibility\n\nCreate secure and user-friendly blockchain applications."
+  },
+  {
+    "id": "coding-ai",
+    "group": "coding",
+    "title": {
+      "zh-TW": "AI 整合",
+      "en": "AI Integration"
+    },
+    "description": "整合人工智慧和機器學習功能",
+    "content": "Integrate artificial intelligence and machine learning capabilities into applications.\n\nAI/ML integration:\n- Machine learning model deployment\n- Natural language processing (NLP)\n- Computer vision and image recognition\n- Recommendation systems and personalization\n- Predictive analytics and forecasting\n- Chatbot and conversational AI\n- Data preprocessing and feature engineering\n- Model monitoring and performance optimization\n\nLeverage AI/ML to enhance application functionality and user experience."
+  },
+  {
+    "id": "coding-refactor",
+    "group": "coding",
+    "title": {
+      "zh-TW": "程式重構",
+      "en": "Code Refactoring"
+    },
+    "description": "重構程式碼以提升可維護性和效能",
+    "content": "Refactor existing code to improve maintainability, readability, and performance without changing external behavior.\n\nRefactoring strategies:\n- Extract methods and functions for better modularity\n- Rename variables and functions for clarity\n- Remove code duplication and consolidate logic\n- Simplify complex conditional statements\n- Break down large functions into smaller ones\n- Improve variable and function naming conventions\n- Optimize data structures and algorithms\n- Add proper error handling and validation\n\nEnsure the refactored code is cleaner, more maintainable, and follows best practices."
+  },
+  {
+    "id": "coding-legacy",
+    "group": "coding",
+    "title": {
+      "zh-TW": "遺留系統重構",
+      "en": "Legacy System Refactoring"
+    },
+    "description": "重構和現代化遺留系統",
+    "content": "Modernize and refactor legacy systems to improve maintainability, performance, and scalability.\n\nLegacy system modernization:\n- Identify technical debt and improvement opportunities\n- Gradual migration strategy and risk mitigation\n- Update deprecated dependencies and frameworks\n- Improve code structure and architecture\n- Add comprehensive testing coverage\n- Implement modern development practices\n- Performance optimization and monitoring\n- Documentation and knowledge transfer\n\nTransform legacy systems into maintainable, modern applications."
+  },
+  {
+    "id": "coding-cleanup",
+    "group": "coding",
+    "title": {
+      "zh-TW": "程式碼清理",
+      "en": "Code Cleanup"
+    },
+    "description": "清理和優化程式碼品質",
+    "content": "Clean up and optimize code quality through systematic improvements and best practices.\n\nCode cleanup activities:\n- Remove unused code and dead code elimination\n- Fix code style and formatting inconsistencies\n- Resolve compiler warnings and linting issues\n- Optimize imports and dependencies\n- Improve code comments and documentation\n- Standardize naming conventions\n- Consolidate similar functionality\n- Performance profiling and optimization\n\nEnsure the codebase is clean, efficient, and follows industry standards."
+  },
+  {
+    "id": "coding-modernize",
+    "group": "coding",
+    "title": {
+      "zh-TW": "現代化升級",
+      "en": "Code Modernization"
+    },
+    "description": "將舊程式碼升級到現代技術棧",
+    "content": "Upgrade legacy code to modern technology stack and development practices.\n\nModernization approach:\n- Framework and library updates to latest versions\n- Adopt modern programming paradigms and patterns\n- Implement TypeScript for type safety\n- Add modern build tools and bundlers\n- Integrate modern testing frameworks\n- Implement CI/CD pipelines\n- Add monitoring and logging solutions\n- Security updates and best practices\n\nTransform outdated codebases into modern, maintainable applications."
+  },
+  {
+    "id": "coding-optimize",
+    "group": "coding",
+    "title": {
+      "zh-TW": "效能優化",
+      "en": "Performance Optimization"
+    },
+    "description": "優化程式碼效能和資源使用",
+    "content": "Optimize code performance and resource utilization for better efficiency and scalability.\n\nPerformance optimization areas:\n- Algorithm complexity analysis and improvement\n- Memory usage optimization and leak prevention\n- Database query optimization and indexing\n- Caching strategies implementation\n- Lazy loading and code splitting\n- Bundle size reduction and tree shaking\n- Network request optimization\n- Profiling and bottleneck identification\n\nEnsure the application performs efficiently under various load conditions."
+  },
+  {
+    "id": "writing-tone",
+    "group": "writing",
+    "title": {
+      "zh-TW": "寫作語調",
+      "en": "Writing Tone"
+    },
+    "description": "定義寫作語調和聲音",
+    "content": "Write in a [TONE] tone that resonates with the target audience and maintains consistency throughout the content.\n\nTone guidelines:\n- Professional yet approachable language\n- Consistent voice and personality\n- Appropriate formality level\n- Emotional connection with readers\n- Brand voice alignment\n\nEnsure the tone enhances readability and engagement while supporting the content objectives."
+  },
+  {
+    "id": "writing-structure",
+    "group": "writing",
+    "title": {
+      "zh-TW": "內容結構",
+      "en": "Content Structure"
+    },
+    "description": "定義內容組織和流程",
+    "content": "Organize the content using a [STRUCTURE] structure that ensures logical flow and maximum impact.\n\nStructural elements:\n- Clear introduction and conclusion\n- Logical progression of ideas\n- Effective use of headings and subheadings\n- Smooth transitions between sections\n- Call-to-action placement\n\nCreate a compelling narrative that guides readers through the content effectively."
+  },
+  {
+    "id": "writing-audience",
+    "group": "writing",
+    "title": {
+      "zh-TW": "目標讀者",
+      "en": "Target Audience"
+    },
+    "description": "定義目標讀者群體",
+    "content": "Write specifically for [AUDIENCE] audience, tailoring the content to their needs, interests, and expertise level.\n\nAudience considerations:\n- Knowledge level and background\n- Pain points and challenges\n- Goals and motivations\n- Preferred communication style\n- Cultural and demographic factors\n\nEnsure the content speaks directly to the target audience's needs and interests."
+  },
+  {
+    "id": "writing-length",
+    "group": "writing",
+    "title": {
+      "zh-TW": "內容長度",
+      "en": "Content Length"
+    },
+    "description": "指定內容長度和深度",
+    "content": "Create content that is approximately [LENGTH] words, providing comprehensive coverage while maintaining reader engagement.\n\nLength considerations:\n- Detailed yet concise information\n- Appropriate depth for the topic\n- Reader attention span optimization\n- SEO and readability balance\n- Value proposition clarity\n\nEnsure the content length supports the objectives without overwhelming the reader."
+  },
+  {
+    "id": "writing-keywords",
+    "group": "writing",
+    "title": {
+      "zh-TW": "SEO 關鍵詞",
+      "en": "SEO Keywords"
+    },
+    "description": "自然整合特定關鍵詞",
+    "content": "Naturally integrate the following keywords: [KEYWORDS] throughout the content while maintaining readability and flow.\n\nSEO optimization:\n- Primary and secondary keyword placement\n- Natural keyword density\n- Semantic keyword variations\n- Long-tail keyword integration\n- User intent alignment\n\nBalance SEO requirements with content quality and user experience."
+  },
+  {
+    "id": "writing-technical",
+    "group": "writing",
+    "title": {
+      "zh-TW": "技術文件",
+      "en": "Technical Documentation"
+    },
+    "description": "撰寫專業技術文件",
+    "content": "Create comprehensive technical documentation that is both accessible to new users and valuable for experienced users.\n\nDocumentation structure:\n- Clear overview and purpose description\n- Prerequisites and system requirements\n- Step-by-step installation/setup instructions\n- Core concepts and terminology explanation\n- Detailed feature/function reference with examples\n- Troubleshooting and FAQ sections\n- API documentation with parameters and responses\n\nEnsure the documentation is well-structured, clear, and follows technical writing best practices."
+  },
+  {
+    "id": "writing-readme",
+    "group": "writing",
+    "title": {
+      "zh-TW": "README 文件",
+      "en": "README Documentation"
+    },
+    "description": "撰寫雙語 README 文件",
+    "content": "Create bilingual README files (English and Traditional Chinese) that provide comprehensive project information.\n\nREADME sections:\n- Project title and description\n- Features and capabilities overview\n- Installation and setup instructions\n- Usage examples and code snippets\n- Contributing guidelines\n- License information\n- Contact and support details\n\nEnsure both language versions maintain consistent structure and provide equal information depth."
+  },
+  {
+    "id": "writing-business-report",
+    "group": "writing",
+    "title": {
+      "zh-TW": "商業報告",
+      "en": "Business Report"
+    },
+    "description": "撰寫專業商業分析報告",
+    "content": "Create a comprehensive business report that analyzes market trends, competitive landscape, and strategic recommendations.\n\nReport structure:\n- Executive summary with key findings\n- Market analysis and trends\n- Competitive landscape assessment\n- SWOT analysis\n- Financial projections and metrics\n- Strategic recommendations\n- Implementation timeline\n- Risk assessment and mitigation\n\nEnsure the report is data-driven, professional, and actionable for business decision-making."
+  },
+  {
+    "id": "writing-story",
+    "group": "writing",
+    "title": {
+      "zh-TW": "故事創作",
+      "en": "Story Creation"
+    },
+    "description": "創作引人入勝的故事內容",
+    "content": "Create an engaging story with well-developed characters, compelling plot, and immersive narrative.\n\nStory elements:\n- Strong character development and motivation\n- Compelling plot with clear conflict and resolution\n- Rich setting and atmosphere\n- Dialogue that reveals character and advances plot\n- Pacing that maintains reader engagement\n- Theme and emotional resonance\n\nEnsure the story captivates readers from beginning to end with authentic characters and compelling narrative."
+  },
+  {
+    "id": "writing-resume",
+    "group": "writing",
+    "title": {
+      "zh-TW": "履歷撰寫",
+      "en": "Resume Writing"
+    },
+    "description": "撰寫專業履歷和求職文件",
+    "content": "Create a professional resume that effectively showcases skills, experience, and achievements.\n\nResume sections:\n- Professional summary highlighting key strengths\n- Work experience with quantifiable achievements\n- Education and certifications\n- Skills and competencies\n- Projects and portfolio highlights\n- Awards and recognition\n\nEnsure the resume is ATS-friendly, well-formatted, and tailored to the target position."
+  },
+  {
+    "id": "writing-product",
+    "group": "writing",
+    "title": {
+      "zh-TW": "產品描述",
+      "en": "Product Description"
+    },
+    "description": "撰寫吸引人的產品描述",
+    "content": "Create compelling product descriptions that highlight features, benefits, and value proposition.\n\nDescription elements:\n- Clear product title and key features\n- Benefit-focused descriptions\n- Technical specifications\n- Use cases and applications\n- Customer testimonials or reviews\n- Call-to-action elements\n\nEnsure descriptions are persuasive, informative, and optimized for conversion."
+  },
+  {
+    "id": "writing-academic",
+    "group": "writing",
+    "title": {
+      "zh-TW": "學術論文",
+      "en": "Academic Paper"
+    },
+    "description": "撰寫學術研究論文",
+    "content": "Write an academic paper following scholarly writing standards and research methodology.\n\nPaper structure:\n- Abstract and keywords\n- Introduction with research question and hypothesis\n- Literature review and theoretical framework\n- Methodology and research design\n- Results and data analysis\n- Discussion and implications\n- Conclusion and future research directions\n- References and citations\n\nEnsure the paper follows academic writing conventions and contributes to the field of study."
+  },
+  {
+    "id": "business-objective",
+    "group": "business",
+    "title": {
+      "zh-TW": "商業目標",
+      "en": "Business Objectives"
+    },
+    "description": "指定商業目標和策略方向",
+    "content": "Define clear business objectives that align with [OBJECTIVE] goals and drive measurable outcomes.\n\nObjective requirements:\n- Specific and measurable goals\n- Clear success metrics\n- Timeline and milestones\n- Resource allocation\n- Risk assessment and mitigation\n\nEnsure objectives are achievable and aligned with overall business strategy."
+  },
+  {
+    "id": "business-audience",
+    "group": "business",
+    "title": {
+      "zh-TW": "目標市場",
+      "en": "Target Market"
+    },
+    "description": "定義目標市場和客戶群體",
+    "content": "Target the [TARGET_MARKET] market segment with tailored strategies and messaging.\n\nMarket targeting considerations:\n- Demographic and psychographic analysis\n- Market size and opportunity assessment\n- Competitive landscape analysis\n- Customer journey mapping\n- Value proposition alignment\n\nDevelop strategies that resonate with the target market's needs and preferences."
+  },
+  {
+    "id": "business-metrics",
+    "group": "business",
+    "title": {
+      "zh-TW": "關鍵指標",
+      "en": "Key Metrics"
+    },
+    "description": "定義關鍵績效指標和衡量標準",
+    "content": "Establish key performance indicators (KPIs) focusing on [METRICS] to track progress and success.\n\nMetrics framework:\n- Leading and lagging indicators\n- Quantitative and qualitative measures\n- Baseline establishment\n- Regular monitoring and reporting\n- Performance optimization strategies\n\nEnsure metrics provide actionable insights and drive continuous improvement."
+  },
+  {
+    "id": "business-timeline",
+    "group": "business",
+    "title": {
+      "zh-TW": "時間規劃",
+      "en": "Timeline Planning"
+    },
+    "description": "制定項目時間表和里程碑",
+    "content": "Create a comprehensive timeline with [TIMELINE] duration, including key milestones and deliverables.\n\nTimeline considerations:\n- Project phases and dependencies\n- Resource allocation and availability\n- Risk buffer and contingency planning\n- Stakeholder communication schedule\n- Quality assurance checkpoints\n\nEnsure realistic timelines that support successful project delivery."
+  },
+  {
+    "id": "business-budget",
+    "group": "business",
+    "title": {
+      "zh-TW": "預算規劃",
+      "en": "Budget Planning"
+    },
+    "description": "制定預算分配和成本控制",
+    "content": "Develop a detailed budget plan within [BUDGET] constraints, optimizing resource allocation.\n\nBudget planning areas:\n- Cost breakdown and categorization\n- Resource allocation optimization\n- ROI and value analysis\n- Cost control mechanisms\n- Financial risk management\n\nEnsure budget supports project objectives while maintaining financial discipline."
+  },
+  {
+    "id": "business-marketing",
+    "group": "business",
+    "title": {
+      "zh-TW": "行銷策略",
+      "en": "Marketing Strategy"
+    },
+    "description": "制定全面的數位行銷策略",
+    "content": "Develop a comprehensive digital marketing strategy that drives brand awareness, lead generation, and customer acquisition.\n\nMarketing strategy components:\n- Market analysis and competitive landscape\n- Target audience identification and personas\n- Channel strategy (content, SEO, social media, email, paid advertising)\n- Content marketing plan and editorial calendar\n- Budget allocation and ROI projections\n- Performance metrics and KPIs\n- Implementation timeline and milestones\n\nEnsure the strategy is data-driven, measurable, and aligned with business objectives."
+  },
+  {
+    "id": "business-pitch",
+    "group": "business",
+    "title": {
+      "zh-TW": "投資簡報",
+      "en": "Investment Pitch"
+    },
+    "description": "製作專業的投資者簡報",
+    "content": "Create a compelling pitch deck that effectively communicates your business value proposition to investors.\n\nPitch deck structure:\n- Problem statement and market opportunity\n- Solution and product/service overview\n- Business model and revenue streams\n- Market analysis and competitive advantage\n- Traction and key metrics\n- Team and execution capability\n- Financial projections and funding requirements\n- Vision and growth strategy\n\nEnsure the pitch tells a compelling story and addresses investor concerns."
+  },
+  {
+    "id": "business-plan",
+    "group": "business",
+    "title": {
+      "zh-TW": "商業計劃書",
+      "en": "Business Plan"
+    },
+    "description": "撰寫完整的商業計劃書",
+    "content": "Create a comprehensive business plan that outlines your company's strategy, operations, and financial projections.\n\nBusiness plan sections:\n- Executive summary and company overview\n- Market analysis and industry trends\n- Product/service description and competitive advantage\n- Marketing and sales strategy\n- Operations plan and organizational structure\n- Financial projections and funding requirements\n- Risk assessment and mitigation strategies\n- Implementation timeline and milestones\n\nEnsure the plan is thorough, realistic, and compelling for stakeholders."
+  },
+  {
+    "id": "business-survey",
+    "group": "business",
+    "title": {
+      "zh-TW": "市場調研",
+      "en": "Market Research"
+    },
+    "description": "設計有效的市場調研問卷",
+    "content": "Design a comprehensive market research survey that gathers actionable insights about your target market.\n\nSurvey design elements:\n- Clear objectives and research questions\n- Target audience identification and screening\n- Question types (multiple choice, rating scales, open-ended)\n- Survey structure and flow\n- Data collection and analysis plan\n- Sample size and methodology\n- Results interpretation and action items\n\nEnsure the survey provides valuable insights for business decision-making."
+  },
+  {
+    "id": "business-analytics",
+    "group": "business",
+    "title": {
+      "zh-TW": "數據分析",
+      "en": "Data Analytics"
+    },
+    "description": "進行商業數據分析",
+    "content": "Conduct comprehensive business analytics to understand performance, identify opportunities, and drive strategic decisions.\n\nAnalytics framework:\n- Key performance indicators (KPIs) definition\n- Data collection and validation processes\n- Statistical analysis and trend identification\n- Customer behavior and segmentation analysis\n- Financial performance and ROI analysis\n- Competitive benchmarking\n- Insights and recommendations\n\nEnsure the analysis provides actionable insights for business improvement."
+  },
+  {
+    "id": "business-customer",
+    "group": "business",
+    "title": {
+      "zh-TW": "客戶分析",
+      "en": "Customer Analysis"
+    },
+    "description": "分析客戶行為和需求",
+    "content": "Analyze customer behavior, preferences, and needs to improve customer experience and business performance.\n\nCustomer analysis areas:\n- Customer segmentation and personas\n- Purchase behavior and patterns\n- Customer journey mapping\n- Satisfaction and feedback analysis\n- Retention and churn analysis\n- Lifetime value calculation\n- Personalization opportunities\n\nEnsure the analysis helps optimize customer relationships and business outcomes."
+  },
+  {
+    "id": "business-finance",
+    "group": "business",
+    "title": {
+      "zh-TW": "財務規劃",
+      "en": "Financial Planning"
+    },
+    "description": "制定財務策略和預測",
+    "content": "Develop comprehensive financial planning and forecasting to support business growth and sustainability.\n\nFinancial planning components:\n- Revenue projections and modeling\n- Cost structure and expense management\n- Cash flow analysis and working capital\n- Investment requirements and funding strategy\n- Financial risk assessment\n- Performance monitoring and reporting\n- Scenario planning and sensitivity analysis\n\nEnsure financial planning supports strategic objectives and risk management."
+  },
+  {
+    "id": "creative-brainstorm",
+    "group": "creative",
+    "title": {
+      "zh-TW": "腦力激盪",
+      "en": "Brainstorming"
+    },
+    "description": "激發創意想法和解決方案",
+    "content": "Facilitate a comprehensive brainstorming session to generate innovative ideas and creative solutions.\n\nBrainstorming approach:\n- Divergent thinking and idea generation\n- No judgment or criticism during ideation\n- Building upon others' ideas\n- Quantity over quality initially\n- Creative constraints and prompts\n- Mind mapping and visual thinking\n- Cross-pollination from different fields\n\nGenerate a wide range of creative possibilities and breakthrough ideas."
+  },
+  {
+    "id": "creative-storytelling",
+    "group": "creative",
+    "title": {
+      "zh-TW": "故事敘述",
+      "en": "Storytelling"
+    },
+    "description": "創作引人入勝的故事內容",
+    "content": "Create compelling storytelling that engages audiences and communicates messages effectively.\n\nStorytelling elements:\n- Strong narrative arc and structure\n- Relatable characters and situations\n- Emotional connection and resonance\n- Clear conflict and resolution\n- Visual and sensory details\n- Authentic voice and perspective\n- Call-to-action integration\n\nEnsure the story captivates and motivates the audience to take action."
+  },
+  {
+    "id": "creative-visual",
+    "group": "creative",
+    "title": {
+      "zh-TW": "視覺創意",
+      "en": "Visual Creativity"
+    },
+    "description": "設計吸引人的視覺內容",
+    "content": "Design visually compelling content that captures attention and communicates effectively.\n\nVisual design principles:\n- Strong visual hierarchy and composition\n- Color psychology and emotional impact\n- Typography and readability\n- Imagery and iconography\n- Brand consistency and recognition\n- Mobile and responsive design\n- Accessibility and inclusivity\n\nCreate visuals that are both aesthetically pleasing and functionally effective."
+  },
+  {
+    "id": "creative-innovation",
+    "group": "creative",
+    "title": {
+      "zh-TW": "創新思維",
+      "en": "Innovation Thinking"
+    },
+    "description": "培養創新思維和突破性想法",
+    "content": "Develop innovative thinking approaches that challenge conventional wisdom and generate breakthrough solutions.\n\nInnovation strategies:\n- Questioning assumptions and status quo\n- Cross-industry inspiration and adaptation\n- Rapid prototyping and iteration\n- User-centered design thinking\n- Technology integration opportunities\n- Sustainable and ethical considerations\n- Future trend analysis\n\nFoster a culture of innovation and continuous improvement."
+  },
+  {
+    "id": "learning-explanation",
+    "group": "learning",
+    "title": {
+      "zh-TW": "概念解釋",
+      "en": "Concept Explanation"
+    },
+    "description": "用簡單易懂的方式解釋複雜概念",
+    "content": "Explain complex concepts in simple, accessible terms that anyone can understand.\n\nExplanation approach:\n- Use analogies and real-world examples\n- Break down into smaller, digestible parts\n- Visual aids and diagrams when helpful\n- Progressive complexity building\n- Check for understanding regularly\n- Address common misconceptions\n- Provide practical applications\n\nEnsure the explanation is clear, accurate, and memorable."
+  },
+  {
+    "id": "learning-study",
+    "group": "learning",
+    "title": {
+      "zh-TW": "學習計劃",
+      "en": "Learning Plan"
+    },
+    "description": "制定有效的學習計劃和策略",
+    "content": "Create a comprehensive learning plan that maximizes knowledge retention and skill development.\n\nLearning strategy:\n- Clear learning objectives and outcomes\n- Structured curriculum and progression\n- Multiple learning modalities (visual, auditory, kinesthetic)\n- Regular practice and application\n- Assessment and feedback mechanisms\n- Spaced repetition and review cycles\n- Real-world project integration\n\nDesign a learning experience that is engaging, effective, and sustainable."
+  },
+  {
+    "id": "learning-tutoring",
+    "group": "learning",
+    "title": {
+      "zh-TW": "個人指導",
+      "en": "Personal Tutoring"
+    },
+    "description": "提供個人化的學習指導",
+    "content": "Provide personalized tutoring that adapts to individual learning styles and needs.\n\nTutoring approach:\n- Assess current knowledge and skill level\n- Identify learning gaps and challenges\n- Customize teaching methods and pace\n- Provide immediate feedback and correction\n- Encourage questions and active participation\n- Build confidence and motivation\n- Track progress and celebrate achievements\n\nCreate a supportive learning environment that promotes growth and success."
+  },
+  {
+    "id": "learning-assessment",
+    "group": "learning",
+    "title": {
+      "zh-TW": "能力評估",
+      "en": "Skill Assessment"
+    },
+    "description": "評估學習成果和技能水平",
+    "content": "Conduct comprehensive assessments to evaluate learning progress and skill development.\n\nAssessment methods:\n- Formative and summative evaluations\n- Multiple assessment formats (written, practical, project-based)\n- Clear rubrics and criteria\n- Self-assessment and peer review\n- Portfolio and evidence collection\n- Skill demonstration and application\n- Continuous improvement feedback\n\nProvide accurate, actionable feedback that supports continued learning and development."
+  },
+  {
+    "id": "productivity-organization",
+    "group": "productivity",
+    "title": {
+      "zh-TW": "任務組織",
+      "en": "Task Organization"
+    },
+    "description": "優化任務管理和工作流程",
+    "content": "Optimize task management and workflow organization for maximum productivity and efficiency.\n\nOrganization strategies:\n- Priority matrix and task categorization\n- Time blocking and scheduling\n- Project breakdown and milestones\n- Resource allocation and delegation\n- Progress tracking and monitoring\n- Deadline management and buffer time\n- Work-life balance integration\n\nCreate a systematic approach to managing tasks and achieving goals effectively."
+  },
+  {
+    "id": "productivity-automation",
+    "group": "productivity",
+    "title": {
+      "zh-TW": "流程自動化",
+      "en": "Process Automation"
+    },
+    "description": "識別和實施自動化機會",
+    "content": "Identify and implement automation opportunities to streamline workflows and reduce manual effort.\n\nAutomation focus areas:\n- Repetitive task identification\n- Tool and technology integration\n- Process standardization\n- Error reduction and quality improvement\n- Time savings and efficiency gains\n- Scalability and consistency\n- Monitoring and optimization\n\nDevelop automated solutions that enhance productivity while maintaining quality."
+  },
+  {
+    "id": "productivity-focus",
+    "group": "productivity",
+    "title": {
+      "zh-TW": "專注力管理",
+      "en": "Focus Management"
+    },
+    "description": "提升專注力和減少干擾",
+    "content": "Enhance focus and concentration while minimizing distractions and interruptions.\n\nFocus strategies:\n- Deep work session planning\n- Distraction elimination techniques\n- Environment optimization\n- Energy management and breaks\n- Single-tasking and flow states\n- Mindfulness and attention training\n- Technology boundary setting\n\nCreate conditions that support sustained focus and high-quality work output."
+  },
+  {
+    "id": "productivity-goals",
+    "group": "productivity",
+    "title": {
+      "zh-TW": "目標設定",
+      "en": "Goal Setting"
+    },
+    "description": "設定和達成 SMART 目標",
+    "content": "Set and achieve SMART goals that drive meaningful progress and results.\n\nGoal-setting framework:\n- Specific and measurable objectives\n- Achievable and realistic targets\n- Time-bound and deadline-driven\n- Action plan and milestone creation\n- Progress tracking and adjustment\n- Accountability and support systems\n- Celebration and reflection practices\n\nEstablish clear, actionable goals that motivate and guide consistent effort."
+  }
+]

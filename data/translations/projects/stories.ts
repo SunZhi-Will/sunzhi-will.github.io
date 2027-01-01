@@ -152,6 +152,16 @@ export const projectStories: Record<string, Record<Lang, ProjectStory>> = {
             now: "It never launched, and the scheduling work continues in SmartShift AI.",
         },
     },
+    toolnest: {
+        'zh-TW': {
+            why: "想把常用的小工具放在同一個地方，打開就能用，內容也不必上傳到別人的伺服器。",
+            now: "2027 年 1 月，五個工具都搬進這個網站的「小工具」頁，可以直接使用。",
+        },
+        en: {
+            why: "To keep everyday tools in one place, ready to use, without uploading anything to someone else's server.",
+            now: "In January 2027 all five tools moved into the Tools page on this site, where you can use them directly.",
+        },
+    },
     zettelify: {
         'zh-TW': {
             why: "想用卡片盒筆記法整理知識，讓筆記之間可以互相連結。",
