@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "謝上智的個人連結集合頁面，包含所有社交媒體和作品連結。",
   alternates: { canonical: `${baseUrl}/links` },
   openGraph: {
-    title: "謝上智 - 個人連結集合 | Sun Zhi - Links",
+    title: "Sun｜一個人用 AI 做遊戲和工具",
     description: "謝上智的個人連結集合頁面，包含所有社交媒體和作品連結。",
     url: "https://sunzhi-will.github.io/links",
     siteName: "Sun Zhi",

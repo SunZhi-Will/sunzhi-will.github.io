@@ -1,0 +1,192 @@
+/* 連結頁：像素遊戲的開始畫面。角色與場景裁自《小小天下》，放在 public/links-art */
+.page {
+  --ink: #1d1836;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow: hidden;
+  color: var(--ink);
+  background: linear-gradient(#3fb4ff, #8ad8ff 45%, #d9f6ff 85%);
+}
+.page a, .page button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.page a:focus-visible, .page button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+.pixel { image-rendering: pixelated; }
+
+.cloud {
+  position: absolute;
+  left: 0;
+  width: 120px;
+  image-rendering: pixelated;
+  animation: drift linear infinite;
+  pointer-events: none;
+}
+@keyframes drift { from { transform: translateX(-140px); } to { transform: translateX(100vw); } }
+
+.content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 720px;
+  margin: auto;
+  padding: 20px 16px 16px;
+}
+
+/* 立體方塊：厚底邊讓人一看就知道可以按，按下去真的會凹 */
+.block {
+  position: relative;
+  display: block;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / .55), 0 6px 0 var(--ink);
+  transition: transform .09s, box-shadow .09s;
+}
+.block:hover { transform: translateY(-3px); box-shadow: inset 0 3px 0 rgb(255 255 255 / .55), 0 9px 0 var(--ink); }
+.block:active { transform: translateY(6px); box-shadow: inset 0 3px 0 rgb(255 255 255 / .55), 0 0 0 var(--ink); }
+
+.pop { animation: pop .45s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+@keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.9); } }
+
+.intro { display: flex; align-items: center; gap: 18px; }
+.avatar { flex: none; width: 76px; height: 76px; overflow: hidden; background: #ffd23f; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.bubble {
+  position: relative;
+  padding: 10px 14px 11px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+}
+.bubble::before {
+  content: '';
+  position: absolute;
+  left: -11px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border: solid var(--ink);
+  border-width: 0 0 3px 3px;
+  background: #fff;
+  transform: translateY(-50%) rotate(45deg);
+}
+.name { font-size: 24px; line-height: 1.2; }
+.bubble p { text-wrap: balance; margin-top: 3px; font-size: 16px; line-height: 1.35; }
+
+.latest { margin-top: 18px; overflow: hidden; background: #fff; }
+.shot { position: relative; height: 132px; overflow: hidden; border-bottom: 3px solid var(--ink); }
+.shot > img:first-child { width: 100%; height: 100%; object-fit: cover; animation: pan 16s ease-in-out infinite alternate; }
+@keyframes pan { from { transform: scale(1.15) translateX(-4%); } to { transform: scale(1.15) translateX(4%); } }
+.logo { position: absolute; inset: 0; margin: auto; width: auto; height: 74px; filter: drop-shadow(0 3px 0 rgb(0 0 0 / .45)); }
+.tag {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 3px 10px 4px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: #ff4d5e;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.2;
+}
+.latestText > span:first-child { text-wrap: balance; }
+.latestText { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; font-size: 16px; line-height: 1.35; }
+.play {
+  flex: none;
+  padding: 7px 14px 8px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #ffd23f;
+  font-size: 18px;
+  line-height: 1.2;
+  animation: nudge 1.6s ease-in-out infinite;
+}
+@keyframes nudge { 0%, 70%, 100% { transform: none; } 80% { transform: scale(1.09) rotate(-2deg); } 90% { transform: scale(1.04) rotate(2deg); } }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; margin-top: 20px; }
+.tile { height: 128px; overflow: hidden; padding: 11px 12px; }
+.tile strong { display: block; font-size: 22px; font-weight: 400; line-height: 1.2; }
+.tile small { display: block; margin-top: 4px; font-size: 16px; line-height: 1.3; }
+.go { position: absolute; left: 12px; bottom: 10px; width: 24px; height: 24px; }
+.tile:hover .go { animation: point .4s steps(2) infinite; }
+@keyframes point { to { transform: translateX(6px); } }
+
+/* 角色圖：一排等寬的格子，用背景位置換格 */
+.sprite { display: block; background-repeat: no-repeat; image-rendering: pixelated; }
+.worker { position: absolute; right: 4px; bottom: 0; width: 48px; height: 64px; background-size: 480px 64px; animation: work .9s steps(4) infinite; }
+@keyframes work { from { background-position-x: -192px; } to { background-position-x: -384px; } }
+.teacher { position: absolute; right: 2px; bottom: 0; width: 72px; height: 72px; background-size: 576px 72px; animation: teach 1.6s steps(4) infinite; }
+@keyframes teach { from { background-position-x: -288px; } to { background-position-x: -576px; } }
+
+.social { display: flex; justify-content: space-between; max-width: 400px; margin: 22px auto 0; }
+.social a { display: flex; align-items: center; justify-content: center; width: 48px; height: 46px; background-origin: border-box !important; color: #fff; }
+.social svg { width: 22px; height: 22px; }
+
+/* 底部：有人走來走去的村子 */
+.scene { position: relative; z-index: 3; height: 132px; margin-top: 4px; }
+.hills { position: absolute; inset: auto 0 32px; height: 100px; background: url(/links-art/hills.png) repeat-x 0 100% / 600px 100px; image-rendering: pixelated; }
+.village { position: absolute; inset: auto 0 34px; height: 64px; background: url(/links-art/village.png) repeat-x 50% 100% / 480px 64px; image-rendering: pixelated; }
+.ground { position: absolute; inset: auto 0 0; height: 48px; background: url(/links-art/ground.png) repeat-x 0 0 / 128px 48px; image-rendering: pixelated; }
+.walker { position: absolute; left: 0; bottom: 36px; padding: 0; animation: cross linear infinite; cursor: pointer; }
+.walker:hover { animation-play-state: paused; }
+.back { animation-name: crossBack; }
+@keyframes cross { from { transform: translateX(-80px); } to { transform: translateX(calc(100vw + 20px)); } }
+@keyframes crossBack { from { transform: translateX(calc(100vw + 20px)); } to { transform: translateX(-80px); } }
+.back .sprite { scale: -1 1; }
+.hero { width: 72px; height: 72px; background-size: 576px 72px; animation: hero .6s steps(4) infinite; }
+@keyframes hero { to { background-position-x: -288px; } }
+.kid { width: 48px; height: 64px; background-size: 480px 64px; animation: kid .5s steps(4) infinite; }
+@keyframes kid { to { background-position-x: -192px; } }
+.pet { width: 48px; height: 36px; background-size: 384px 36px; animation: kid .5s steps(4) infinite; }
+.talking { animation-play-state: paused; z-index: 2; }
+.jump { display: block; animation: jump .5s ease-out; }
+@keyframes jump { 40% { transform: translateY(-20px); } 75% { transform: none; } 85% { transform: translateY(-7px); } }
+.say {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  padding: 5px 10px 6px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.footer { position: relative; z-index: 2; padding: 4px 16px 18px; background: #9a5b3c; }
+.footer > div { display: flex; justify-content: center; gap: 12px; max-width: 480px; margin: auto; }
+.footer a, .footer button { flex: 1; padding: 8px 6px 9px; background: #ffe9c2; font-size: 16px; line-height: 1.3; text-align: center; }
+
+.dialog { margin: auto; padding: 16px; border: 3px solid #1d1836; border-radius: 14px; background: #fff; color: #1d1836; }
+.dialog::backdrop { background: rgb(20 40 90 / .7); }
+.dialog button { width: 100%; margin-top: 12px; padding: 8px; background: #ffd23f; font-size: 16px; }
+
+@keyframes workBig { from { background-position-x: -288px; } to { background-position-x: -576px; } }
+@keyframes teachBig { from { background-position-x: -384px; } to { background-position-x: -768px; } }
+@media (min-width: 640px) {
+  .content { padding-top: 36px; }
+  .avatar { width: 92px; height: 92px; }
+  .name { font-size: 30px; }
+  .bubble p { font-size: 18px; }
+  .shot { height: 168px; }
+  .logo { height: 104px; }
+  .latestText { padding: 12px 16px; font-size: 18px; }
+  .grid { gap: 20px 16px; }
+  .tile { height: 122px; padding: 14px 16px; }
+  .tile strong { font-size: 26px; }
+  .go { left: 16px; }
+  .worker, .teacher { right: 14px; }
+  .worker { width: 72px; height: 96px; background-size: 720px 96px; animation-name: workBig; }
+  .teacher { width: 96px; height: 96px; background-size: 768px 96px; animation-name: teachBig; }
+}
+@media (max-width: 350px) {
+  .tile strong, .name { font-size: 19px; }
+  .social a { width: 42px; }
+}
+/* 系統設定減少動態時，角色停在畫面上，不移動 */
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page *::before { animation: none !important; transition: none !important; }
+  .cloud, .walker { left: var(--rest); }
+}
