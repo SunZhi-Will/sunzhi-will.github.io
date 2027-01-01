@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { TOOL_SLUGS } from '@/data/tools/catalog';
 import { getAllPosts } from '@/lib/blog';
 import { getProjectSlugs } from '@/lib/projects';
 import { absoluteUrl, localePath } from '@/lib/seo';
@@ -31,6 +32,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...localized('/', 1.0, latestPost),
         ...localized('/projects', 0.9),
         ...getProjectSlugs().flatMap((slug) => localized(`/projects/${slug}`, 0.7)),
+        ...localized('/tools', 0.7),
+        ...TOOL_SLUGS.flatMap((slug) => localized(`/tools/${slug}`, 0.6)),
         { url: `${baseUrl}/blog`, lastModified: latestPost, changeFrequency: 'weekly' as const, priority: 0.9 },
         { url: `${baseUrl}/pricing`, priority: 0.7 },
         { url: `${baseUrl}/links`, priority: 0.5 },
