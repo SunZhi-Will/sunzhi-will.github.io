@@ -152,7 +152,7 @@ const projectEntries: ProjectEntry[] = [
     { project: resumeai, slug: 'resumeai', status: 'archived', timelineOrder: 36, startYear: 2025 },
     { project: codeltp, slug: 'codeltp', status: 'archived', timelineOrder: 35, startYear: 2025 },
     { project: aiDebtScanner, slug: 'trycodescan', status: 'archived', timelineOrder: 34, startYear: 2025 },
-    { project: vibegame, slug: 'vibegame', status: 'active', timelineOrder: 33, startYear: 2026 },
+    { project: vibegame, slug: 'vibegame', status: 'active', release: 'live', site: 'https://games.synvize.com', timelineOrder: 33, startYear: 2026 },
     { project: allvibe, slug: 'allvibe', status: 'merged', mergedInto: { slug: 'vibegame' }, timelineOrder: 31, startYear: 2025 },
     { project: ticktive, slug: 'ticktive', timelineOrder: 30, startYear: 2025 },
     { project: threadsStoryRecap, slug: 'threads-story-recap', status: 'merged', mergedInto: { slug: 'threads-saver' }, timelineOrder: 29, startYear: 2025 },

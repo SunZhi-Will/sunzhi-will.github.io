@@ -11,8 +11,8 @@ export const whiteGlove = {
             "76 個技能的六邊形技能網，可以隨時免費重置"
         ],
         media: [
-            { type: 'image' as const, src: "/projects/white_glove/map.jpg", alt: "白手套的封鎖區地圖" },
             { type: 'image' as const, src: "/projects/white_glove/cabin.jpg", alt: "白手套夜晚的封鎖區野外" },
+            { type: 'image' as const, src: "/projects/white_glove/map.jpg", alt: "白手套的封鎖區地圖" },
             { type: 'image' as const, src: "/projects/white_glove/hunt-on-hill.jpg", alt: "白手套的獵殺任務" }
         ],
         technologies: ["Three.js", "JavaScript", "Vite", "WebRTC", "Trystero"]
@@ -29,8 +29,8 @@ export const whiteGlove = {
             "A hexagonal web of 76 skills that can be reset for free at any time"
         ],
         media: [
-            { type: 'image' as const, src: "/projects/white_glove/map.jpg", alt: "White Glove quarantine zone map" },
             { type: 'image' as const, src: "/projects/white_glove/cabin.jpg", alt: "White Glove, the quarantine zone outskirts at night" },
+            { type: 'image' as const, src: "/projects/white_glove/map.jpg", alt: "White Glove quarantine zone map" },
             { type: 'image' as const, src: "/projects/white_glove/hunt-on-hill.jpg", alt: "White Glove hunt mission" }
         ],
         technologies: ["Three.js", "JavaScript", "Vite", "WebRTC", "Trystero"]

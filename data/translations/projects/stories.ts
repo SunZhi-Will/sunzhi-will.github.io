@@ -123,33 +123,33 @@ export const projectStories: Record<string, Record<Lang, ProjectStory>> = {
     allvibe: {
         'zh-TW': {
             why: "想做一個類似 Steam、但不只放遊戲的地方，軟體、課程、設計資源都能上架。",
-            now: "2025 年 10 月後沒有新功能。「讓作品有像樣的展示櫃」這個想法，後來縮小成只放遊戲的遊戲庫。",
+            now: "2025 年 10 月後沒有新功能。「讓作品有像樣的展示櫃」這個想法，後來縮小成只放遊戲的 Mimibox 寶箱怪。",
         },
         en: {
             why: "To make something like Steam, but for more than games: software, courses, and design resources too.",
-            now: "No new features since October 2025. The idea of giving work a proper showcase later narrowed into a library just for games.",
+            now: "No new features since October 2025. The idea of giving work a proper showcase later narrowed into Mimibox, a library just for games.",
         },
     },
     'threads-story-recap': {
         'zh-TW': {
             why: "想把一年的 Threads 貼文變成像限時動態一樣的回顧，一頁一頁點著看。",
-            now: "2025 年 12 月做完第一版後沒有再加功能，年度回顧的點子併入 Threads Saver。",
+            now: "2025 年 12 月做完第一版後沒有再加功能，年度回顧的點子併入 PostVault（原名 Threads Saver）。",
         },
         en: {
             why: "To turn a year of Threads posts into a recap you tap through like stories.",
-            now: "No features were added after the first version in December 2025. The year-in-review idea moved into Threads Saver.",
+            now: "No features were added after the first version in December 2025. The year-in-review idea moved into PostVault, formerly Threads Saver.",
         },
     },
     schedary: {
         'zh-TW': {
             why: "從智慧排班的展示原型分支出來，想做成多家店都能用的排班服務，有登入、權限和班表版本。",
             learned: "班表交給最佳化演算法計算，不讓生成式 AI 決定，結果才能重現，也說得清楚。",
-            now: "沒有上線。排班的方向回到智慧排班繼續做。",
+            now: "沒有上線，排班的方向回到智慧排班繼續做。",
         },
         en: {
             why: "It branched from the SmartShift AI prototype to become a scheduling service for many stores, with logins, permissions, and schedule versions.",
             learned: "Schedules are computed by an optimization solver instead of generative AI, so results can be repeated and explained.",
-            now: "It never launched. The scheduling work continues in SmartShift AI.",
+            now: "It never launched, and the scheduling work continues in SmartShift AI.",
         },
     },
     zettelify: {
@@ -165,11 +165,11 @@ export const projectStories: Record<string, Record<Lang, ProjectStory>> = {
     veyoshop: {
         'zh-TW': {
             why: "想練習規劃一個完整的電商介面，買家和賣家兩邊都做。",
-            now: "這是介面原型，商品、登入和付款都是模擬的，不是真的商店。程式碼已經公開。開店的方向由 LocalCommerce 接手，還在原型階段，目前沒有公開網站。",
+            now: "開店的方向由 LocalCommerce 接手，還在原型階段，目前沒有公開網站。VeyoShop 本身是介面原型，商品、登入和付款都是模擬的，程式碼已經公開。",
         },
         en: {
             why: "To practice planning a complete store interface, for both buyers and sellers.",
-            now: "This is an interface prototype. Products, sign-in, and payments are all simulated, and it was never a real store. The source code is public. LocalCommerce took over the idea. It is still a prototype with no public site.",
+            now: "LocalCommerce took over the idea and is still a prototype with no public site. VeyoShop itself is an interface prototype with simulated products, sign-in, and payments. Its source code is public.",
         },
     },
     vibeacademy: {
