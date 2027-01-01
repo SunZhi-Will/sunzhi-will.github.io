@@ -1,6 +1,6 @@
 import type { Lang } from '@/types';
 
-const LABELS = {
+export const RELEASE_LABELS = {
   live: { 'zh-TW': '正式上線', en: 'Live' },
   demo: { 'zh-TW': '開放試玩', en: 'Demo available' },
 };
@@ -11,7 +11,7 @@ export function ReleaseBadge({ release, lang, className = '' }: { release?: 'liv
   return (
     <span className={`inline-flex w-fit items-center gap-1.5 rounded-full border border-white/15 bg-black/80 px-3 py-1 text-xs font-medium text-white ${className}`}>
       <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-400" />
-      {LABELS[release][lang]}
+      {RELEASE_LABELS[release][lang]}
     </span>
   );
 }
