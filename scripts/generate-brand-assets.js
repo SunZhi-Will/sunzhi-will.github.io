@@ -113,17 +113,7 @@ const CARDS = [
     topics: ['Essays', 'Field Notes'],
     url: `${SITE}/blog`,
   },
-  {
-    name: 'og-links',
-    label: 'Links',
-    pre: "Sun's",
-    title: 'Links',
-    body: 'Everywhere you can find me, in one place.',
-    rows: ['Portfolio', 'Sunkoro Courses', 'GitHub', 'LinkedIn'],
-    rowArrow: '↗',
-    topics: ['Unity', 'AI', 'Next.js', 'LINE Bot'],
-    url: `${SITE}/links`,
-  },
+  // 連結頁的預覽圖是另一種風格，由 scripts/generate-links-og.js 產生
   {
     name: 'og-pricing',
     label: 'Pricing',
