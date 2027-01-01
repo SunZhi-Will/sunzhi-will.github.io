@@ -164,7 +164,7 @@ const projectEntries: ProjectEntry[] = [
     { project: taipeiCityDashboard, slug: 'taipei-city-dashboard', authored: false, timelineOrder: 23, startYear: 2025 },
     { project: vibeacademy, slug: 'vibeacademy', status: 'merged', mergedInto: { slug: 'sunkoro' }, timelineOrder: 22, startYear: 2026 },
     { project: vibeWorkshop, slug: 'vibeworkshop', status: 'merged', mergedInto: { slug: 'sunkoro' }, timelineOrder: 21, startYear: 2025 },
-    { project: kapzoom, slug: 'kapzoom', status: 'archived', timelineOrder: 20, startYear: 2025 },
+    { project: kapzoom, slug: 'kapzoom', status: 'maintained', timelineOrder: 20, startYear: 2025 },
     { project: specformula, slug: 'specformula', timelineOrder: 19, startYear: 2025 },
     { project: zettelify, slug: 'zettelify', status: 'merged', mergedInto: NOTIVOYA, timelineOrder: 18, startYear: 2025 },
     { project: toolnest, slug: 'toolnest', timelineOrder: 17, startYear: 2025 },

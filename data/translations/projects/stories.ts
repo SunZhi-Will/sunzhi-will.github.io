@@ -262,12 +262,12 @@ export const projectStories: Record<string, Record<Lang, ProjectStory>> = {
         'zh-TW': {
             why: "想在 Windows 上做出會自動放大操作重點的教學錄影工具，而且不必把影片傳到雲端。",
             learned: "為了錄到沒有系統游標的乾淨畫面，自己寫了 Windows 的擷取引擎，游標和鏡頭移動才能事後調整。",
-            now: "停在 2026 年 11 月的測試版。功能介紹可以看官網 kapzoom.synvize.com。",
+            now: "目前只做維護，最新是 2026 年 11 月的測試版。功能介紹和購買方式在官網 kapzoom.synvize.com。",
         },
         en: {
             why: "To make a Windows tutorial recorder that zooms in on the action by itself, without sending video to the cloud.",
             learned: "Recording a clean picture without the system cursor meant writing my own Windows capture engine, which is what lets cursor and camera movement be adjusted afterward.",
-            now: "It stopped at the November 2026 beta. The feature overview is at kapzoom.synvize.com.",
+            now: "It is in maintenance only, and the latest version is the November 2026 beta. Features and purchase options are at kapzoom.synvize.com.",
         },
     },
     postly: {
