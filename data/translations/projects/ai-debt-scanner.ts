@@ -12,8 +12,7 @@ export const aiDebtScanner = {
             "JWT + GitHub OAuth 雙模式認證"
         ],
         media: [
-            { type: 'image' as const, src: "/projects/ai_debt_scanner/home.png", alt: "TryCodeScan 首頁" },
-            { type: 'image' as const, src: "/projects/ai_debt_scanner/dashboard.png", alt: "掃描儀表板" }
+            { type: 'image' as const, src: "/projects/ai_debt_scanner/home.png", alt: "TryCodeScan 首頁" }
         ],
         technologies: [
             "Next.js",
@@ -40,8 +39,7 @@ export const aiDebtScanner = {
             "JWT + GitHub OAuth dual authentication"
         ],
         media: [
-            { type: 'image' as const, src: "/projects/ai_debt_scanner/home.png", alt: "TryCodeScan Home" },
-            { type: 'image' as const, src: "/projects/ai_debt_scanner/dashboard.png", alt: "Scan Dashboard" }
+            { type: 'image' as const, src: "/projects/ai_debt_scanner/home.png", alt: "TryCodeScan Home" }
         ],
         technologies: [
             "Next.js",

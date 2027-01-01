@@ -14,7 +14,6 @@ const W = 1200, H = 750;
 
 const MISSING = [
   ["/projects/ai_debt_scanner/home.png",       "#1a1a2e", "AIDebtScanner",     "首頁 Home"],
-  ["/projects/ai_debt_scanner/dashboard.png",  "#1a1a2e", "AIDebtScanner",     "儀表板 Dashboard"],
   ["/projects/allvibe/home.png",               "#0d1117", "AllVibe",           "首頁 Home"],
   ["/projects/allvibe/explore.png",            "#0d1117", "AllVibe",           "探索 Explore"],
   ["/projects/autolens/home.png",              "#16213e", "AutoLens",          "首頁 Home"],

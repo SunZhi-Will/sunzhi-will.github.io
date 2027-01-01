@@ -1,7 +1,7 @@
 export const kapzoom = {
     'zh-TW': {
         title: "KapZoom - AI 智慧螢幕錄製與剪輯工具",
-        description: "本機優先的桌面螢幕錄製與剪輯工具（前身為 AutoLens），錄一次就能自動聚焦操作、以離線 Whisper 生成字幕，並在完整時間軸精修，也可用自然語言請 AI 直接動手剪。採自研 DXGI 擷取引擎，目前提供 Windows 10／11 版，Mac 版準備中；可訂閱，也可一次買斷。獨家 MCP 橋接可透過 Claude Code 驅動錄製到匯出的完整流程。Synvize 新維境旗下產品。",
+        description: "本機優先的桌面螢幕錄製與剪輯工具（前身為 AutoLens），錄一次就能自動聚焦操作、以離線 Whisper 生成字幕，並在完整時間軸精修，也可用自然語言請 AI 直接動手剪。採自研 DXGI 擷取引擎，提供 Windows 10／11 版，可訂閱，也可一次買斷。獨家 MCP 橋接可透過 Claude Code 驅動錄製到匯出的完整流程。Synvize 新維境旗下產品。",
         category: "桌面應用",
         achievements: [
             "自動偵測操作重點並以阻尼彈簧物理平滑相機縮放，事後仍可在時間軸逐段調整",
@@ -25,7 +25,7 @@ export const kapzoom = {
     },
     'en': {
         title: "KapZoom - AI Screen Recording & Editing Tool",
-        description: "A local-first desktop screen recording and editing tool (formerly AutoLens). Record once and KapZoom auto-focuses on the action, generates offline captions via Whisper, and lets you fine-tune everything on a full timeline, or hand editing off to AI with natural-language commands. Built on a custom DXGI capture engine, available now for Windows 10/11 with a Mac version in preparation. Subscribe or buy it once. An exclusive MCP bridge lets Claude Code drive the full record-to-export workflow. A Synvize product.",
+        description: "A local-first desktop screen recording and editing tool (formerly AutoLens). Record once and KapZoom auto-focuses on the action, generates offline captions via Whisper, and lets you fine-tune everything on a full timeline, or hand editing off to AI with natural-language commands. Built on a custom DXGI capture engine for Windows 10/11. Subscribe or buy it once. An exclusive MCP bridge lets Claude Code drive the full record-to-export workflow. A Synvize product.",
         category: "Desktop Application",
         achievements: [
             "Auto-detects the action and smooths camera zoom with damped-spring physics; every zoom segment stays adjustable on the timeline afterward",

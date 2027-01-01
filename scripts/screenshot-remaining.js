@@ -24,8 +24,7 @@ function waitForPort(port, timeout) {
 }
 
 var TARGETS = [
-  { dir: 'AIDebtScanner', key: 'ai_debt_scanner', port: 3020, dest: ['home.png', 'dashboard.png'] },
-  { dir: 'InboxCRM',      key: 'ticktive',        port: 3021, dest: ['home.png', 'dashboard.png'] },
+  { dir: 'AIDebtScanner', key: 'ai_debt_scanner', port: 3020, dest: ['home.png'] },
   { dir: 'NexusOS',       key: 'nexusos',         port: 3022, dest: ['home.png', 'chat.png'] },
   { dir: 'Liminal',       key: 'liminal',         port: 3023, dest: ['home.png'] },
 ];

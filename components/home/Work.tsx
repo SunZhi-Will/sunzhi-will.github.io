@@ -15,6 +15,7 @@ import { CoverImage } from './CoverImage';
 import { ProjectDetail } from './ProjectDetail';
 import { SectionHeading } from './SectionHeading';
 import { coverOf, splitShowcaseTitle, type ShowcaseItem } from './showcase';
+import { CoverPlaceholder } from '@/components/projects/CoverPlaceholder';
 import { ReleaseBadge } from '@/components/projects/ReleaseBadge';
 import { Reveal } from '@/components/motion/Reveal';
 import { EASE_OUT } from '@/components/motion/ease';
@@ -153,6 +154,7 @@ const WorkCard = forwardRef<HTMLLIElement, { item: ShowcaseItem; href: string; l
     >
       <Link href={href} onClick={handleClick} className="group block w-full text-left">
         <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-zinc-950">
+          {!cover && <CoverPlaceholder name={name} />}
           {cover && (
             <CoverImage
               src={cover.src}

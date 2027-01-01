@@ -57,9 +57,7 @@ export function ProjectShell({ lang, path, children }: ProjectShellProps) {
           className="font-geist-mono absolute right-4 top-4 z-30 flex h-10 items-center rounded-full border border-white/15 bg-[#141416]/80 px-4 text-xs text-zinc-200 backdrop-blur-xl md:hidden"
         />
 
-        <main id="main" className="px-5 pb-20 pt-20 md:px-10 md:pb-32 md:pt-36">
-          <div className="mx-auto max-w-6xl">{children}</div>
-        </main>
+        <main id="main">{children}</main>
 
         <footer className="border-t border-white/10 px-5 pb-28 pt-14 md:px-10 md:pb-10">
           <div className="mx-auto max-w-6xl">

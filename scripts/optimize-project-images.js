@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
+const { generateThumbs } = require('./generate-project-thumbs');
 
 const publicDir = path.join(__dirname, '..', 'public');
 const root = path.join(publicDir, 'projects');
@@ -50,6 +51,7 @@ async function main() {
   fs.writeFileSync(manifestPath, `${JSON.stringify(sorted, null, 2)}\n`);
   const mb = (bytes) => (bytes / 1024 / 1024).toFixed(1);
   console.log(`✓ ${Object.keys(sorted).length} 張圖片：${mb(before)} MB → ${mb(after)} MB`);
+  await generateThumbs();
 }
 
 main().catch((error) => {

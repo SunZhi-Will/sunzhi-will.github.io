@@ -1,13 +1,14 @@
+import { WRAP } from './wrap';
 import type { CaseStudy as CaseStudyData } from '@/data/translations/case-studies';
 
 // 專案案例：過程、數字與來源。沒有案例的專案不會顯示這一段
 export function CaseStudy({ study }: { study: CaseStudyData }) {
   return (
-    <section aria-labelledby="case-study" className="mt-20 border-t border-white/10 pt-12 md:mt-32 md:pt-16">
-      <h2 id="case-study" className="text-3xl font-semibold tracking-tight text-white md:text-4xl">{study.title}</h2>
+    <section aria-labelledby="case-study" className={`${WRAP} py-16 md:py-28`}>
+      <h2 id="case-study" className="text-3xl font-semibold tracking-tight text-white md:text-5xl">{study.title}</h2>
       <p className="mt-5 max-w-[42rem] text-lg leading-[1.8] text-zinc-200 md:text-xl">{study.lead}</p>
 
-      <div className="mt-12 rounded-[20px] border border-white/10 p-6 md:mt-16 md:rounded-[28px] md:p-10">
+      <div className="mt-12 border-y border-white/10 py-8 md:mt-16 md:py-10">
         <h3 className="text-base font-semibold text-white">{study.figures.title}</h3>
         <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
           {study.figures.items.map((item) => (
@@ -32,7 +33,7 @@ export function CaseStudy({ study }: { study: CaseStudyData }) {
               {...section.image}
               alt={section.image.alt}
               loading="lazy"
-              className="mt-8 h-auto w-full rounded-[20px] border border-white/10 md:rounded-[28px]"
+              className="mt-8 h-auto w-full"
             />
           )}
         </div>
